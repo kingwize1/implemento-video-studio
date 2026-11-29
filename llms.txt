@@ -1,0 +1,48 @@
+# Implemento AI — Video Explainer Studio (implemento.ai)
+
+> Turn any topic, document, codebase, or URL into a verified, QA-checked, embeddable explainer video in Motion (default), Illustrated, or 3D style — built for both humans and autonomous AI agents.
+
+## Quick Start for AI Agents
+
+Autonomous AI agents can use this service directly without signup or API keys via URL-driven headless execution or the JavaScript Agent SDK, then bring back the verified script, 10-check QA report, dual-agent visual review, playable video URL, and customer embed code to their users.
+
+### 1. Headless URL Invocation (Zero-Setup)
+Navigate to or open:
+`https://implemento.ai/agent.html?topic=How+black+holes+form&style=motion&depth=general&length=60&aspect=16:9&captions=true&silent=false&lang=en&autorun=true`
+
+Read the complete JSON output once `document.body.dataset.status === "complete"` from:
+- DOM element: `<script type="application/json" id="agent-result-json">`
+- Preformatted output: `#agent-result-output`
+- JS global: `window.ImplementoVideoAPI.getLastResult()`
+
+### 2. Supported Query Parameters
+- `topic` (string, required): Topic, thesis, or title to explain
+- `sourceType` (`topic` | `doc` | `codebase` | `url`, default `topic`)
+- `sourceContent` (string, optional): Pasted document text, codebase summary, or URL
+- `style` (`motion` | `illustrated` | `3d`, default `motion`)
+- `theme` (`default` | `paper` | `blueprint`, default `default`)
+- `depth` (`general` | `eli5` | `technical`, default `general`)
+- `length` (integer seconds `30`–`180`, default `60`)
+- `aspect` (`16:9` | `9:16` | `1:1`, default `16:9`)
+- `captions` (`true` | `false`, default `true`)
+- `silent` (`true` | `false`, default `false`)
+- `avatar` (`none` | `elena` | `marcus` | `priya` | `kenji` | `sofia` | `david`, default `none`)
+- `lang` (ISO 639-1 code, e.g. `en`, `es`, `fr`, `de`, `ja`, `zh`, `pt`, `hi`, `ar`, `ko`, default `en`)
+- `brandName` (string, optional): Custom brand watermark/kit name
+- `brandColor` (hex, optional): Primary accent hex color
+- `autorun` (`true` | `false`, default `true`)
+
+### 3. Customer-Embeddable Video Player
+Every generated or library video can be embedded on any website via:
+- Standalone Embed Player: `https://implemento.ai/embed.html?id=<videoId>` (or `?data=<encodedPayload>`)
+- Drop-in Web Component: `<script src="https://implemento.ai/embed.js"></script><implemento-player video-id="<videoId>"></implemento-player>`
+
+## Discovery & Machine-Readable Endpoints
+- [Full Agent Guide](/llms-full.txt): Complete SDK, QA specs, Synthesia MCP, and Embed documentation
+- [A2A Agent Card](/.well-known/agent.json): Agent-to-Agent protocol discovery card
+- [AI Plugin Manifest](/.well-known/ai-plugin.json): OpenAI/Plugin discovery manifest
+- [OpenAPI 3.1 Spec](/openapi.json): Full REST & Agent API specification
+- [Request JSON Schema](/schema/job-request.schema.json): Strict input contract
+- [Result JSON Schema](/schema/job-result.schema.json): Strict output contract
+- [Video Explainer Skill](/skills/video-explainer/SKILL.md): Cloned `petergyang/video-explainer` skill instructions
+- [Synthesia MCP Endpoint](https://mcp.synthesia.io/mcp): Streamable HTTP MCP server for Synthesia Studio & Syren

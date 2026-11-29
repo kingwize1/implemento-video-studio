@@ -1,0 +1,115 @@
+# Implemento AI — Video Explainer Studio (Full Agent Reference)
+
+Canonical Domain: `https://implemento.ai`
+GitHub Pages Mirror: `https://kingwize1.github.io/implemento-video-studio/`
+Cloned Skill: `petergyang/video-explainer` (`/skills/video-explainer/SKILL.md`)
+Connected Remote MCP: Synthesia MCP (`https://mcp.synthesia.io/mcp`)
+
+## 1. Pipeline Architecture
+Every explainer job runs a 5-stage deterministic & verifiable pipeline:
+1. **Fact Verification**: Extracts key claims, figures, entities, and architectural steps from the user's topic, document, codebase, or URL and verifies grounding.
+2. **Script & Storyboard (`script.md`)**: Writes 5–8 voiced scenes (2.5 words/sec, 60–75s target, 120s default cap) or 8–12 silent visual beats, landing the hook in the first 3 seconds and tracing one concrete example end-to-end.
+3. **Voiceover & Visual Rendering**: Compiles scenes for one of three engines:
+   - `motion` (default): 2D kinetic graphics, live SVG/Canvas routes, charts, spring motion
+   - `illustrated`: Warm paper grain, 10fps hand-drawn line boil, gouache/pastel brushstrokes
+   - `3d`: Single-take 3D camera flythroughs, studio lighting, bloom, camera-facing callouts
+4. **10 Automated QA Checks (`qa.py` Parity)**:
+   - Check 1: Resolution (`1920x1080` for `16:9`, `1080x1920` for `9:16`, `1080x1080` for `1:1`)
+   - Check 2: Frame Rate (`30 fps`)
+   - Check 3: Audio Stream Present (or intentional silent mode)
+   - Check 4: A/V Sync (`<= 1 frame / 33.3ms`)
+   - Check 5: Duration Cap (`<= Max duration + 2.0s grace`)
+   - Check 6: Loudness Target (`-15 to -13 LUFS`, or unvoiced pass)
+   - Check 7: Peak Ceiling (`<= -1.0 dBFS`)
+   - Check 8: Zero Black Gaps (`blackdetect`)
+   - Check 9: Motion Liveliness (real upper-80% frame pixel-diff analysis: active ratio >= 65%, max frozen stretch < 4.0s)
+   - Check 10: HyperFrames Lint / Runtime / Layout / Contrast & Caption Safe-Zone (`y < 860` on `16:9`, `y < 1400` on `9:16`)
+5. **Second-Agent Visual Frame Reviewer**:
+   - Inspects rendered `contact.jpg` & `opening.jpg` with fresh context (mode + hook only).
+   - Rejects any frame reading as a static slide deck or generic clip art, or lacking visual transformation every 2–3 seconds in the opening 15 seconds.
+   - Automatically triggers revision rounds until `APPROVED` before delivery.
+6. **Browser Review & Iteration**:
+   - Frame-accurate playback (`Space`, `←`/`→`, `Shift+arrows`, `0.25x–2x`), scene timeline, frame-pinned feedback notes (`C`), version history & undo/restore, WebM export, and instant publish to the embeddable customer player.
+
+## 2. JavaScript Agent SDK (`window.ImplementoVideoAPI`)
+Available on both `/` (`index.html`) and `/agent.html`:
+
+```js
+// Generate a complete verified, QA-checked explainer video
+const result = await window.ImplementoVideoAPI.generate({
+  topic: "How vector databases retrieve embeddings",
+  sourceType: "topic", // "topic" | "doc" | "codebase" | "url"
+  sourceContent: "",
+  style: "motion",     // "motion" | "illustrated" | "3d"
+  theme: "default",    // "default" | "paper" | "blueprint"
+  depth: "technical",  // "general" | "eli5" | "technical"
+  length: 60,
+  aspect: "16:9",      // "16:9" | "9:16" | "1:1"
+  captions: true,
+  silent: false,
+  avatar: "elena",     // "none" | "elena" | "marcus" | "priya" | "kenji" | "sofia" | "david"
+  lang: "en",
+  brandKit: { name: "Acme Corp", primary: "#3b82f6", watermark: true },
+  glossary: [{ term: "HNSW", locked: true }]
+});
+
+// Inspect outputs to return to your user:
+// result.id, result.title, result.scriptMarkdown, result.facts,
+// result.qaReport (10 checks), result.frameReview (second-agent verdict),
+// result.playerUrl, result.embedUrl, result.embedCodeIframe, result.embedCodeScript
+```
+
+Additional SDK methods:
+- `window.ImplementoVideoAPI.getLastResult()` -> returns latest job result JSON
+- `window.ImplementoVideoAPI.listVideos()` -> returns all made videos in workspace library
+- `window.ImplementoVideoAPI.getEmbedCode(videoId, options)` -> returns iframe, script, React & share URL
+- `window.ImplementoVideoAPI.submitFeedback(videoId, comments, overall)` -> iterates & creates next version
+- `window.ImplementoVideoAPI.translateVideo(videoId, targetLang, glossary)` -> localizes script & captions
+- `window.ImplementoVideoAPI.getSynthesiaMcpConfig()` -> returns MCP config for `https://mcp.synthesia.io/mcp`
+
+## 3. Synthesia Studio Parity & MCP Integration
+Install in `~/.gemini/config/mcp_config.json` (Antigravity) or any MCP Streamable HTTP client:
+```json
+{
+  "mcpServers": {
+    "synthesia": {
+      "url": "https://mcp.synthesia.io/mcp"
+    }
+  }
+}
+```
+Duplicated Studio capabilities available natively in Implemento AI:
+- AI Avatars (Stock presenters, Instant/Custom avatar upload, Interactive Conversational Avatar WebRTC config)
+- Enterprise Templates with dynamic `{{variable}}` bindings
+- Brand Kits & Governance locks (colors, fonts, logo watermark, intro/outro bumpers)
+- 140+ Languages, AI Dubbing & Lip-Sync, Localization Glossaries
+- Interactive Video Hotspots, Clickable CTAs & In-Video Quiz Overlays
+- Syren-style iterative prompt revision with version history & undo/restore
+- Programmatic Video API JSON runner & batch queue
+
+## 4. Customer Embed Player (`embed.html` & `embed.js`)
+Embed on any customer site:
+```html
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;">
+  <iframe
+    src="https://implemento.ai/embed.html?id=black-holes-motion&captions=true"
+    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+    allow="autoplay; fullscreen; picture-in-picture"
+    allowfullscreen
+    loading="lazy"
+    title="Implemento AI Explainer Video">
+  </iframe>
+</div>
+```
+PostMessage API from host page to iframe:
+- `{ type: "implemento:play" }`
+- `{ type: "implemento:pause" }`
+- `{ type: "implemento:seek", time: 12.5 }`
+- `{ type: "implemento:setCaptions", enabled: true }`
+- `{ type: "implemento:setLanguage", lang: "es" }`
+
+Events emitted by iframe to host page:
+- `{ type: "implemento:ready", videoId, duration }`
+- `{ type: "implemento:timeupdate", currentTime, duration, sceneId }`
+- `{ type: "implemento:ctaClick", label, url, sceneId }`
+- `{ type: "implemento:ended", videoId }`

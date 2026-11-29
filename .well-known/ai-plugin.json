@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Implemento AI Video Explainer",
+  "name_for_model": "implemento_video_explainer",
+  "description_for_human": "Create verified, QA-checked Motion, Illustrated, or 3D explainer videos with AI Avatars, Brand Kits, 140+ languages, and embeddable customer video players.",
+  "description_for_model": "Generate animated explainer videos from any topic, document, codebase, or URL. Supports Motion, Illustrated, and 3D styles, ELI5/General/Technical depth, custom length, silent mode, 16:9/9:16/1:1 aspect ratios, 10 automated QA checks, second-agent anti-slide-deck frame review, Synthesia-parity Avatars/Templates/Brand Kits/Localization/Interactive CTAs, and customer-embeddable iframe player codes. Autonomous browser agents can invoke https://implemento.ai/agent.html?topic=...&autorun=true and read JSON from #agent-result-json.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://implemento.ai/openapi.json"
+  },
+  "logo_url": "https://implemento.ai/assets/motion.jpg",
+  "contact_email": "support@implemento.ai",
+  "legal_info_url": "https://implemento.ai"
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Implemento AI — Embeddable Explainer Player</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; background: #070709; color: #f8fafc; overflow: hidden; font: 13px/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .wrap { position: relative; width: 100%; height: 100%; display: grid; place-items: center; background: #070709; }
+    canvas { width: 100%; height: 100%; object-fit: contain; display: block; cursor: pointer; }
+    .big-play {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: radial-gradient(circle, rgba(0,0,0,0.22), rgba(0,0,0,0.52));
+      cursor: pointer; transition: opacity 0.18s; z-index: 4;
+    }
+    .big-play.hidden { opacity: 0; pointer-events: none; }
+    .big-play-btn {
+      width: 68px; height: 68px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45);
+      background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 24px;
+      display: grid; place-items: center; padding-left: 4px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55); backdrop-filter: blur(8px);
+      transition: transform 0.14s;
+    }
+    .big-play:hover .big-play-btn { transform: scale(1.07); }
+    .cta-pill {
+      position: absolute; top: 16px; right: 16px; z-index: 6;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.26);
+      background: rgba(15, 23, 42, 0.9); color: #fff; font-size: 12px; font-weight: 700;
+      text-decoration: none; display: none; align-items: center; gap: 6px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.45); backdrop-filter: blur(8px);
+    }
+    .cta-pill.visible { display: inline-flex; }
+    .controls {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+      padding: 26px 14px 10px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.88));
+      display: flex; flex-direction: column; gap: 8px;
+      transition: opacity 0.2s;
+    }
+    .bar {
+      position: relative; height: 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.2); cursor: pointer; overflow: hidden;
+    }
+    .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: #3b82f6; width: 0%; pointer-events: none; }
+    .bar-seg { position: absolute; top: 0; bottom: 0; border-right: 2px solid rgba(7,7,9,0.75); pointer-events: none; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn {
+      padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 11.5px; font-weight: 600;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.18); }
+    .ctrl-btn.on { border-color: #3b82f6; background: rgba(59,130,246,0.32); }
+    .tc { font: 11.5px ui-monospace, Menlo, monospace; color: #e2e8f0; }
+    .scene-tag { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+    .push { margin-left: auto; }
+    .badge-link {
+      font-size: 11px; color: #94a3b8; text-decoration: none; font-weight: 600;
+      padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.06);
+    }
+    .badge-link:hover { color: #fff; }
+    select.lang-sel {
+      background: rgba(15,23,42,0.85); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px; padding: 3px 6px; font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="wrap">
+    <canvas id="stage" aria-label="Implemento AI Embedded Explainer Video"></canvas>
+    <a id="cta" class="cta-pill" href="https://implemento.ai" target="_blank" rel="noopener">Explore →</a>
+    <div id="big-play" class="big-play" role="button" aria-label="Play video">
+      <div class="big-play-btn">▶</div>
+    </div>
+    <div class="controls" id="controls">
+      <div class="bar" id="bar"><div class="bar-fill" id="fill"></div></div>
+      <div class="row">
+        <button id="play" class="ctrl-btn" type="button">▶</button>
+        <span id="tc" class="tc">0:00 / 1:00</span>
+        <span id="scene" class="scene-tag"></span>
+        <span class="push"></span>
+        <button id="cc" class="ctrl-btn on" type="button" title="Toggle captions">CC</button>
+        <button id="voice" class="ctrl-btn" type="button" title="Toggle voiceover">🔊 Voice</button>
+        <select id="lang" class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="ja">JA</option>
+        </select>
+        <button id="fs" class="ctrl-btn" type="button" title="Fullscreen">⛶</button>
+        <a id="brand-link" class="badge-link" href="https://implemento.ai" target="_blank" rel="noopener">implemento.ai</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SAMPLE_LIBRARY_VIDEOS } from "./js/catalog.js";
+    import { decodeVideoPayload, generateExplainerJob, localizeScenes } from "./js/engine.js";
+    import { ExplainerRenderer } from "./js/renderer.js";
+
+    const q = new URLSearchParams(location.search);
+    const id = q.get("id");
+    const packed = q.get("data");
+    const topic = q.get("topic");
+    const accent = q.get("accent") || "";
+    const whitelabel = q.get("whitelabel") === "true";
+    const captionsParam = q.get("captions");
+    const autoplay = q.get("autoplay") === "true";
+    const muted = q.get("muted") === "true";
+    const initLang = q.get("lang") || "";
+
+    if (whitelabel) document.getElementById("brand-link").style.display = "none";
+
+    function loadSavedLibrary() {
+      try { return JSON.parse(localStorage.getItem("implemento:library:v1") || "[]"); } catch { return []; }
+    }
+
+    async function resolveVideo() {
+      if (packed) {
+        const decoded = decodeVideoPayload(packed);
+        if (decoded && decoded.scenes) return decoded;
+      }
+      if (id) {
+        const saved = loadSavedLibrary().find((v) => v.id === id);
+        if (saved) return saved;
+        const sample = SAMPLE_LIBRARY_VIDEOS.find((v) => v.id === id);
+        if (sample) return structuredClone(sample);
+      }
+      if (topic) {
+        return await generateExplainerJob({
+          topic,
+          style: q.get("style") || "motion",
+          depth: q.get("depth") || "general",
+          aspect: q.get("aspect") || "16:9",
+          length: Number(q.get("length")) || 45,
+          captions: captionsParam !== "false",
+          silent: muted,
+          lang: initLang || "en",
+        }, { strictSecondAgentPass: false });
+      }
+      return structuredClone(SAMPLE_LIBRARY_VIDEOS[0]);
+    }
+
+    const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+    const video = await resolveVideo();
+    const baseScenes = structuredClone(video.scenes);
+    if (initLang && initLang !== (video.config.lang || "en")) {
+      video.config.lang = initLang;
+      video.scenes = localizeScenes(baseScenes, initLang, video.config.glossary || []);
+    }
+    document.getElementById("lang").value = ["en","es","fr","de","ja"].includes(video.config.lang) ? video.config.lang : "en";
+
+    const canvas = document.getElementById("stage");
+    const ccBtn = document.getElementById("cc");
+    const voiceBtn = document.getElementById("voice");
+    const playBtn = document.getElementById("play");
+    const bigPlay = document.getElementById("big-play");
+    const bar = document.getElementById("bar");
+    const fill = document.getElementById("fill");
+    const ctaEl = document.getElementById("cta");
+
+    let captionsOn = captionsParam !== null ? captionsParam !== "false" : video.config.captions !== false;
+    let voiceOn = !muted && !video.config.silent && false; // off by default in iframe until toggled
+    ccBtn.classList.toggle("on", captionsOn);
+    if (accent) fill.style.background = accent;
+
+    const renderer = new ExplainerRenderer(canvas, video, {
+      enableSpeech: voiceOn,
+      whitelabel,
+      accentOverride: accent,
+      captionsOverride: captionsOn,
+    });
+
+    // Draw scene markers on scrub bar
+    video.scenes.forEach((s) => {
+      const seg = document.createElement("div");
+      seg.className = "bar-seg";
+      seg.style.left = `${(s.start / renderer.duration) * 100}%`;
+      seg.style.width = `${((s.end - s.start) / renderer.duration) * 100}%`;
+      bar.appendChild(seg);
+    });
+
+    function syncUI(t, dur, scene) {
+      document.getElementById("tc").textContent = `${fmt(t)} / ${fmt(dur)}`;
+      document.getElementById("scene").textContent = scene?.title || "";
+      fill.style.width = `${(t / Math.max(1, dur)) * 100}%`;
+      const cta = video.config?.interactiveCta;
+      if (cta?.enabled && t >= (cta.atSecond ?? dur * 0.7)) {
+        ctaEl.textContent = `${cta.label || "Learn More"} →`;
+        ctaEl.href = cta.url || "https://implemento.ai";
+        ctaEl.classList.add("visible");
+      } else {
+        ctaEl.classList.remove("visible");
+      }
+    }
+
+    renderer.on("timeupdate", ({ currentTime, duration, scene }) => {
+      syncUI(currentTime, duration, scene);
+      window.parent?.postMessage({ type: "implemento:timeupdate", videoId: video.id, currentTime, duration, sceneId: scene?.id }, "*");
+    });
+    renderer.on("playstate", ({ playing }) => {
+      playBtn.textContent = playing ? "❚❚" : "▶";
+      bigPlay.classList.toggle("hidden", playing);
+    });
+    renderer.on("ended", () => {
+      window.parent?.postMessage({ type: "implemento:ended", videoId: video.id }, "*");
+    });
+
+    const toggle = () => renderer.toggle();
+    playBtn.onclick = toggle;
+    bigPlay.onclick = toggle;
+    canvas.onclick = toggle;
+    bar.onclick = (e) => {
+      const r = bar.getBoundingClientRect();
+      renderer.seek(((e.clientX - r.left) / r.width) * renderer.duration);
+    };
+    ccBtn.onclick = () => {
+      captionsOn = !captionsOn;
+      ccBtn.classList.toggle("on", captionsOn);
+      renderer.options.captionsOverride = captionsOn;
+      renderer.renderFrame(renderer.currentTime);
+    };
+    voiceBtn.onclick = () => {
+      voiceOn = !voiceOn;
+      voiceBtn.classList.toggle("on", voiceOn);
+      renderer.options.enableSpeech = voiceOn;
+      if (!voiceOn && window.speechSynthesis) window.speechSynthesis.cancel();
+    };
+    document.getElementById("lang").onchange = (e) => {
+      const lc = e.target.value;
+      video.config.lang = lc;
+      video.scenes = lc === "en" ? structuredClone(baseScenes) : localizeScenes(baseScenes, lc, video.config.glossary || []);
+      renderer.setVideo(video);
+    };
+    document.getElementById("fs").onclick = () => {
+      const el = document.getElementById("wrap");
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    ctaEl.onclick = () => {
+      window.parent?.postMessage({ type: "implemento:ctaClick", videoId: video.id, label: ctaEl.textContent, url: ctaEl.href }, "*");
+    };
+
+    // Host Website postMessage Control API
+    window.addEventListener("message", (ev) => {
+      const msg = ev.data || {};
+      if (msg.type === "implemento:play") renderer.play();
+      else if (msg.type === "implemento:pause") renderer.pause();
+      else if (msg.type === "implemento:seek") renderer.seek(Number(msg.time) || 0);
+      else if (msg.type === "implemento:setCaptions") {
+        captionsOn = !!msg.enabled;
+        ccBtn.classList.toggle("on", captionsOn);
+        renderer.options.captionsOverride = captionsOn;
+        renderer.renderFrame(renderer.currentTime);
+      } else if (msg.type === "implemento:setLanguage" && msg.lang) {
+        video.config.lang = msg.lang;
+        video.scenes = msg.lang === "en" ? structuredClone(baseScenes) : localizeScenes(baseScenes, msg.lang, video.config.glossary || []);
+        renderer.setVideo(video);
+      }
+    });
+
+    syncUI(0, renderer.duration, renderer.getSceneAt(0));
+    window.parent?.postMessage({ type: "implemento:ready", videoId: video.id, duration: renderer.duration, title: video.title }, "*");
+    if (autoplay) renderer.play();
+  </script>
+</body>
+</html>

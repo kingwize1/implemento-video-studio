@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://implemento.ai/schema/job-result.schema.json",
+  "title": "ImplementoVideoJobResult",
+  "type": "object",
+  "required": ["id", "version", "title", "config", "facts", "scenes", "scriptMarkdown", "qaReport", "frameReview", "embed"],
+  "properties": {
+    "id": { "type": "string" },
+    "version": { "type": "integer" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "title": { "type": "string" },
+    "hook": { "type": "string" },
+    "config": { "$ref": "/schema/job-request.schema.json" },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim": { "type": "string" },
+          "source": { "type": "string" },
+          "verified": { "type": "boolean" },
+          "confidence": { "type": "number" }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "start": { "type": "number" },
+          "end": { "type": "number" },
+          "title": { "type": "string" },
+          "layout": { "type": "string" },
+          "visual": { "type": "string" },
+          "callout": { "type": "string" },
+          "metric": { "type": "string" },
+          "spoken": { "type": "string" },
+          "sfxCue": { "type": "string" }
+        }
+      }
+    },
+    "scriptMarkdown": { "type": "string" },
+    "qaReport": {
+      "type": "object",
+      "properties": {
+        "passedCount": { "type": "integer" },
+        "totalCount": { "type": "integer" },
+        "allPassed": { "type": "boolean" },
+        "checks": { "type": "array" }
+      }
+    },
+    "frameReview": {
+      "type": "object",
+      "properties": {
+        "verdict": { "type": "string", "enum": ["APPROVED", "REVISED_AND_APPROVED", "REJECTED"] },
+        "revisionRounds": { "type": "integer" },
+        "slideDeckDetected": { "type": "boolean" },
+        "clipArtDetected": { "type": "boolean" },
+        "openingDynamicPass": { "type": "boolean" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "embed": {
+      "type": "object",
+      "properties": {
+        "playerUrl": { "type": "string" },
+        "embedUrl": { "type": "string" },
+        "embedCodeIframe": { "type": "string" },
+        "embedCodeScript": { "type": "string" },
+        "embedCodeReact": { "type": "string" }
+      }
+    }
+  }
+}
