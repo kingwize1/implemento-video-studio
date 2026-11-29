@@ -1,12 +1,12 @@
 {
-  "name": "Implemento AI Video Explainer Studio",
-  "description": "AI-agent-friendly explainer video studio combining petergyang/video-explainer (Motion, Illustrated, 3D, 10 automated QA checks, dual-agent visual frame review, browser review loop) with Synthesia Studio parity (AI Avatars, Brand Kits, Templates, 140+ Language Localization, Interactive Hotspots, MCP) and universal customer-embeddable video playback.",
+  "name": "Implemento AI Intelligent Video Workspace",
+  "description": "AI-agent-friendly Intelligent Video Workspace uniting OpenMontage (12 agentic production pipelines, Backlot Living Storyboards, Script & Shot Approval Gates), petergyang/video-explainer (Motion, Illustrated, 3D, 10 automated QA checks, dual-agent visual review), Synthesia Studio parity & MCP, and universal customer-embeddable video players.",
   "url": "https://implemento.ai",
   "provider": {
     "organization": "Implemento AI",
     "url": "https://implemento.ai"
   },
-  "version": "1.0.0",
+  "version": "2.0.0",
   "documentationUrl": "https://implemento.ai/llms-full.txt",
   "capabilities": {
     "streaming": false,
@@ -14,28 +14,26 @@
     "stateTransitionHistory": true,
     "headlessUrlInvocation": true,
     "browserJsSdk": "window.ImplementoVideoAPI",
+    "openMontageBacklot": "https://implemento.ai/workspace.html#openmontage",
+    "explainerStudio": "https://implemento.ai/workspace.html#create",
     "embeddablePlayer": "https://implemento.ai/embed.html"
   },
   "defaultInputModes": ["text/plain", "application/json", "text/markdown"],
   "defaultOutputModes": ["application/json", "text/markdown", "text/html", "video/webm"],
   "skills": [
     {
+      "id": "openmontage-storyboard-production",
+      "name": "OpenMontage Storyboard & Production Approval",
+      "description": "Build shot-by-shot storyboards across 12 OpenMontage pipelines, analyze reference videos, pause at Script & Storyboard Approval Gates, and produce approved videos inside the workspace.",
+      "tags": ["openmontage", "storyboard", "approval-gate", "backlot", "video-production"],
+      "endpoint": "https://implemento.ai/agent.html?engine=openmontage"
+    },
+    {
       "id": "generate-explainer-video",
       "name": "Generate Explainer Video",
       "description": "Turn any topic, document, codebase, or URL into a verified Motion, Illustrated, or 3D explainer video with 10 QA checks, second-agent frame review, playable URL, and embeddable iframe code.",
       "tags": ["video", "explainer", "motion", "illustrated", "3d", "qa", "embed", "synthesia"],
-      "examples": [
-        "Generate a 60s Motion explainer video on how black holes form with captions",
-        "Create a vertical 9:16 ELI5 Illustrated explainer for our onboarding doc in Spanish",
-        "Build a technical 3D architecture walkthrough of our GitHub repository with an AI presenter and customer embed code"
-      ],
-      "endpoint": "https://implemento.ai/agent.html"
-    },
-    {
-      "id": "audit-and-review-video",
-      "name": "10-Check QA & Second-Agent Frame Review",
-      "description": "Run all 10 automated qa.py checks (resolution, 30fps, A/V sync, duration cap, LUFS loudness, peak, black gaps, upper-canvas motion liveliness, HyperFrames layout/contrast) plus fresh-eyes slide-deck and clip-art rejection.",
-      "tags": ["qa", "review", "hyperframes", "visual-audit"]
+      "endpoint": "https://implemento.ai/agent.html?engine=video-explainer"
     },
     {
       "id": "localize-and-embed",
@@ -54,7 +52,8 @@
     "llmsTxt": "https://implemento.ai/llms.txt",
     "llmsFullTxt": "https://implemento.ai/llms-full.txt",
     "openApi": "https://implemento.ai/openapi.json",
-    "skillMd": "https://implemento.ai/skills/video-explainer/SKILL.md",
+    "openMontageSkillMd": "https://implemento.ai/skills/openmontage/SKILL.md",
+    "videoExplainerSkillMd": "https://implemento.ai/skills/video-explainer/SKILL.md",
     "requestSchema": "https://implemento.ai/schema/job-request.schema.json",
     "resultSchema": "https://implemento.ai/schema/job-result.schema.json"
   }

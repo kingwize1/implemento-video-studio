@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Implemento AI — Headless AI Agent Explainer Endpoint</title>
-  <meta name="description" content="Zero-clutter headless endpoint for AI agents to generate verified, 10-QA-checked, embeddable explainer videos and retrieve structured JSON output." />
+  <title>Implemento AI — Headless AI Agent Endpoint (OpenMontage + Explainer Studio)</title>
+  <meta name="description" content="Zero-clutter headless endpoint for AI agents to build OpenMontage storyboards or verified 10-QA explainer videos and retrieve structured JSON output." />
   <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs Guide" />
   <link rel="alternate" type="application/json" href="./openapi.json" title="OpenAPI 3.1 Spec" />
   <style>
@@ -13,37 +13,44 @@
     .meta { color: #a1a1aa; margin-bottom: 16px; }
     .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     input, select, button { padding: 8px 10px; border-radius: 7px; border: 1px solid #3f3f46; background: #18181b; color: #fff; font: inherit; }
-    button { background: #3b82f6; border-color: #3b82f6; font-weight: 700; cursor: pointer; }
+    button { background: #0066FF; border-color: #0066FF; font-weight: 700; cursor: pointer; }
     pre { background: #09090b; border: 1px solid #27272a; border-radius: 10px; padding: 16px; overflow: auto; font: 12px/1.55 "JetBrains Mono", ui-monospace, monospace; max-height: 68vh; }
     .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(16,185,129,0.18); color: #34d399; }
     a { color: #60a5fa; }
   </style>
 </head>
-<body data-service="implemento-video-explainer" data-status="idle">
+<body data-service="implemento-video-workspace" data-status="idle">
   <h1>Implemento AI — Headless Agent Service Endpoint <span id="status-badge" class="pill">READY</span></h1>
   <p class="meta">
-    Autonomous AI agents: pass <code>?topic=...&amp;style=motion&amp;depth=general&amp;length=60&amp;aspect=16:9&amp;captions=true&amp;autorun=true</code> and read structured JSON from <code>#agent-result-json</code> once <code>document.body.dataset.status === "complete"</code>.
-    · <a href="./index.html">Open Full Studio UI</a> · <a href="./llms.txt">/llms.txt</a> · <a href="./.well-known/agent.json">A2A Card</a> · <a href="./openapi.json">OpenAPI</a>
+    Autonomous AI agents: pass <code>?engine=openmontage&amp;pipeline=animated-explainer&amp;topic=...&amp;autorun=true</code> (or <code>engine=video-explainer&amp;style=motion</code>) and read structured JSON from <code>#agent-result-json</code> once <code>document.body.dataset.status === "complete"</code>.
+    · <a href="./index.html">Home</a> · <a href="./workspace.html">Open Workspace</a> · <a href="./llms.txt">/llms.txt</a> · <a href="./skills/openmontage/SKILL.md">OpenMontage Skill</a> · <a href="./skills/video-explainer/SKILL.md">Video Explainer Skill</a>
   </p>
 
   <form id="agent-form" class="bar" aria-label="Agent Video Job Parameters">
-    <input id="f-topic" name="topic" placeholder="Topic, doc summary, codebase, or URL" style="flex:1;min-width:240px;" required />
+    <select id="f-engine" name="engine">
+      <option value="openmontage">OpenMontage Storyboard</option>
+      <option value="video-explainer">Explainer Video Studio</option>
+    </select>
+    <select id="f-pipeline" name="pipeline">
+      <option value="animated-explainer">animated-explainer</option>
+      <option value="cinematic">cinematic</option>
+      <option value="documentary-montage">documentary-montage</option>
+      <option value="animation">animation</option>
+      <option value="avatar-spokesperson">avatar-spokesperson</option>
+      <option value="screen-demo">screen-demo</option>
+      <option value="clip-factory">clip-factory (9:16)</option>
+    </select>
+    <input id="f-topic" name="topic" placeholder="Topic, doc summary, codebase, or URL" style="flex:1;min-width:220px;" required />
     <select id="f-style" name="style">
       <option value="motion">Motion (default)</option>
       <option value="illustrated">Illustrated</option>
       <option value="3d">3D</option>
-    </select>
-    <select id="f-depth" name="depth">
-      <option value="general">General</option>
-      <option value="eli5">ELI5</option>
-      <option value="technical">Technical</option>
     </select>
     <select id="f-aspect" name="aspect">
       <option value="16:9">16:9</option>
       <option value="9:16">9:16</option>
       <option value="1:1">1:1</option>
     </select>
-    <input id="f-length" name="length" type="number" min="30" max="180" value="60" style="width:78px;" />
     <button id="run-btn" type="submit">Generate JSON Result</button>
   </form>
 
@@ -52,6 +59,7 @@
 
   <script type="module">
     import { generateExplainerJob, buildEmbedArtifacts } from "./js/engine.js";
+    import { createOpenMontageProduction, finalizeOpenMontageProduction } from "./js/openmontage.js";
     import { PRODUCTION_DOMAIN, SYNTHESIA_MCP_URL } from "./js/catalog.js";
 
     const q = new URLSearchParams(location.search);
@@ -64,10 +72,30 @@
     async function runJob(req) {
       document.body.dataset.status = "running";
       badge.textContent = "RUNNING PIPELINE…";
-      const video = await generateExplainerJob(req, { baseDomain: PRODUCTION_DOMAIN });
-      // Strip heavy base64 contact frames from the lightweight JSON summary while keeping metadata & audit verdicts
+
+      let video;
+      let storyboard = null;
+      if (req.engine === "openmontage") {
+        const prod = await createOpenMontageProduction(req);
+        video = req.autoApprove !== false ? finalizeOpenMontageProduction(prod) : prod.baseVideo;
+        storyboard = {
+          productionId: prod.productionId,
+          pipelineId: prod.pipelineId,
+          runtime: prod.runtime,
+          stage: prod.stage,
+          gates: prod.gates,
+          budget: prod.budget,
+          workspaceApprovalUrl: `${PRODUCTION_DOMAIN}/workspace.html#openmontage`,
+          shots: prod.shots.map(({ thumb, ...rest }) => rest),
+          runLog: prod.runLog,
+        };
+      } else {
+        video = await generateExplainerJob(req, { baseDomain: PRODUCTION_DOMAIN });
+      }
+
       const cleanResult = {
         service: "implemento.ai",
+        engine: req.engine || "video-explainer",
         status: "complete",
         id: video.id,
         version: video.version,
@@ -75,6 +103,7 @@
         title: video.title,
         hook: video.hook,
         config: video.config,
+        storyboard,
         facts: video.facts,
         scenes: video.scenes,
         scriptMarkdown: video.scriptMarkdown,
@@ -85,15 +114,13 @@
           slideDeckDetected: video.frameReview.slideDeckDetected,
           clipArtDetected: video.frameReview.clipArtDetected,
           openingDynamicPass: video.frameReview.openingDynamicPass,
-          auditLog: video.frameReview.auditLog,
           notes: video.frameReview.notes,
         },
         embed: video.embed,
-        liveMirrorEmbed: buildEmbedArtifacts(video, { baseDomain: location.origin + location.pathname.replace(/\/agent\.html$/, "") }),
+        workspaceReviewUrl: `${PRODUCTION_DOMAIN}/workspace.html#review`,
         synthesiaMcp: { url: SYNTHESIA_MCP_URL, transport: "streamable-http" },
       };
 
-      // Persist in shared workspace library so embed/player opens it immediately on same origin
       try {
         const lib = JSON.parse(localStorage.getItem("implemento:library:v1") || "[]");
         lib.unshift(video);
@@ -105,7 +132,7 @@
       outEl.textContent = serialized;
       jsonTag.textContent = serialized;
       document.body.dataset.status = "complete";
-      badge.textContent = `COMPLETE · QA ${cleanResult.qaReport.passedCount}/${cleanResult.qaReport.totalCount} · ${cleanResult.frameReview.verdict}`;
+      badge.textContent = `COMPLETE · ${cleanResult.engine.toUpperCase()} · QA ${cleanResult.qaReport.passedCount}/${cleanResult.qaReport.totalCount}`;
       return cleanResult;
     }
 
@@ -117,11 +144,13 @@
     window.VideoExplainerAgentAPI = window.ImplementoVideoAPI;
 
     const initReq = {
-      topic: q.get("topic") || "How AI agents build verified explainer videos",
+      engine: q.get("engine") || (q.get("pipeline") ? "openmontage" : "video-explainer"),
+      pipelineId: q.get("pipeline") || "animated-explainer",
+      referenceUrl: q.get("referenceUrl") || "",
+      topic: q.get("topic") || "How AI agents storyboard and approve studio videos",
       sourceType: q.get("sourceType") || "topic",
       sourceContent: q.get("sourceContent") || "",
       style: q.get("style") || "motion",
-      theme: q.get("theme") || undefined,
       depth: q.get("depth") || "general",
       length: Number(q.get("length")) || 60,
       aspect: q.get("aspect") || "16:9",
@@ -129,23 +158,24 @@
       silent: q.get("silent") === "true",
       avatar: q.get("avatar") || "none",
       lang: q.get("lang") || "en",
-      brandKit: q.get("brandName") || q.get("brandColor") ? { name: q.get("brandName") || "Implemento AI", primary: q.get("brandColor") || "#3B82F6" } : undefined,
+      autoApprove: q.get("autoApprove") !== "false",
     };
 
+    document.getElementById("f-engine").value = initReq.engine;
+    document.getElementById("f-pipeline").value = initReq.pipelineId;
     document.getElementById("f-topic").value = initReq.topic;
     document.getElementById("f-style").value = initReq.style;
-    document.getElementById("f-depth").value = initReq.depth;
     document.getElementById("f-aspect").value = initReq.aspect;
-    document.getElementById("f-length").value = String(initReq.length);
 
     document.getElementById("agent-form").onsubmit = (e) => {
       e.preventDefault();
       runJob({
+        engine: document.getElementById("f-engine").value,
+        pipelineId: document.getElementById("f-pipeline").value,
         topic: document.getElementById("f-topic").value,
         style: document.getElementById("f-style").value,
-        depth: document.getElementById("f-depth").value,
         aspect: document.getElementById("f-aspect").value,
-        length: Number(document.getElementById("f-length").value) || 60,
+        length: 60,
         captions: true,
       });
     };

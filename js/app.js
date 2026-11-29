@@ -15,6 +15,13 @@ import {
   localizeScenes,
   encodeVideoPayload,
 } from "./engine.js";
+import {
+  OPENMONTAGE_PIPELINES,
+  BACKLOT_STAGES,
+  createOpenMontageProduction,
+  retakeStoryboardShot,
+  finalizeOpenMontageProduction,
+} from "./openmontage.js";
 import { ExplainerRenderer } from "./renderer.js";
 
 const STORAGE_LIB_KEY = "implemento:library:v1";
@@ -721,11 +728,215 @@ function syncAgentResultTag() {
   $("agent-url-recipe").textContent = `${PRODUCTION_DOMAIN}/agent.html?${q.toString()}`;
 }
 
+// ==================== OPENMONTAGE BACKLOT LIVING STORYBOARD ====================
+function populateOpenMontageControls() {
+  const sel = $("om-pipeline");
+  if (!sel) return;
+  sel.innerHTML = OPENMONTAGE_PIPELINES.map((p) => `<option value="${p.id}">${p.name} (${p.runtime})</option>`).join("");
+  const syncDesc = () => {
+    const p = OPENMONTAGE_PIPELINES.find((x) => x.id === sel.value) || OPENMONTAGE_PIPELINES[0];
+    $("om-pipeline-desc").textContent = `${p.desc} · Provider: ${p.provider} · Est. $${p.costPerShot.toFixed(2)}/shot`;
+  };
+  sel.onchange = syncDesc;
+  syncDesc();
+}
+
+function renderOpenMontageBoard() {
+  const prod = state.openMontageProd;
+  if (!prod || !$("om-storyboard-grid")) return;
+
+  // Stage progress pills
+  const stageIdx = BACKLOT_STAGES.findIndex((s) => s.id === prod.stage);
+  $("om-stages").innerHTML = BACKLOT_STAGES.map((st, idx) => {
+    const cls = idx < stageIdx ? "done" : idx === stageIdx ? "active" : "";
+    const icon = idx < stageIdx ? "✓" : idx === stageIdx ? "●" : "○";
+    return `<div class="backlot-stage ${cls}"><span>${st.label}</span><span>${icon}</span></div>`;
+  }).join("");
+
+  // Reference analysis card
+  const refCard = $("om-ref-card");
+  if (prod.referenceAnalysis) {
+    const ref = prod.referenceAnalysis;
+    refCard.style.display = "block";
+    refCard.innerHTML = `
+      <div class="card-title"><span>Reference Video Analysis (${ref.platform})</span><span class="pill pill-accent">${ref.detectedAspect}</span></div>
+      <div style="font-size:12.5px;color:var(--text);margin-bottom:8px;"><strong>Pacing &amp; Hook:</strong> ${ref.detectedPacing}</div>
+      <div class="grid-3" style="gap:10px;">
+        ${ref.concepts.map((c) => `
+          <div style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);">
+            <strong style="font-size:12.5px;color:var(--text-strong);">${c.title}</strong>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;">Pipeline: ${c.pipeline} · ${c.estCost}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  } else {
+    refCard.style.display = "none";
+  }
+
+  // Gate banner & counts
+  const approvedShots = prod.shots.filter((s) => s.status === "approved").length;
+  $("om-approval-counter").textContent = `${approvedShots} / ${prod.shots.length} Shots Approved`;
+  $("om-approval-counter").className = `pill ${approvedShots === prod.shots.length ? "pill-good" : "pill-pin"}`;
+  $("om-budget-line").textContent = `Pipeline: ${prod.pipelineName} (${prod.runtime}) · Est. Cost: $${prod.budget.estimatedUsd.toFixed(2)} · Provider Score: ${prod.budget.providerScore}`;
+
+  const banner = $("om-gate-banner");
+  const badge = $("badge-om-gate");
+  if (prod.gates.finalCut === "approved") {
+    banner.className = "gate-banner approved";
+    $("om-gate-title").textContent = "Final Cut Approved & Published to Workspace Library";
+    $("om-gate-sub").textContent = `Video "${prod.title}" passed 10/10 QA and is live in Made Videos & Customer Embed Player.`;
+    badge.textContent = "Live";
+  } else if (prod.gates.script === "approved") {
+    banner.className = "gate-banner";
+    $("om-gate-title").textContent = `Gate 2 · Storyboard Approval (${approvedShots}/${prod.shots.length} shots approved)`;
+    $("om-gate-sub").textContent = "Inspect every visual take, edit shot prompts or request retakes, then click Produce & Open in Player.";
+    badge.textContent = `${approvedShots}/${prod.shots.length}`;
+  } else {
+    banner.className = "gate-banner";
+    $("om-gate-title").textContent = "Gate 1 · Script & Budget Approval Pending";
+    $("om-gate-sub").textContent = `Hook: "${prod.hook}" · Estimated cost $${prod.budget.estimatedUsd.toFixed(2)} (${prod.budget.provider}).`;
+    badge.textContent = "Gate 1";
+  }
+
+  // Filmstrip storyboard cards
+  $("om-storyboard-grid").innerHTML = prod.shots.map((shot, idx) => {
+    const statusCls = shot.status === "approved" ? "approved" : shot.status === "retake_requested" ? "retake" : "";
+    const pillCls = shot.status === "approved" ? "pill-good" : "pill-pin";
+    const pillLabel = shot.status === "approved" ? "APPROVED" : `TAKE #${shot.takeNumber} · REVIEW`;
+    return `
+      <div class="shot-card ${statusCls}">
+        <div class="shot-thumb-wrap">
+          <img src="${shot.thumb}" alt="${shot.shotId} ${shot.title}" />
+          <div class="shot-badges">
+            <span class="pill" style="background:rgba(15,23,42,0.85);color:#fff;">${shot.shotId} · ${shot.duration}s</span>
+            <span class="pill ${pillCls}">${pillLabel}</span>
+          </div>
+        </div>
+        <div class="shot-body">
+          <div class="space-between">
+            <strong style="font-size:13px;color:var(--text-strong);">${shot.title}</strong>
+            <span class="mono" style="font-size:11px;color:var(--muted);">$${shot.costUsd.toFixed(2)} · ★${shot.qualityScore}</span>
+          </div>
+          <div style="font-size:11px;color:var(--accent);font-weight:600;">${shot.camera} · ${shot.provider}</div>
+          <textarea class="textarea om-shot-prompt" data-sidx="${idx}" style="min-height:52px;padding:6px 8px;font-size:11.5px;">${shot.visualPrompt}</textarea>
+          <div style="font-size:11.5px;color:var(--muted);"><em>“${shot.spoken}”</em></div>
+          <div class="row-wrap" style="margin-top:auto;padding-top:4px;">
+            <button type="button" class="btn btn-sm ${shot.status === "approved" ? "" : "btn-primary"} om-approve-shot" data-sidx="${idx}" style="flex:1;">${shot.status === "approved" ? "✓ Approved" : "✓ Approve Shot"}</button>
+            <button type="button" class="btn btn-sm om-retake-shot" data-sidx="${idx}">↻ Retake</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  $("om-storyboard-grid").querySelectorAll(".om-approve-shot").forEach((btn) => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.sidx);
+      const s = prod.shots[idx];
+      s.status = s.status === "approved" ? "awaiting_approval" : "approved";
+      prod.gates.script = "approved";
+      prod.stage = prod.shots.every((x) => x.status === "approved") ? "compose" : "scene_plan";
+      prod.runLog.push({ at: new Date().toISOString(), stage: prod.stage, msg: `Human reviewer marked ${s.shotId} as ${s.status}.` });
+      renderOpenMontageBoard();
+      syncAgentResultTag();
+    };
+  });
+
+  $("om-storyboard-grid").querySelectorAll(".om-retake-shot").forEach((btn) => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.sidx);
+      const ta = $("om-storyboard-grid").querySelector(`.om-shot-prompt[data-sidx="${idx}"]`);
+      retakeStoryboardShot(prod, idx, ta?.value || "");
+      renderOpenMontageBoard();
+      toast(`Generated Take #${prod.shots[idx].takeNumber} for ${prod.shots[idx].shotId}`);
+    };
+  });
+
+  $("om-storyboard-grid").querySelectorAll(".om-shot-prompt").forEach((ta) => {
+    ta.onchange = () => {
+      prod.shots[Number(ta.dataset.sidx)].visualPrompt = ta.value;
+    };
+  });
+
+  // Run log
+  $("om-run-log").innerHTML = prod.runLog.slice(-8).reverse().map((l) => `
+    <div style="font-size:12px;padding:7px 10px;border-radius:7px;background:var(--input-bg);border:1px solid var(--border);display:flex;gap:10px;">
+      <span class="mono" style="color:var(--accent);font-weight:700;text-transform:uppercase;flex-shrink:0;">[${l.stage}]</span>
+      <span>${l.msg}</span>
+    </div>
+  `).join("");
+}
+
+async function buildOpenMontageFromUI(customInput = null) {
+  const btn = $("om-build-btn");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Building OpenMontage Storyboard…"; }
+  const input = customInput || {
+    topic: $("om-topic")?.value.trim() || "How AI agents storyboard and produce studio videos",
+    pipelineId: $("om-pipeline")?.value || "animated-explainer",
+    referenceUrl: $("om-ref-url")?.value.trim() || "",
+    aspect: $("om-aspect")?.value || "16:9",
+    length: Number($("om-length")?.value) || 60,
+    depth: $("om-depth")?.value || "general",
+  };
+  state.openMontageProd = await createOpenMontageProduction(input);
+  renderOpenMontageBoard();
+  syncAgentResultTag();
+  if (btn) { btn.disabled = false; btn.textContent = "🎬 Build OpenMontage Storyboard"; }
+  toast(`OpenMontage Storyboard ready (${state.openMontageProd.shots.length} shots awaiting approval)`);
+  return state.openMontageProd;
+}
+
+function approveAndProduceOpenMontage(openTab = "review") {
+  if (!state.openMontageProd) return null;
+  const video = finalizeOpenMontageProduction(state.openMontageProd);
+  state.activeVideo = video;
+  state.librarySelectedVideo = video;
+  if (!state.library.some((v) => v.id === video.id)) state.library.unshift(video);
+  saveLibrary(state.library);
+  renderOpenMontageBoard();
+  renderPipelineAndQA(video);
+  mountReviewPlayer(video);
+  renderLibraryGrid();
+  syncEmbedStudio();
+  syncAgentResultTag();
+  toast("OpenMontage video produced, verified (10/10 QA) & published!");
+  if (openTab) switchTab(openTab);
+  return video;
+}
+
 // Expose global AI-Agent SDK
 window.ImplementoVideoAPI = {
   async generate(req) {
+    if (req?.engine === "openmontage" || req?.pipelineId) {
+      await buildOpenMontageFromUI(req);
+      if (req.autoApprove !== false) approveAndProduceOpenMontage(null);
+      return JSON.parse($("agent-result-json").textContent);
+    }
     const video = await runFullGeneration(req);
     return JSON.parse($("agent-result-json").textContent);
+  },
+  async createStoryboard(req) {
+    const prod = await buildOpenMontageFromUI(req);
+    return {
+      productionId: prod.productionId,
+      pipelineId: prod.pipelineId,
+      stage: prod.stage,
+      gates: prod.gates,
+      budget: prod.budget,
+      shots: prod.shots.map(({ thumb, ...rest }) => rest),
+      reviewUrl: `${PRODUCTION_DOMAIN}/workspace.html#openmontage`,
+    };
+  },
+  approveStoryboard() {
+    approveAndProduceOpenMontage(null);
+    return this.getLastResult();
+  },
+  retakeShot(shotIndex, customPrompt = "") {
+    if (!state.openMontageProd) return null;
+    retakeStoryboardShot(state.openMontageProd, shotIndex, customPrompt);
+    renderOpenMontageBoard();
+    return state.openMontageProd.shots[shotIndex];
   },
   getLastResult() {
     try { return JSON.parse($("agent-result-json").textContent); } catch { return null; }
@@ -1105,6 +1316,62 @@ function bindEvents() {
   };
   $("btn-copy-agent-json").onclick = () => copyText($("agent-json-output").textContent, "Agent result JSON copied!");
 
+  // OpenMontage Backlot Controls
+  if ($("om-build-btn")) {
+    $("om-build-btn").onclick = () => buildOpenMontageFromUI();
+    $("om-switch-explainer").onclick = () => switchTab("create");
+    $("om-approve-script").onclick = () => {
+      if (!state.openMontageProd) return;
+      state.openMontageProd.gates.script = "approved";
+      state.openMontageProd.stage = "scene_plan";
+      state.openMontageProd.runLog.push({ at: new Date().toISOString(), stage: "scene_plan", msg: "Script & Budget Gate APPROVED. Storyboard filmstrip unlocked for per-shot review." });
+      renderOpenMontageBoard();
+      toast("Script Gate approved! Inspect & approve storyboard shots below.");
+    };
+    $("om-approve-every-shot").onclick = () => {
+      if (!state.openMontageProd) return;
+      state.openMontageProd.gates.script = "approved";
+      state.openMontageProd.gates.storyboard = "approved";
+      state.openMontageProd.stage = "compose";
+      state.openMontageProd.shots.forEach((s) => { s.status = "approved"; });
+      state.openMontageProd.runLog.push({ at: new Date().toISOString(), stage: "compose", msg: `All ${state.openMontageProd.shots.length} storyboard shots approved. Ready for final composition.` });
+      renderOpenMontageBoard();
+      toast("All storyboard shots approved!");
+    };
+    $("om-approve-all-produce").onclick = () => approveAndProduceOpenMontage("review");
+    $("om-produce-final").onclick = () => approveAndProduceOpenMontage("review");
+    $("om-export-manifest").onclick = () => {
+      if (!state.openMontageProd) return;
+      const clean = {
+        ...state.openMontageProd,
+        shots: state.openMontageProd.shots.map(({ thumb, ...rest }) => rest),
+        baseVideo: undefined,
+      };
+      const blob = new Blob([JSON.stringify(clean, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${state.openMontageProd.productionId}-storyboard.json`;
+      a.click();
+      toast("Exported OpenMontage canonical storyboard JSON!");
+    };
+    $("om-replay-btn").onclick = () => {
+      if (!state.openMontageProd) return;
+      const stages = ["idea", "script", "scene_plan", "assets", "compose", "publish"];
+      const prevStage = state.openMontageProd.stage;
+      let i = 0;
+      toast("Replaying OpenMontage production run…");
+      const timer = setInterval(() => {
+        state.openMontageProd.stage = stages[i];
+        renderOpenMontageBoard();
+        i++;
+        if (i >= stages.length) {
+          clearInterval(timer);
+          setTimeout(() => { state.openMontageProd.stage = prevStage; renderOpenMontageBoard(); }, 600);
+        }
+      }, 360);
+    };
+  }
+
   // Global Keyboard Shortcuts in Review Tab
   addEventListener("keydown", (e) => {
     if (!$("view-review").classList.contains("active")) return;
@@ -1120,28 +1387,46 @@ function bindEvents() {
 // ==================== INITIALIZATION & URL AGENT HANDLER ====================
 async function init() {
   populateSelectors();
+  populateOpenMontageControls();
   bindEvents();
 
   const q = new URLSearchParams(location.search);
   const playId = q.get("play");
   const mode = q.get("mode");
   const topic = q.get("topic");
+  const hashTab = (location.hash || "").replace(/^#/, "");
+  const validTabs = ["openmontage", "create", "pipeline", "review", "videos", "synthesia", "agents"];
+
+  // Pre-build initial OpenMontage storyboard on load so Backlot is immediately rich & interactive
+  if ($("om-storyboard-grid")) {
+    await buildOpenMontageFromUI({
+      topic: topic || "How AI agents storyboard, verify, and ship studio-grade product videos",
+      pipelineId: q.get("pipeline") || "animated-explainer",
+      aspect: q.get("aspect") || "16:9",
+      length: Number(q.get("length")) || 60,
+      depth: q.get("depth") || "general",
+    });
+  }
 
   if (mode === "agent" || (topic && q.get("autorun") === "true")) {
-    await runFullGeneration({
-      topic: topic || "How Implemento AI works",
-      sourceType: q.get("sourceType") || "topic",
-      sourceContent: q.get("sourceContent") || "",
-      style: q.get("style") || "motion",
-      depth: q.get("depth") || "general",
-      length: Number(q.get("length")) || 60,
-      aspect: q.get("aspect") || "16:9",
-      captions: q.get("captions") !== "false",
-      silent: q.get("silent") === "true",
-      avatar: q.get("avatar") || "none",
-      lang: q.get("lang") || "en",
-    });
-    switchTab(mode === "agent" ? "agents" : "review");
+    if (q.get("engine") === "openmontage") {
+      approveAndProduceOpenMontage(mode === "agent" ? "agents" : "openmontage");
+    } else {
+      await runFullGeneration({
+        topic: topic || "How Implemento AI works",
+        sourceType: q.get("sourceType") || "topic",
+        sourceContent: q.get("sourceContent") || "",
+        style: q.get("style") || "motion",
+        depth: q.get("depth") || "general",
+        length: Number(q.get("length")) || 60,
+        aspect: q.get("aspect") || "16:9",
+        captions: q.get("captions") !== "false",
+        silent: q.get("silent") === "true",
+        avatar: q.get("avatar") || "none",
+        lang: q.get("lang") || "en",
+      });
+      switchTab(mode === "agent" ? "agents" : "review");
+    }
     $("agent-json-output").textContent = $("agent-result-json").textContent;
     return;
   }
@@ -1164,6 +1449,10 @@ async function init() {
   renderLibraryGrid();
   syncEmbedStudio();
   syncAgentResultTag();
+
+  if (validTabs.includes(hashTab)) {
+    switchTab(hashTab);
+  }
 }
 
 init();

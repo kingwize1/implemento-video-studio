@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Implemento AI — Intelligent Video Workspace (OpenMontage + Explainer Studio)</title>
+  <meta name="description" content="Implemento AI Intelligent Video Workspace: OpenMontage agent storyboards & approval gates, Video Explainer Studio (Motion/Illustrated/3D + 10 QA checks), Synthesia MCP, and customer-embeddable video players." />
+  <link rel="canonical" href="https://implemento.ai/workspace.html" />
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="AI Agents Guide (llms.txt)" />
+  <link rel="alternate" type="application/json" href="./.well-known/agent.json" title="A2A Agent Card" />
+  <link rel="alternate" type="application/json" href="./openapi.json" title="OpenAPI 3.1 Specification" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/studio.css" />
+</head>
+<body data-service="implemento-video-workspace" data-domain="implemento.ai" data-status="ready">
+  <header class="topbar" role="banner">
+    <a class="brand" href="./index.html" style="text-decoration:none;" title="Back to Implemento AI Home">
+      <div class="brand-mark" aria-hidden="true">IA</div>
+      <div>
+        <div class="brand-name">Implemento AI Workspace</div>
+        <div class="brand-sub">
+          <span class="domain-pill">implemento.ai</span>
+          <span>← Vision Home</span>
+        </div>
+      </div>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="Workspace Sections">
+      <button class="tab-btn active" role="tab" data-tab="openmontage" aria-selected="true">🎬 OpenMontage Storyboard <span id="badge-om-gate" class="tab-badge">Gate</span></button>
+      <button class="tab-btn" role="tab" data-tab="create" aria-selected="false">✦ Explainer Studio</button>
+      <button class="tab-btn" role="tab" data-tab="pipeline" aria-selected="false">Pipeline &amp; 10 QA <span id="badge-qa" class="tab-badge">10/10</span></button>
+      <button class="tab-btn" role="tab" data-tab="review" aria-selected="false">Iterate &amp; Review <span id="badge-comments" class="tab-badge">0</span></button>
+      <button class="tab-btn" role="tab" data-tab="videos" aria-selected="false">Made Videos &amp; Embed <span id="badge-videos" class="tab-badge">4</span></button>
+      <button class="tab-btn" role="tab" data-tab="synthesia" aria-selected="false">Synthesia Suite &amp; MCP</button>
+      <button class="tab-btn" role="tab" data-tab="agents" aria-selected="false">AI Agents / API</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="status-pill" title="OpenMontage + video-explainer + Synthesia MCP ready">
+        <span class="dot"></span>
+        <span>OpenMontage + Skill + MCP</span>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" title="Toggle dark/light theme" aria-label="Toggle theme">☀</button>
+    </div>
+  </header>
+
+  <main class="workspace" role="main">
+    <!-- ==================== TAB 0: OPENMONTAGE BACKLOT STORYBOARD & APPROVAL ==================== -->
+    <section id="view-openmontage" class="view-panel active" data-agent-section="openmontage">
+      <div class="stack">
+        <!-- Backlot Control Header -->
+        <div class="card">
+          <div class="space-between" style="margin-bottom:14px;flex-wrap:wrap;">
+            <div>
+              <h1 class="hero-heading" style="font-size:22px;">OpenMontage Backlot — Agentic Storyboard &amp; Production Approval</h1>
+              <p class="subcopy">AI agents select from 12 OpenMontage pipelines, analyze optional reference videos, build shot-by-shot storyboards with cost estimates, and pause at approval gates before final render.</p>
+            </div>
+            <div class="row-wrap">
+              <button id="om-replay-btn" class="btn btn-sm" type="button">▶ Replay Production Run</button>
+              <button id="om-switch-explainer" class="btn btn-sm" type="button">Switch to Classic Explainer Studio →</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:14px;">
+            <div class="stack" style="gap:10px;">
+              <div>
+                <label class="field-label" for="om-topic">Production Brief / Agent Prompt</label>
+                <input id="om-topic" class="input" value="How AI agents storyboard, verify, and ship studio-grade product videos" placeholder="Describe the video, trailer, documentary, or product launch to produce…" />
+              </div>
+              <div class="grid-equal" style="gap:10px;">
+                <div>
+                  <label class="field-label" for="om-pipeline">OpenMontage Pipeline (12 Manifests)</label>
+                  <select id="om-pipeline" class="select"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="om-ref-url">Reference Video URL (Optional: YouTube / Short / Reel)</label>
+                  <input id="om-ref-url" class="input" placeholder="https://youtube.com/shorts/… (analyzes pacing & hook)" />
+                </div>
+              </div>
+            </div>
+
+            <div class="stack" style="gap:10px;">
+              <div class="grid-3" style="gap:8px;">
+                <div>
+                  <label class="field-label" for="om-aspect">Aspect</label>
+                  <select id="om-aspect" class="select">
+                    <option value="16:9">16:9 Widescreen</option>
+                    <option value="9:16">9:16 Vertical</option>
+                    <option value="1:1">1:1 Square</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="om-length">Runtime</label>
+                  <select id="om-length" class="select">
+                    <option value="45">45s Short</option>
+                    <option value="60" selected>60s Target</option>
+                    <option value="75">75s Deep</option>
+                    <option value="90">90s Film</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="om-depth">Tone / Depth</label>
+                  <select id="om-depth" class="select">
+                    <option value="general">General</option>
+                    <option value="eli5">ELI5</option>
+                    <option value="technical">Technical</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row-wrap" style="margin-top:4px;">
+                <button id="om-build-btn" class="btn btn-accent" type="button" style="flex:1;">🎬 Build OpenMontage Storyboard</button>
+                <button id="om-export-manifest" class="btn btn-sm" type="button">⬇ Export Storyboard JSON</button>
+              </div>
+              <div id="om-pipeline-desc" style="font-size:11.5px;color:var(--muted);">Pipeline metadata loaded from skills/openmontage/references/pipeline_defs/</div>
+            </div>
+          </div>
+
+          <!-- Backlot Live State Machine -->
+          <div id="om-stages" class="backlot-stages" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- Reference Video Analysis (shown when reference URL provided) -->
+        <div id="om-ref-card" class="card" style="display:none;"></div>
+
+        <!-- Active Approval Gate Banner -->
+        <div id="om-gate-banner" class="gate-banner">
+          <div>
+            <strong id="om-gate-title" style="font-size:14px;color:var(--text-strong);">Gate 1 · Script &amp; Budget Approval Pending</strong>
+            <div id="om-gate-sub" style="font-size:12px;color:var(--muted);">Review the script, provider selection, and estimated cost before approving asset generation.</div>
+          </div>
+          <div class="row-wrap">
+            <button id="om-approve-script" class="btn btn-primary btn-sm" type="button">✓ Approve Script Gate</button>
+            <button id="om-approve-all-produce" class="btn btn-accent btn-sm" type="button">✦ Approve All Shots &amp; Produce Video</button>
+          </div>
+        </div>
+
+        <!-- Backlot Living Storyboard Filmstrip -->
+        <div class="card">
+          <div class="space-between" style="margin-bottom:12px;flex-wrap:wrap;">
+            <div>
+              <div class="card-title" style="margin-bottom:2px;">
+                <span>Backlot Living Storyboard — Scene-by-Scene Approval Filmstrip</span>
+              </div>
+              <div id="om-budget-line" style="font-size:12px;color:var(--muted);">Approve each shot or request a retake before committing final composition.</div>
+            </div>
+            <div class="row-wrap">
+              <span id="om-approval-counter" class="pill pill-pin">0 / 5 Shots Approved</span>
+              <button id="om-approve-every-shot" class="btn btn-sm" type="button">✓ Approve All Shots</button>
+              <button id="om-produce-final" class="btn btn-accent btn-sm" type="button">▶ Produce &amp; Open in Player</button>
+            </div>
+          </div>
+          <div id="om-storyboard-grid" class="storyboard-grid"></div>
+        </div>
+
+        <!-- Production Decision & Replay Audit Log -->
+        <div class="card card-compact">
+          <div class="card-title">
+            <span>OpenMontage Agent Decision &amp; Checkpoint Log</span>
+            <span class="pill">Canonical Artifacts: brief · script · scene_plan · asset_manifest</span>
+          </div>
+          <div id="om-run-log" class="stack" style="gap:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: EXPLAINER STUDIO (ORIGINAL WORKSPACE OPTION) ==================== -->
+    <section id="view-create" class="view-panel" data-agent-section="create">
+      <div class="grid-2">
+        <div class="stack">
+          <div class="card">
+            <div class="space-between" style="margin-bottom: 12px;">
+              <div>
+                <h2 class="hero-heading" style="font-size:22px;">Explainer Video Studio (petergyang/video-explainer)</h2>
+                <p class="subcopy">Give the skill any topic, doc, codebase, or URL — generate verified Motion, Illustrated, or 3D explainers with 10 QA checks and dual-agent frame review.</p>
+              </div>
+            </div>
+
+            <div class="row-wrap" style="margin-bottom: 12px;">
+              <div class="segmented" role="group" aria-label="Source Type" id="source-type-group">
+                <button type="button" class="seg-btn active" data-value="topic">Topic Prompt</button>
+                <button type="button" class="seg-btn" data-value="doc">Document / Notes</button>
+                <button type="button" class="seg-btn" data-value="codebase">Codebase / Repo</button>
+                <button type="button" class="seg-btn" data-value="url">Web URL</button>
+              </div>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                📄 Load File (.md/.txt/.json)
+                <input id="file-upload" type="file" accept=".md,.txt,.json,.js,.ts,.py,.html,.csv" hidden />
+              </label>
+            </div>
+
+            <div class="stack" style="gap: 12px;">
+              <div>
+                <label class="field-label" for="inp-topic">Prompt / Topic Title</label>
+                <input id="inp-topic" class="input" type="text" placeholder="e.g. Explain how black holes form, or paste a product / feature pitch…" value="How do black holes form" data-agent-field="topic" />
+              </div>
+
+              <div id="source-extra-wrap">
+                <label class="field-label" for="inp-source" id="lbl-source">Source Context, Document Text, Codebase Tree, or URL (Optional)</label>
+                <textarea id="inp-source" class="textarea" placeholder="Paste article URL, markdown doc, API spec, or codebase files so the Antigravity agent verifies every fact, figure, and quote against your primary source…" data-agent-field="sourceContent"></textarea>
+              </div>
+
+              <div class="row-wrap">
+                <span style="font-size:11.5px;color:var(--muted);font-weight:600;">Quick Prompts:</span>
+                <button type="button" class="chip-btn preset-btn" data-topic="How do black holes form" data-style="motion" data-depth="general" data-aspect="16:9">🌌 Black Holes (Motion)</button>
+                <button type="button" class="chip-btn preset-btn" data-topic="How HTTPS encryption protects passwords" data-style="illustrated" data-depth="eli5" data-aspect="16:9">🎨 HTTPS ELI5 (Illustrated)</button>
+                <button type="button" class="chip-btn preset-btn" data-topic="Explain Kubernetes pod scheduling architecture" data-style="3d" data-depth="technical" data-aspect="16:9">🧊 Kubernetes Deep Dive (3D)</button>
+                <button type="button" class="chip-btn preset-btn" data-topic="5 reasons AI agents need structured video APIs" data-style="motion" data-depth="general" data-aspect="9:16">📱 Vertical 9:16 Reel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Pick a Visual Style</span>
+              <span class="pill pill-accent">3 Built-in Engines</span>
+            </div>
+            <div class="style-cards" id="style-picker" role="radiogroup" aria-label="Visual Style">
+              <button type="button" class="style-card selected" data-style="motion">
+                <img class="style-thumb" src="./assets/motion.jpg" alt="Motion style preview" />
+                <div class="style-body">
+                  <div class="style-name">Motion <span class="pill pill-accent">Default</span></div>
+                  <div class="style-desc">High-energy 2D kinetic graphics, live routes, charts &amp; spring cards. Fastest &amp; crispest.</div>
+                </div>
+              </button>
+              <button type="button" class="style-card" data-style="illustrated">
+                <img class="style-thumb" src="./assets/illustrated.jpg" alt="Illustrated style preview" />
+                <div class="style-body">
+                  <div class="style-name">Illustrated <span class="pill">Hand-Drawn</span></div>
+                  <div class="style-desc">Warm paper grain, gouache &amp; pastel textures, 10fps line boil &amp; storybook storytelling.</div>
+                </div>
+              </button>
+              <button type="button" class="style-card" data-style="3d">
+                <img class="style-thumb" src="./assets/3d.jpg" alt="3D style preview" />
+                <div class="style-body">
+                  <div class="style-name">3D Studio <span class="pill">Flythrough</span></div>
+                  <div class="style-desc">Single-take 3D camera flythroughs with studio rim lighting, bloom &amp; floating labels.</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Settings Column -->
+        <div class="stack">
+          <div class="card">
+            <div class="card-title">
+              <span>Format, Depth &amp; Audio Controls</span>
+              <span class="pill">video-explainer spec</span>
+            </div>
+            <div class="stack" style="gap: 12px;">
+              <div>
+                <label class="field-label">Audience Depth</label>
+                <div class="segmented" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);" id="depth-group">
+                  <button type="button" class="seg-btn active" data-value="general">General</button>
+                  <button type="button" class="seg-btn" data-value="eli5">ELI5</button>
+                  <button type="button" class="seg-btn" data-value="technical">Technical</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label">Aspect Ratio</label>
+                <div class="segmented" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);" id="aspect-group">
+                  <button type="button" class="seg-btn active" data-value="16:9">16:9 Widescreen</button>
+                  <button type="button" class="seg-btn" data-value="9:16">9:16 Vertical</button>
+                  <button type="button" class="seg-btn" data-value="1:1">1:1 Square</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="space-between" style="margin-bottom:5px;">
+                  <label class="field-label" style="margin:0;" for="inp-length">Target Length</label>
+                  <span id="length-readout" class="mono" style="font-size:12px;font-weight:700;color:var(--text-strong);">60s (~150 words)</span>
+                </div>
+                <input id="inp-length" type="range" min="30" max="150" step="5" value="60" style="width:100%;accent-color:var(--accent);" />
+                <div class="row-wrap" style="margin-top:6px;">
+                  <button type="button" class="chip-btn len-quick" data-len="45">45s Short</button>
+                  <button type="button" class="chip-btn len-quick" data-len="60">60s Target</button>
+                  <button type="button" class="chip-btn len-quick" data-len="75">75s Deep</button>
+                  <button type="button" class="chip-btn len-quick" data-len="120">120s Max</button>
+                </div>
+              </div>
+
+              <div class="grid-equal" style="gap: 10px;">
+                <div>
+                  <label class="field-label" for="inp-theme">Color Theme</label>
+                  <select id="inp-theme" class="select">
+                    <option value="default">Studio Dark (default)</option>
+                    <option value="paper">Editorial Paper</option>
+                    <option value="blueprint">Technical Blueprint</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="inp-lang">Language (140+)</label>
+                  <select id="inp-lang" class="select"></select>
+                </div>
+              </div>
+
+              <div class="grid-equal" style="gap: 10px;">
+                <div>
+                  <label class="field-label" for="inp-voice">Voiceover Engine</label>
+                  <select id="inp-voice" class="select">
+                    <option value="kokoro:af_heart">Kokoro Local (Free)</option>
+                    <option value="gemini:Kore">Gemini TTS (Kore)</option>
+                    <option value="synthesia:avatar">Synthesia AI Avatar</option>
+                    <option value="none">None (Silent / Music)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="inp-avatar-quick">AI Presenter Avatar</label>
+                  <select id="inp-avatar-quick" class="select"></select>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-meta">
+                  <strong>Word-Synced Captions</strong>
+                  <span>Burned-in captions aligned word-for-word in safe band</span>
+                </div>
+                <label class="switch">
+                  <input id="chk-captions" type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-meta">
+                  <strong>Silent Mode</strong>
+                  <span>Skip voiceover; build 8 visual beats that read with sound off</span>
+                </div>
+                <label class="switch">
+                  <input id="chk-silent" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <details style="border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:var(--input-bg);">
+                <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);">Optional: Bring Your Own Gemini API Key (Live LLM Grounding)</summary>
+                <div style="margin-top:8px;">
+                  <input id="inp-gemini-key" class="input" type="password" placeholder="AIza... (stored locally in your browser only)" />
+                  <p style="font-size:11px;color:var(--muted);margin-top:5px;">Leave blank to use Implemento AI's instant zero-key synthesis engine. Set a Gemini key to invoke <code>gemini-2.5-flash</code> directly.</p>
+                </div>
+              </details>
+
+              <button id="btn-generate" class="btn btn-accent btn-lg" type="button" style="width:100%;" data-agent-action="generate">
+                ✦ Generate Verified Explainer Video
+              </button>
+              <div style="font-size:11.5px;color:var(--muted);text-align:center;">
+                Runs Fact Check → Script → Render → <strong>10 QA Checks</strong> → <strong>2nd-Agent Frame Review</strong> → Opens Browser Review
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PIPELINE & 10 QA ==================== -->
+    <section id="view-pipeline" class="view-panel" data-agent-section="pipeline">
+      <div class="stack">
+        <div class="card">
+          <div class="space-between" style="margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:18px;font-weight:800;color:var(--text-strong);">Antigravity Verification, 10 QA Checks &amp; Dual-Agent Review</h2>
+              <p class="subcopy" id="pipeline-subtitle">Inspecting active explainer draft</p>
+            </div>
+            <div class="row-wrap">
+              <button id="btn-sim-reject" class="btn btn-sm" type="button">🔍 Re-Run 2nd-Agent Anti-Slop Audit</button>
+              <button id="btn-export-script" class="btn btn-sm" type="button">⬇ Export script.md</button>
+              <button id="btn-goto-review" class="btn btn-primary btn-sm" type="button">Open Browser Review →</button>
+            </div>
+          </div>
+
+          <div class="pipeline-steps" id="pipeline-steps">
+            <div class="step-box done" data-step="1"><div class="step-num">Step 1</div><div class="step-title">Fact Verification</div><div class="step-detail">Claims grounded vs source</div></div>
+            <div class="step-box done" data-step="2"><div class="step-num">Step 2</div><div class="step-title">Script &amp; Timing</div><div class="step-detail">Hook + single concrete story</div></div>
+            <div class="step-box done" data-step="3"><div class="step-num">Step 3</div><div class="step-title">Voice &amp; Visuals</div><div class="step-detail">30fps kinetic render + captions</div></div>
+            <div class="step-box done" data-step="4"><div class="step-num">Step 4</div><div class="step-title">10 QA Checks</div><div class="step-detail">qa.py parity telemetry</div></div>
+            <div class="step-box done" data-step="5"><div class="step-num">Step 5</div><div class="step-title">2nd-Agent Review</div><div class="step-detail">Zero slide decks or clip art</div></div>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-title">
+              <span>10 Automated QA Checks (qa.py Parity)</span>
+              <span id="qa-score-pill" class="pill pill-good">10 / 10 PASSED</span>
+            </div>
+            <div id="qa-list" class="qa-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Second-Agent Fresh-Eyes Frame Reviewer</span>
+              <span id="reviewer-verdict-pill" class="pill pill-good">APPROVED</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+              Before you see a draft, a fresh second agent receives only the visual mode, hook line, and rendered <code>contact.jpg</code> + <code>opening.jpg</code>—sending back anything that looks like a slide deck or clip art.
+            </p>
+            <div id="reviewer-log" class="stack" style="gap:6px;margin-bottom:12px;"></div>
+            <div class="contact-sheet" id="contact-sheet"></div>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-title">
+              <span>Fact Verification Ledger</span>
+              <span id="facts-count-pill" class="pill pill-good">Verified</span>
+            </div>
+            <div id="facts-list" class="stack" style="gap:8px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Editable Scene Storyboard (script.md)</span>
+              <span class="pill">Live Sync to Player</span>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="scene-table">
+                <thead>
+                  <tr><th>Scene</th><th>Time</th><th>Callout &amp; Visual</th><th>Spoken Narration</th></tr>
+                </thead>
+                <tbody id="scene-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ITERATE & BROWSER REVIEW ==================== -->
+    <section id="view-review" class="view-panel" data-agent-section="review">
+      <div class="review-shell">
+        <div class="stack">
+          <div class="card card-compact">
+            <div class="space-between" style="margin-bottom:10px;">
+              <div class="row-wrap">
+                <strong id="review-title" style="font-size:15px;color:var(--text-strong);">Video Review</strong>
+                <span id="review-version-pill" class="pill pill-accent">v1</span>
+                <span id="review-style-pill" class="pill">MOTION</span>
+                <span id="review-aspect-pill" class="pill">16:9</span>
+              </div>
+              <div class="row-wrap">
+                <button id="btn-voice-toggle" class="btn btn-sm" type="button">🔊 Live Voice: Off</button>
+                <button id="btn-export-webm" class="btn btn-sm" type="button">⬇ Record .WebM</button>
+                <button id="btn-save-library" class="btn btn-sm" type="button">💾 Save to Library</button>
+                <button id="btn-open-embed-for-current" class="btn btn-accent btn-sm" type="button">🔗 Embed on Website</button>
+              </div>
+            </div>
+
+            <div id="review-player-frame" class="player-frame aspect-16-9">
+              <canvas id="review-canvas" aria-label="Interactive Explainer Review Player"></canvas>
+              <a id="review-cta-overlay" class="player-overlay-cta" href="https://implemento.ai" target="_blank" rel="noopener">Explore →</a>
+              <div id="spatial-pins-layer"></div>
+            </div>
+
+            <div class="stack" style="gap:10px;margin-top:12px;">
+              <div class="row-wrap">
+                <button id="rev-play" class="btn btn-sm btn-primary" type="button" aria-label="Play or pause">▶ Play</button>
+                <button id="rev-prev-frame" class="btn btn-sm" type="button" title="Previous frame (Left Arrow)">⟨ Frame</button>
+                <button id="rev-next-frame" class="btn btn-sm" type="button" title="Next frame (Right Arrow)">Frame ⟩</button>
+                <span id="rev-tc" class="mono" style="font-size:12.5px;font-weight:700;color:var(--text-strong);">0:00.00 / 1:00.00</span>
+                <span id="rev-scene-chip" class="pill">s1 · orbit</span>
+                <select id="rev-speed" class="select" style="width:auto;padding:4px 8px;font-size:12px;">
+                  <option value="0.25">0.25×</option>
+                  <option value="0.5">0.5×</option>
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1.0×</option>
+                  <option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2.0×</option>
+                </select>
+                <span style="margin-left:auto;font-size:11.5px;color:var(--muted);">Tip: <kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> 1 frame · <kbd>C</kbd> comment · Shift+Click video to pin spot</span>
+              </div>
+
+              <div id="rev-timeline" class="timeline-bar" aria-label="Scene timeline scrubber">
+                <div id="rev-playhead" class="playhead"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-compact">
+            <div class="card-title">
+              <span>Version History &amp; Syren-Style Restore</span>
+              <span class="pill">Compare &amp; Rollback</span>
+            </div>
+            <div id="version-list" class="row-wrap"></div>
+          </div>
+        </div>
+
+        <aside class="review-rail" aria-label="Frame-Pinned Feedback">
+          <div class="review-rail-body">
+            <div class="space-between">
+              <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Frame-Pinned Review Notes</span>
+              <span id="rev-note-count" class="pill pill-pin">0 notes</span>
+            </div>
+
+            <div class="card card-compact" style="background:var(--input-bg);box-shadow:none;">
+              <div class="space-between" style="margin-bottom:7px;">
+                <span id="rev-pin-at" class="pill pill-pin mono">0:00.00 · s1</span>
+                <span id="rev-pin-xy" style="font-size:11px;color:var(--muted);">Full frame</span>
+              </div>
+              <textarea id="rev-note-input" class="textarea" style="min-height:74px;" placeholder="Pause on any frame and describe what should change…"></textarea>
+              <div class="space-between" style="margin-top:8px;">
+                <span style="font-size:11px;color:var(--muted);">Captures current frame PNG</span>
+                <button id="rev-add-note" class="btn btn-sm btn-primary" type="button" disabled>Add Pin ⏎</button>
+              </div>
+            </div>
+
+            <div id="rev-comments-list" class="stack" style="gap:8px;"></div>
+          </div>
+
+          <div class="review-rail-foot">
+            <textarea id="rev-overall" class="textarea" style="min-height:46px;" placeholder="Overall direction or Syren revision instruction (optional)…"></textarea>
+            <button id="rev-send-iterate" class="btn btn-accent" type="button" style="width:100%;">Send Notes &amp; Iterate Draft</button>
+            <div id="rev-agent-status" style="font-size:11.5px;color:var(--muted);text-align:center;">Antigravity review loop ready · Changes create a new version</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MADE VIDEOS & EMBED PLAYER ==================== -->
+    <section id="view-videos" class="view-panel" data-agent-section="videos">
+      <div class="stack">
+        <div class="card">
+          <div class="space-between" style="margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:18px;font-weight:800;color:var(--text-strong);">In-Platform Video Player &amp; Customer Website Embed Studio</h2>
+              <p class="subcopy">Watch any generated or OpenMontage-produced video inside Implemento AI, or embed the responsive player on any customer website via <strong>implemento.ai</strong>.</p>
+            </div>
+            <div class="row-wrap">
+              <span id="lib-now-playing-badge" class="pill pill-accent">Playing: How Do Black Holes Form?</span>
+              <button id="lib-open-in-review" class="btn btn-sm" type="button">Edit in Review →</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="embed-preview-shell">
+                <iframe id="lib-inline-player" title="Implemento AI Built-In Video Player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="space-between" style="margin-top:8px;font-size:12px;color:var(--muted);">
+                <span>Live interactive player (supports chapters, CC, voiceover, language switch &amp; clickable CTAs)</span>
+                <a id="lib-open-standalone" href="./embed.html?id=black-holes-motion" target="_blank" rel="noopener">Open Standalone Player ↗</a>
+              </div>
+            </div>
+
+            <div class="stack" style="gap:11px;">
+              <div class="card-title" style="margin-bottom:0;">
+                <span>Embed on Any Customer Website</span>
+                <span class="pill pill-good">https://implemento.ai</span>
+              </div>
+
+              <div class="grid-equal" style="gap:8px;">
+                <div>
+                  <label class="field-label" for="emb-domain">Embed Host Domain</label>
+                  <select id="emb-domain" class="select">
+                    <option value="https://implemento.ai" selected>Production: https://implemento.ai</option>
+                    <option value="mirror">Current Browser Origin</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="emb-accent">Player Accent Hex</label>
+                  <input id="emb-accent" class="input" type="text" value="#0066FF" />
+                </div>
+              </div>
+
+              <div class="row-wrap">
+                <label class="chip-btn"><input id="emb-cc" type="checkbox" checked /> Captions</label>
+                <label class="chip-btn"><input id="emb-autoplay" type="checkbox" /> Autoplay</label>
+                <label class="chip-btn"><input id="emb-muted" type="checkbox" /> Muted</label>
+                <label class="chip-btn"><input id="emb-whitelabel" type="checkbox" /> White-Label (Hide Badge)</label>
+              </div>
+
+              <div class="segmented" id="emb-format-group">
+                <button type="button" class="seg-btn active" data-fmt="iframe">HTML &lt;iframe&gt;</button>
+                <button type="button" class="seg-btn" data-fmt="script">&lt;script&gt; Widget</button>
+                <button type="button" class="seg-btn" data-fmt="react">React / Next.js</button>
+                <button type="button" class="seg-btn" data-fmt="url">Direct URL</button>
+              </div>
+
+              <pre id="emb-code-box" class="code-block" style="max-height:175px;"></pre>
+
+              <div class="row-wrap">
+                <button id="btn-copy-embed" class="btn btn-primary btn-sm" type="button">📋 Copy Customer Embed Code</button>
+                <button id="btn-refresh-embed-preview" class="btn btn-sm" type="button">↻ Refresh Live Preview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Made Videos Library</span>
+            <span id="library-count-pill" class="pill">4 Videos</span>
+          </div>
+          <div id="video-library-grid" class="grid-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SYNTHESIA SUITE & MCP ==================== -->
+    <section id="view-synthesia" class="view-panel" data-agent-section="synthesia">
+      <div class="stack">
+        <div class="card">
+          <div class="space-between">
+            <div>
+              <h2 style="font-size:18px;font-weight:800;color:var(--text-strong);">Synthesia.io Studio Parity + Hosted MCP Integration</h2>
+              <p class="subcopy">AI Avatars, Templates, Brand Kits, 140+ Language Localization &amp; Glossaries, Interactive Video CTAs, Syren Editing + connected MCP at <code>https://mcp.synthesia.io/mcp</code>.</p>
+            </div>
+            <span class="pill pill-good">MCP Installed Globally</span>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-title">
+              <span>1. AI Avatars &amp; Custom Presenter Studio</span>
+              <span class="pill pill-accent">Lip-Sync Active</span>
+            </div>
+            <div id="avatar-grid" class="avatar-grid" style="margin-bottom:12px;"></div>
+            <div class="grid-equal" style="gap:10px;margin-bottom:10px;">
+              <div>
+                <label class="field-label" for="syn-avatar-layout">Presenter Placement</label>
+                <select id="syn-avatar-layout" class="select">
+                  <option value="pip">PiP Circle (Bottom-Right)</option>
+                  <option value="corner">Corner Studio Bust</option>
+                  <option value="split">Split-Screen Side</option>
+                  <option value="full">Full-Frame Presenter</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Instant Custom Avatar Photo</label>
+                <label class="btn btn-sm" style="width:100%;cursor:pointer;">
+                  📷 Upload Avatar Photo
+                  <input id="syn-custom-avatar" type="file" accept="image/*" hidden />
+                </label>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-meta">
+                <strong>Interactive Conversational Avatar (WebRTC / LiveKit)</strong>
+                <span>Enable real-time Q&amp;A listener config alongside embedded explainer</span>
+              </div>
+              <label class="switch"><input id="syn-interactive-avatar" type="checkbox" /><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>2. Brand Kits &amp; Enterprise Governance</span>
+              <span class="pill">Auto-Applied to Canvas</span>
+            </div>
+            <div class="stack" style="gap:10px;">
+              <div class="grid-equal" style="gap:10px;">
+                <div>
+                  <label class="field-label" for="bk-name">Brand / Watermark Name</label>
+                  <input id="bk-name" class="input" value="Implemento AI" />
+                </div>
+                <div>
+                  <label class="field-label" for="bk-font">Brand Typography</label>
+                  <select id="bk-font" class="select">
+                    <option value="Inter">Inter (Modern Sans)</option>
+                    <option value="Georgia">Georgia (Editorial Serif)</option>
+                    <option value="JetBrains Mono">JetBrains Mono (Tech)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-equal" style="gap:10px;">
+                <div>
+                  <label class="field-label" for="bk-primary">Primary Brand Color</label>
+                  <input id="bk-primary" class="input" type="color" value="#0066ff" style="height:38px;padding:3px;" />
+                </div>
+                <div>
+                  <label class="field-label" for="bk-secondary">Secondary Accent Color</label>
+                  <input id="bk-secondary" class="input" type="color" value="#e0a800" style="height:38px;padding:3px;" />
+                </div>
+              </div>
+              <div class="row-wrap">
+                <label class="btn btn-sm" style="cursor:pointer;">
+                  🖼 Upload Brand Logo
+                  <input id="bk-logo-file" type="file" accept="image/*" hidden />
+                </label>
+                <label class="chip-btn"><input id="bk-watermark" type="checkbox" checked /> Show Watermark</label>
+                <label class="chip-btn"><input id="bk-locked" type="checkbox" /> Governance Lock</label>
+                <button id="btn-apply-brandkit" class="btn btn-primary btn-sm" type="button">Apply Brand Kit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-title">
+              <span>3. 140+ Languages, AI Dubbing &amp; Glossary</span>
+              <span class="pill pill-accent">1-Click Translate</span>
+            </div>
+            <div class="stack" style="gap:10px;">
+              <div class="row">
+                <select id="syn-translate-lang" class="select"></select>
+                <button id="btn-translate-video" class="btn btn-accent btn-sm" type="button">🌐 Translate Active Video</button>
+              </div>
+              <div>
+                <label class="field-label">Localization Glossary (Locked Product &amp; Brand Terms)</label>
+                <div class="row" style="margin-bottom:8px;">
+                  <input id="glossary-term-input" class="input" placeholder="Add locked term (e.g. Implemento AI, OpenMontage, HyperFrames)…" />
+                  <button id="btn-add-glossary" class="btn btn-sm" type="button">+ Lock Term</button>
+                </div>
+                <div id="glossary-chips" class="row-wrap"></div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-meta">
+                  <strong>AI Dubbing + Lip-Sync Alignment</strong>
+                  <span>Sync presenter mouth kinematics &amp; captions to target language</span>
+                </div>
+                <label class="switch"><input id="syn-lipsync" type="checkbox" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>4. Interactive Video CTAs &amp; Synthesia MCP</span>
+              <span class="pill pill-good">Streamable HTTP</span>
+            </div>
+            <div class="stack" style="gap:10px;">
+              <div class="grid-equal" style="gap:8px;">
+                <div>
+                  <label class="field-label" for="cta-label">In-Video Clickable CTA Label</label>
+                  <input id="cta-label" class="input" value="Explore at implemento.ai" />
+                </div>
+                <div>
+                  <label class="field-label" for="cta-url">Destination URL</label>
+                  <input id="cta-url" class="input" value="https://implemento.ai" />
+                </div>
+              </div>
+              <div class="row-wrap">
+                <label class="chip-btn"><input id="cta-enabled" type="checkbox" checked /> Enable In-Video CTA</label>
+                <button id="btn-apply-cta" class="btn btn-sm btn-primary" type="button">Save Interactive CTA</button>
+              </div>
+              <div>
+                <label class="field-label">Synthesia MCP Server Config (<code>https://mcp.synthesia.io/mcp</code>)</label>
+                <pre class="code-block" id="synthesia-mcp-snippet">{
+  "mcpServers": {
+    "synthesia": {
+      "url": "https://mcp.synthesia.io/mcp"
+    }
+  }
+}</pre>
+              </div>
+              <div class="row-wrap">
+                <button id="btn-copy-mcp" class="btn btn-sm" type="button">📋 Copy MCP Config</button>
+                <button id="btn-syren-prompt" class="btn btn-sm btn-accent" type="button">✦ Generate Syren MCP Prompt</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>5. Enterprise Video Templates (Dynamic {{Variables}})</span>
+            <span class="pill">6 Production Layouts</span>
+          </div>
+          <div id="templates-grid" class="grid-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: FOR AI AGENTS / API ==================== -->
+    <section id="view-agents" class="view-panel" data-agent-section="agents">
+      <div class="stack">
+        <div class="card">
+          <div class="space-between" style="margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:18px;font-weight:800;color:var(--text-strong);">Built for Autonomous AI Agents (OpenMontage + Video Explainer + A2A + MCP)</h2>
+              <p class="subcopy">External AI agents can discover both <strong>OpenMontage</strong> and <strong>video-explainer</strong> skills at <strong>implemento.ai</strong>, submit storyboards for human approval, produce QA-verified videos, and bring back embeddable results to their users.</p>
+            </div>
+            <a class="btn btn-accent btn-sm" href="./agent.html?engine=openmontage&pipeline=animated-explainer&topic=How+implemento.ai+serves+AI+agents&autorun=true" target="_blank" rel="noopener">Test Headless /agent.html ↗</a>
+          </div>
+
+          <div class="grid-4">
+            <a class="card card-compact" href="./llms.txt" target="_blank" style="text-decoration:none;">
+              <strong style="color:var(--text-strong);">/llms.txt</strong>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:4px;">AI agent entry guide (OpenMontage + Explainer)</p>
+            </a>
+            <a class="card card-compact" href="./skills/openmontage/SKILL.md" target="_blank" style="text-decoration:none;">
+              <strong style="color:var(--text-strong);">/skills/openmontage/SKILL.md</strong>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:4px;">Cloned OpenMontageInc/OpenMontage skill</p>
+            </a>
+            <a class="card card-compact" href="./skills/video-explainer/SKILL.md" target="_blank" style="text-decoration:none;">
+              <strong style="color:var(--text-strong);">/skills/video-explainer/SKILL.md</strong>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:4px;">Cloned petergyang/video-explainer skill</p>
+            </a>
+            <a class="card card-compact" href="./.well-known/agent.json" target="_blank" style="text-decoration:none;">
+              <strong style="color:var(--text-strong);">/.well-known/agent.json</strong>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:4px;">A2A Agent Card &amp; OpenAPI discovery</p>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-title">
+              <span>Live AI-Agent JSON Request / Response Runner</span>
+              <span class="pill pill-good">window.ImplementoVideoAPI</span>
+            </div>
+            <label class="field-label" for="agent-json-input">Input JSON Payload (supports engine: "openmontage" or "video-explainer")</label>
+            <textarea id="agent-json-input" class="textarea mono" style="min-height:175px;font-size:12px;">{
+  "engine": "openmontage",
+  "pipelineId": "animated-explainer",
+  "topic": "How AI agents storyboard and approve product launch videos",
+  "style": "motion",
+  "depth": "general",
+  "length": 60,
+  "aspect": "16:9",
+  "captions": true,
+  "avatar": "elena"
+}</textarea>
+            <div class="row-wrap" style="margin:10px 0;">
+              <button id="btn-run-agent-json" class="btn btn-accent btn-sm" type="button">▶ Execute Agent Job</button>
+              <button id="btn-copy-agent-json" class="btn btn-sm" type="button">📋 Copy Result JSON</button>
+            </div>
+            <label class="field-label">Structured Output Returned to Calling Agent</label>
+            <pre id="agent-json-output" class="code-block" style="max-height:240px;">Click "Execute Agent Job" to generate a full Storyboard + Video JobResult payload…</pre>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Headless URL Invocation &amp; OpenMontage SDK Recipes</span>
+              <span class="pill">Zero Auth Required</span>
+            </div>
+            <div class="stack" style="gap:10px;">
+              <div>
+                <label class="field-label">1. Direct Headless URL (OpenMontage or Explainer)</label>
+                <pre id="agent-url-recipe" class="code-block"></pre>
+              </div>
+              <div>
+                <label class="field-label">2. Browser Agent JS SDK (Build Storyboard &amp; Approve)</label>
+                <pre class="code-block">// Create OpenMontage storyboard awaiting human approval in Backlot:
+const sb = await window.ImplementoVideoAPI.createStoryboard({
+  pipelineId: "cinematic",
+  topic: "Future of Autonomous Software Teams",
+  length: 60
+});
+// Or generate + approve + get customer embed code immediately:
+const video = await window.ImplementoVideoAPI.approveStoryboard();</pre>
+              </div>
+              <div>
+                <label class="field-label">3. Local HyperFrames / OpenMontage Bridge</label>
+                <pre class="code-block">node server/mcp-bridge.mjs
+# Health: http://127.0.0.1:4175/api/v1/health</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="application/json" id="agent-result-json">{}</script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
