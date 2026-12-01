@@ -1,0 +1,338 @@
+{
+  "id": "implemento-3d-explainer-funnel",
+  "name": "implemento.ai — Done-For-You 3D Product Explainer Smart Funnel",
+  "slug": "implemento-dfy-explainer",
+  "branding": {
+    "hidden": true
+  },
+  "meta": {
+    "brandName": "implemento.ai",
+    "domain": "implemento.ai",
+    "contactEmail": "darien@implemento.ai"
+  },
+  "theme": {
+    "primary": "#10b981",
+    "mode": "dark",
+    "radius": "14px",
+    "font": "Montserrat"
+  },
+  "settings": {
+    "showProgress": true,
+    "allowBack": true,
+    "persist": true,
+    "enableSwipe": true,
+    "transition": "slide"
+  },
+  "integrations": {
+    "leadEndpoint": "https://formsubmit.co/ajax/darien@implemento.ai",
+    "notifyEmail": "darien@implemento.ai"
+  },
+  "steps": [
+    {
+      "id": "cover",
+      "type": "slidecover",
+      "width": "wide",
+      "progress": false,
+      "eyebrow": "FOR B2B SAAS, AI & HIGH-GROWTH COMPANIES:",
+      "headlineBefore": "Turn Cold Visitors & Prospects Into ",
+      "headlineUnderline": "Booked Demos & Shorter Sales Calls With A Custom 3D Product Explainer",
+      "headlineAfter": " — Built Completely Done-For-You...",
+      "punchline": "From $1,250 — Or Get Your First Video (Up To 5 Min) FREE In 48 Hours.",
+      "subtext": "Click through these quick slides to see the video conversion data, tell us about your product, and lock your custom 3D explainer.",
+      "cueLine1": "Press The Right",
+      "cueLine2": "Arrow To Continue",
+      "ctaLabel": "See Why 3D Explainers Convert"
+    },
+    {
+      "id": "facts",
+      "type": "content",
+      "width": "wide",
+      "eyebrow": "SLIDE 02 · VIDEO MARKETING FACTS THAT MOVE PIPELINE",
+      "headline": "Why High-Converting SaaS Teams Put A Product Explainer Above The Fold",
+      "subtext": "Buyers don't read 2,000-word landing pages or sit through 30-minute discovery calls just to learn what your software does. Industry benchmarks (Wyzowl State of Video Marketing) prove why video sells faster:",
+      "blocks": [
+        {
+          "type": "stats",
+          "columns": 4,
+          "items": [
+            { "value": "91%", "label": "Have watched an explainer video to learn about a product" },
+            { "value": "89%", "label": "Say watching a video convinced them to buy" },
+            { "value": "87%", "label": "Of marketers say video directly increased sales" },
+            { "value": "82%", "label": "Say video reduced buyer friction & support calls" }
+          ]
+        },
+        {
+          "type": "features",
+          "columns": 3,
+          "items": [
+            {
+              "icon": "🎯",
+              "title": "01 · Show The Real Product In 10 Seconds",
+              "text": "We hook with your buyer's exact pain, animate your actual interface in crisp 1080p 3D motion, and tie every feature to a visible business outcome."
+            },
+            {
+              "icon": "⚡",
+              "title": "02 · Cut 15 Minutes Off Every First Call",
+              "text": "Send your hosted video page before discovery calls or inside outbound replies so prospects show up educated and ready to discuss scope & pricing."
+            },
+            {
+              "icon": "🎬",
+              "title": "03 · Zero Agency Bloat Or 8-Week Wait",
+              "text": "Traditional studios charge $15k–$30k and take 2 months. Our automated + creative-directed pipeline ships broadcast-grade 1080p MP4s in days — or 48 hours on our retainer pilot."
+            }
+          ]
+        }
+      ],
+      "ctaLabel": "See What We Built Across 99 Brands →"
+    },
+    {
+      "id": "proof",
+      "type": "content",
+      "width": "wide",
+      "eyebrow": "SLIDE 03 · 99 LIVE SAAS EXPLAINERS ALREADY BUILT",
+      "headline": "From Website URL To Broadcast 1080p 3D Explainer — Completely Done-For-You",
+      "subtext": "Every single deliverable is researched directly from your live product, scripted for demo conversion, mastered to -14 LUFS broadcast audio, and handed over with 100% full MP4 ownership.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            { "icon": "✓", "text": "100% custom to your product, real UI screens, brand palette, and buyer objections — zero generic stock templates." },
+            { "icon": "✓", "text": "Includes studio neural voiceover, original procedural music bed, UI sound effects, and word-synced captions for muted autoplay." },
+            { "icon": "✓", "text": "Delivered as a raw unwatermarked 1080p MP4 plus a standalone fullscreen player page you can drop into outbound emails immediately." },
+            { "icon": "✓", "text": "Answer 4 quick questions next to generate your custom production plan and unlock our 3 DFY packages (including the Free 48-hour pilot up to 5 minutes)." }
+          ]
+        }
+      ],
+      "ctaLabel": "Build My Custom 3D Video Plan →"
+    },
+    {
+      "id": "video_goal",
+      "type": "choice",
+      "width": "wide",
+      "eyebrow": "QUESTION 1 OF 4 · PRIMARY OUTCOME",
+      "headline": "What is the #1 result you want your new 3D explainer video to drive?",
+      "subtext": "This determines our script hook, pacing, and closing CTA (or press keys 1–4).",
+      "options": [
+        {
+          "id": "more_demos",
+          "label": "Book More Demos From Our Homepage & Landing Pages",
+          "value": "Book more homepage demos",
+          "icon": "📈",
+          "subtext": "Convert cold visitors who bounce before understanding your product",
+          "badge": "🔥 Most Popular"
+        },
+        {
+          "id": "shorter_calls",
+          "label": "Shorten Sales Calls & Close Outbound Replies Faster",
+          "value": "Shorten sales calls & outbound conversion",
+          "icon": "⚡",
+          "subtext": "Send a tailored product demo link before calls & inside cold email replies"
+        },
+        {
+          "id": "feature_launch",
+          "label": "Launch A New Product, AI Feature, Or Funding Announcement",
+          "value": "Product or feature launch",
+          "icon": "🚀",
+          "subtext": "High-impact 3D reveal for Product Hunt, LinkedIn, X, and investors"
+        },
+        {
+          "id": "full_engine",
+          "label": "All Of The Above — We Want A Weekly Explainer Video Engine",
+          "value": "Weekly explainer engine (4 videos/mo)",
+          "icon": "🏆",
+          "subtext": "Homepage + outbound + launches + paid ads every single week",
+          "badge": "⭐ Best For $10k/mo Retainer"
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "type": "choice",
+      "width": "wide",
+      "eyebrow": "QUESTION 2 OF 4 · YOUR CATEGORY",
+      "headline": "Which category best describes your company?",
+      "subtext": "We match your visual style, UI framing, and narration tone to your exact buyer persona.",
+      "options": [
+        {
+          "id": "b2b_saas",
+          "label": "B2B SaaS / AI Platform",
+          "value": "B2B SaaS & AI",
+          "icon": "💻",
+          "subtext": "Workflow automation, vertical SaaS, GTM, CRM, or AI copilot"
+        },
+        {
+          "id": "fintech_sec",
+          "label": "FinTech, Healthcare, or Cybersecurity",
+          "value": "FinTech / Healthcare / Security",
+          "icon": "🛡️",
+          "subtext": "High-trust compliance, financial ops, cloud security, or health tech"
+        },
+        {
+          "id": "devtools",
+          "label": "DevTools, Data, or Cloud Infrastructure",
+          "value": "DevTools & Infrastructure",
+          "icon": "⚙️",
+          "subtext": "APIs, observability, analytics, engineering platforms"
+        },
+        {
+          "id": "services_other",
+          "label": "Agency, B2B Services, E-Commerce, or Other",
+          "value": "B2B Services / Commerce",
+          "icon": "🌐",
+          "subtext": "High-ticket offers, marketplaces, or tech-enabled services"
+        }
+      ]
+    },
+    {
+      "id": "bottlenecks",
+      "type": "multiselect",
+      "width": "wide",
+      "eyebrow": "QUESTION 3 OF 4 · CONVERSION BOTTLENECKS",
+      "headline": "What is currently slowing down your demo bookings or video marketing?",
+      "subtext": "Select all that apply, then click Continue.",
+      "min": 1,
+      "max": 4,
+      "submitLabel": "Continue →",
+      "options": [
+        {
+          "id": "hard_to_explain",
+          "label": "Our product is powerful, but prospects take too long to 'get it' on our site",
+          "icon": "🧩"
+        },
+        {
+          "id": "long_calls",
+          "label": "Sales reps waste the first 15 minutes of every call repeating the basics",
+          "icon": "⏱️"
+        },
+        {
+          "id": "agency_slow",
+          "label": "Video agencies quote $15k–$30k and take 6–8 weeks for a single cut",
+          "icon": "💸"
+        },
+        {
+          "id": "outbound_lift",
+          "label": "Our outbound emails need a custom video asset that makes prospects click & book",
+          "icon": "📩"
+        }
+      ]
+    },
+    {
+      "id": "turnaround_pref",
+      "type": "choice",
+      "width": "wide",
+      "eyebrow": "QUESTION 4 OF 4 · PRODUCTION SPEED",
+      "headline": "Which custom 3D explainer format fits what you need right now?",
+      "subtext": "You can compare and select your exact package on the final step.",
+      "options": [
+        {
+          "id": "pref_30s",
+          "label": "1× 30-Second Custom 3D Explainer ($1,250)",
+          "value": "30-second explainer ($1,250)",
+          "icon": "⚡",
+          "subtext": "Fast, punchy hook + real UI demo + CTA for ads, social, or hero sections"
+        },
+        {
+          "id": "pref_60s",
+          "label": "1× 60-Second Flagship 3D Product Demo ($2,000)",
+          "value": "60-second explainer ($2,000)",
+          "icon": "🎬",
+          "subtext": "Complete 6-scene SaaS story with human guide, 3 features & outcomes"
+        },
+        {
+          "id": "pref_retainer_48h",
+          "label": "1 FREE Explainer (Up to 5 Min) in 48 Hours + $10k/mo Weekly Retainer",
+          "value": "Free up to 5-min in 48h + $10k/mo retainer",
+          "icon": "🔥",
+          "subtext": "Digitally sign the retainer + card on file & get your first deep-dive video free in 48h",
+          "badge": "🔥 Highest ROI"
+        }
+      ]
+    },
+    {
+      "id": "company_brief",
+      "type": "form",
+      "width": "wide",
+      "eyebrow": "STEP 5 · YOUR COMPANY & PRODUCT BRIEF",
+      "headline": "Tell Us About Your Company So Our Production Agent Can Map Your Video",
+      "subtext": "We use your live website URL and notes below to research your product, match your brand colors, and prepare your custom 3D explainer automatically.",
+      "submitLabel": "Unlock My 3 Custom Video Packages →",
+      "consent": "100% Confidential · Used strictly to prepare your custom 3D product explainer and delivery link.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "name",
+          "label": "Your Full Name",
+          "placeholder": "e.g. Jordan Blake",
+          "required": true
+        },
+        {
+          "name": "company",
+          "type": "text",
+          "label": "Company Name",
+          "placeholder": "e.g. Acme Cloud AI",
+          "required": true
+        },
+        {
+          "name": "website",
+          "type": "text",
+          "label": "Company Website URL (Our agent researches this directly)",
+          "placeholder": "e.g. https://acmecloud.ai",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "label": "Work Email (For MP4 Delivery & Receipt)",
+          "placeholder": "jordan@acmecloud.ai",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "tel",
+          "label": "Direct Phone Number (Optional for rush 48h updates)",
+          "placeholder": "(415) 555-0192",
+          "required": false
+        },
+        {
+          "name": "product_notes",
+          "type": "text",
+          "label": "What problem do you solve & what 1–3 features should we highlight?",
+          "placeholder": "e.g. Automates invoice approvals in 60s, syncs with NetSuite, flags anomalies automatically",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "analyzing",
+      "type": "loader",
+      "width": "wide",
+      "progress": false,
+      "eyebrow": "AUTOMATED PRODUCTION BRIEF READY",
+      "headline": "Preparing Your Custom 3D Explainer Plan For {{company}}...",
+      "items": [
+        "Indexing {{website}} positioning, product workflow & brand palette",
+        "Structuring buyer-outcome hook for {{answers.video_goal}}",
+        "Allocating 1080p 3D scene renderer, neural voiceover & -14 LUFS sound design",
+        "Unlocking $1,250 (30s), $2,000 (60s) & Free 48-Hour Retainer Pilot options"
+      ],
+      "durationMs": 2400
+    },
+    {
+      "id": "offer_checkout",
+      "type": "offer_checkout",
+      "width": "wide",
+      "eyebrow": "FINAL STEP · CHOOSE YOUR DONE-FOR-YOU PACKAGE",
+      "headline": "Ready To Build {{company}}'s Custom 3D Explainer, {{name}}",
+      "subtext": "Pick a one-time 30s ($1,250) or 60s ($2,000) video — OR claim 1 FREE custom explainer up to 5 minutes delivered in 48 hours by digitally signing our $10,000/month weekly retainer with a card on file."
+    },
+    {
+      "id": "done",
+      "type": "success",
+      "width": "wide",
+      "progress": false,
+      "eyebrow": "ORDER CONFIRMED · AUTOMATED PRODUCTION QUEUED",
+      "headline": "You're Locked In, {{name}} — {{company}}'s Video Is Queued",
+      "subtext": "Your company brief and order details have been sent to our automated 3D explainer production pipeline. Download your receipt below."
+    }
+  ]
+}

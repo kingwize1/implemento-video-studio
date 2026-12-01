@@ -675,7 +675,7 @@
         <nav class="nav-links" aria-label="Primary">
           <a href="./explainers.html">99 Samples</a>
           <span class="nav-sep">/</span>
-          <a href="./pitch/">$10k/mo Retainer</a>
+          <a href="./pitch/#pricing">Pricing</a>
         </nav>
       </div>
       <div class="nav-right">
@@ -684,7 +684,7 @@
           <span class="nav-sep">/</span>
           <button type="button" id="btnNight">Night</button>
         </div>
-        <a href="./pitch/#book" class="sayhi-pill" id="navBookCall">Book a call ↗</a>
+        <a href="./funnel/" class="sayhi-pill" id="navBookCall">Let's Talk ↗</a>
       </div>
     </header>
 
@@ -704,7 +704,7 @@
           <span class="crumb-line"></span>
           <button type="button" data-jump="0.52" id="cr2">02 INSIDE</button>
           <span class="crumb-line"></span>
-          <button type="button" data-jump="1" id="cr3">03 BOOK A CALL</button>
+          <button type="button" data-jump="1" id="cr3">03 LET'S TALK</button>
         </div>
         <div class="drag-hint">DRAG TO SPIN &nbsp;·&nbsp; CLICK AN EXPLAINER TO WATCH</div>
         <div class="facing-card" id="facingCard">
@@ -716,12 +716,12 @@
 
       <!-- Act 3 Closing Conversion Hero -->
       <div id="act3-hero">
-        <div class="act3-kicker">03 — $10,000 / MONTH · 1 NEW VIDEO EVERY WEEK</div>
+        <div class="act3-kicker">03 — CUSTOM 3D EXPLAINERS · $129/MO DIY OR DONE-FOR-YOU</div>
         <h1 class="act3-title">Book More Demos.<br/><em>Shorten Sales Calls.</em></h1>
-        <p class="act3-sub">One custom 45–60s 3D product explainer every week (4/month) for $10,000/mo — built so SaaS buyers understand your product before the call even starts. Watch 99 live SaaS samples or lock in your weekly slot.</p>
+        <p class="act3-sub">Order a custom 30s ($1,250) or 60s ($2,000) 3D explainer, claim a free up-to-5-minute video in 48 hours on our $10k/mo retainer, or build your own in Implemento Agent DIY ($129/mo).</p>
         <div class="act3-pills">
-          <a class="pill-white" href="./pitch/#book" id="act3BookBtn">Book a 15-Min Call ↗</a>
-          <a class="pill-glass" href="./pitch/">See the $10k/mo Retainer Pitch ↗</a>
+          <a class="pill-white" href="./funnel/" id="act3BookBtn">Let's Talk — Get Your Video ↗</a>
+          <a class="pill-glass" href="./pitch/#pricing">See Pricing ($129 DIY / DFY) ↗</a>
           <a class="pill-glass" href="./explainers.html">Browse all 99 samples ↗</a>
         </div>
       </div>
@@ -730,16 +730,16 @@
     <!-- Act 1 Bottom Editorial Strip -->
     <footer id="act1-footer">
       <div class="hero-statement">
-        We build <a class="u-explainer" href="./explainers.html">3D product explainers<sup>↗</sup></a> that book more demos and shorten sales calls — <a class="u-web" href="./pitch/">one new video a week<sup>↗</sup></a> for $10k/mo.
+        We build <a class="u-explainer" href="./explainers.html">3D product explainers<sup>↗</sup></a> that book more demos and shorten sales calls — <a class="u-web" href="./pitch/#pricing">$129/mo DIY or Done-For-You<sup>↗</sup></a>.
       </div>
       <div class="stats-strip">
         <div class="stat-col">
-          <div class="stat-k">CADENCE</div>
-          <div class="stat-v">1/wk</div>
+          <div class="stat-k">DIY AGENT</div>
+          <div class="stat-v">$129</div>
         </div>
         <div class="stat-col">
-          <div class="stat-k">RETAINER</div>
-          <div class="stat-v">$10k</div>
+          <div class="stat-k">DFY FROM</div>
+          <div class="stat-v">$1,250</div>
         </div>
         <div class="stat-col">
           <div class="stat-k">SAMPLES</div>
@@ -780,18 +780,6 @@
 
   <script type="module">
     import { EXPLAINER_SAMPLES } from "./js/samples-manifest.js";
-    import { BOOKING_CONFIG } from "./js/booking-config.js";
-
-    if (BOOKING_CONFIG.BOOKING_URL) {
-      ["navBookCall", "act3BookBtn"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.href = BOOKING_CONFIG.BOOKING_URL;
-          el.target = "_blank";
-          el.rel = "noopener";
-        }
-      });
-    }
 
     const featured = EXPLAINER_SAMPLES.filter((x) => x.featured);
     const REELS = featured.length >= 12 ? featured : EXPLAINER_SAMPLES.slice(0, 16);

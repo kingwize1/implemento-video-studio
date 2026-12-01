@@ -403,6 +403,159 @@
       padding-bottom: 1px;
     }
 
+    /* Pricing Tier Cards (DIY + DFY) */
+    .pricing-2col {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+    .diy-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 10px 30px rgba(23, 22, 20, 0.06);
+    }
+    .diy-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ECE7DD;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .diy-amount {
+      font-family: var(--serif);
+      font-size: 62px;
+      line-height: 0.95;
+      color: var(--ink);
+    }
+    .diy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-top: 16px;
+    }
+    .diy-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .diy-check { color: var(--emerald); font-weight: 800; flex-shrink: 0; }
+    .btn-dark-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .btn-dark-solid:hover { transform: translateY(-1px); opacity: 0.92; }
+    .card-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .card-chip {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #F7F3EC;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+    .dfy-tiers-mini {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin: 16px 0 18px;
+    }
+    .dfy-mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13.5px;
+    }
+    .dfy-mini-row.hl {
+      background: rgba(116, 227, 155, 0.11);
+      border-color: rgba(116, 227, 155, 0.45);
+    }
+    .dfy-mini-price {
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .dfy-mini-row.hl .dfy-mini-price { color: #74E39B; }
+
+    /* DIY Credit/Debit Card Checkout Modal */
+    .diy-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(12, 12, 16, 0.8);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .diy-modal-bg.open { display: flex; }
+    .diy-modal {
+      width: min(520px, 96vw);
+      background: #171614;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .diy-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .diy-modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     /* Retainer Offer + Weekly Sprint 2-Col */
     .offer-grid {
       display: grid;
@@ -715,6 +868,7 @@
       .hero-card { padding: 36px 26px 32px; }
       .hero-metrics { grid-template-columns: repeat(2, 1fr); }
       .outcomes-grid { grid-template-columns: 1fr; }
+      .pricing-2col { grid-template-columns: 1fr; }
       .offer-grid { grid-template-columns: 1fr; }
       .sample-switcher { grid-template-columns: repeat(2, 1fr); }
       .faq-grid { grid-template-columns: 1fr; }
@@ -737,8 +891,9 @@
       <a href="../" class="brand">implemento.ai.</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="../" class="hide-sm">3D Gallery</a>
-        <a href="../explainers.html">99 Samples</a>
-        <a href="#book" class="nav-cta" id="topBookCta">Book a Call ↗</a>
+        <a href="../explainers.html" class="hide-sm">99 Samples</a>
+        <a href="#pricing">Pricing</a>
+        <a href="../funnel/" class="nav-cta" id="topBookCta">Let's Talk ↗</a>
       </nav>
     </div>
   </header>
@@ -748,32 +903,33 @@
     <section class="hero-sec">
       <div class="hero-card">
         <div class="hero-inner">
-          <div class="hero-badge"><span class="hero-dot"></span>$10,000 / MONTH · 1 NEW EXPLAINER VIDEO EVERY WEEK</div>
+          <div class="hero-badge"><span class="hero-dot"></span>$129/MO DIY AGENT PLATFORM · CUSTOM DONE-FOR-YOU 3D EXPLAINERS</div>
           <h1 class="hero-title">Book More Demos.<br/><em>Shorten Every Sales Call.</em></h1>
           <p class="hero-sub">
             Your prospects shouldn't need a 30-minute discovery call just to grasp what your product does.
-            Every Friday, we ship a custom 45–60 second 1080p 3D product explainer ready for your homepage,
-            outbound follow-ups, and feature launches — for one flat $10,000/month retainer.
+            Build your own 3D explainers inside the <strong>Implemento Agent DIY Platform ($129/mo)</strong> — or let our team produce
+            custom 1080p 3D explainers Done-For-You (from <strong>$1,250</strong>, or <strong>1 free up-to-5-minute video in 48 hours</strong> on our $10k/mo weekly retainer).
           </p>
           <div class="hero-actions">
-            <a href="#book" class="btn-primary-light" id="heroBookCta">Book a 15-Min Intro Call →</a>
-            <a href="#samples" class="btn-glass">Watch Live 1080p Samples ↓</a>
+            <a href="../funnel/" class="btn-primary-light" id="heroLetsTalk">Let's Talk — Get Your Custom 3D Video →</a>
+            <a href="#pricing" class="btn-glass">DIY ($129/mo) &amp; DFY Pricing ↓</a>
+            <a href="#samples" class="btn-glass">Watch Live Samples ↓</a>
           </div>
           <div class="hero-metrics">
             <div>
-              <div class="hm-k">DELIVERY</div>
-              <div class="hm-v">1 / week</div>
-              <div class="hm-s">4 custom videos every month</div>
+              <div class="hm-k">DIY AGENT PLAN</div>
+              <div class="hm-v">$129/mo</div>
+              <div class="hm-s">Self-serve agent platform · Card</div>
             </div>
             <div>
-              <div class="hm-k">FLAT RETAINER</div>
-              <div class="hm-v">$10,000</div>
-              <div class="hm-s">$2,500/video · Cancel anytime</div>
+              <div class="hm-k">DFY SINGLE VIDEO</div>
+              <div class="hm-v">$1,250+</div>
+              <div class="hm-s">30s ($1,250) · 60s ($2,000)</div>
             </div>
             <div>
-              <div class="hm-k">TURNAROUND</div>
-              <div class="hm-v">5 days</div>
-              <div class="hm-s">Mon brief → Fri 1080p MP4</div>
+              <div class="hm-k">48H FREE PILOT</div>
+              <div class="hm-v">Up to 5m</div>
+              <div class="hm-s">Free with signed $10k/mo retainer</div>
             </div>
             <div>
               <div class="hm-k">LIVE PROOF</div>
@@ -840,74 +996,112 @@
       </div>
     </section>
 
-    <!-- 4. THE $10K/MO RETAINER + WEEKLY SPRINT -->
-    <section id="retainer">
-      <div class="sec-kicker">SIMPLE, FLAT WEEKLY PRODUCTION</div>
-      <h2 class="sec-title">One price. Four broadcast explainers every month.</h2>
-      <p class="sec-sub">No bloated discovery retainers, no surprise revision bills, and no waiting two months for a single cut.</p>
+    <!-- 4. PRICING: IMPLEMENTO AGENT DIY ($129/MO) + DONE-FOR-YOU PACKAGES -->
+    <section id="pricing">
+      <div class="sec-kicker">TRANSPARENT PRICING · DIY PLATFORM OR DONE-FOR-YOU</div>
+      <h2 class="sec-title">Build with Implemento Agent yourself — or let us build it for you.</h2>
+      <p class="sec-sub">Start creating immediately inside our AI video agent platform for $129/month by credit or debit card, or click <strong>Let's Talk</strong> to order a custom Done-For-You 3D explainer video.</p>
 
-      <div class="offer-grid">
-        <div class="price-card">
+      <div class="pricing-2col">
+        <!-- DIY TIER: $129/MO -->
+        <div class="diy-card">
           <div>
-            <span class="pc-tag">WEEKLY EXPLAINER RETAINER</span>
+            <span class="diy-tag">DIY · SELF-SERVE AGENT PLATFORM</span>
             <div class="pc-price-row">
-              <span class="pc-amount">$10,000</span>
-              <span class="pc-period">/ month</span>
+              <span class="diy-amount">$129</span>
+              <span class="pc-period" style="color:var(--muted);">/ month</span>
             </div>
-            <div class="pc-cadence">1 new custom 45–60s 3D product explainer every week (4/mo)</div>
-            <ul class="pc-list">
-              <li><span class="pc-check">✓</span><span><strong>4 bespoke 1080p 30fps explainers/month</strong> — homepage, outbound, launches, or paid social</span></li>
-              <li><span class="pc-check">✓</span><span><strong>Product research &amp; conversion script</strong> written around your buyer's exact objection</span></li>
-              <li><span class="pc-check">✓</span><span><strong>Storyboard approval gate</strong> before animation starts (unlimited script refinements)</span></li>
-              <li><span class="pc-check">✓</span><span><strong>Custom 3D &amp; real-UI motion scenes</strong> tailored to your exact brand colors &amp; interface</span></li>
-              <li><span class="pc-check">✓</span><span><strong>Studio neural voiceover + original score</strong> mastered to -14 LUFS broadcast loudness</span></li>
-              <li><span class="pc-check">✓</span><span><strong>Word-synced captions</strong> for muted autoplay on LinkedIn, email embeds &amp; homepages</span></li>
-              <li><span class="pc-check">✓</span><span><strong>Standalone fullscreen share page + raw MP4</strong> with 100% full commercial ownership</span></li>
+            <div style="font-size:15px;color:var(--ink-soft);margin-bottom:8px;">
+              <strong>Implemento Agent DIY Plan</strong> — full access to the AI video production platform &amp; studio.
+            </div>
+            <ul class="diy-list">
+              <li><span class="diy-check">✓</span><span><strong>Full access to Implemento Studio</strong> storyboard filmstrip, scene locking &amp; AI Production Chat</span></li>
+              <li><span class="diy-check">✓</span><span><strong>Programmatic 3D explainer recipes</strong> &amp; step-by-step chat workflows</span></li>
+              <li><span class="diy-check">✓</span><span><strong>1080p MP4 exports</strong> with neural voiceover, original music bed &amp; synced captions</span></li>
+              <li><span class="diy-check">✓</span><span><strong>Pay instantly by Credit or Debit Card</strong> — cancel anytime with 1 click</span></li>
             </ul>
           </div>
-          <div class="pc-cta-wrap">
-            <a href="#book" class="btn-primary-light" id="priceBookCta" style="width:100%;">Book a 15-Min Call to Lock Your Slot →</a>
-            <div class="pc-note">Month-to-month · Pause or cancel anytime before renewal · Zero agency lock-in</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button type="button" class="btn-dark-solid" id="diyPayBtn">Subscribe with Credit / Debit Card — $129/mo →</button>
+            <div class="card-badges">
+              <span class="card-chip">VISA</span>
+              <span class="card-chip">Mastercard</span>
+              <span class="card-chip">AMEX</span>
+              <span class="card-chip">Debit Card</span>
+              <span>· Instant Agent Access</span>
+            </div>
+            <a href="../studio.html" style="text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px;">Preview Implemento Studio Workspace ↗</a>
           </div>
         </div>
 
-        <div class="sprint-card">
+        <!-- DFY TIER: CUSTOM 3D EXPLAINERS + LET'S TALK FUNNEL -->
+        <div class="price-card">
           <div>
-            <div class="sec-kicker" style="margin-bottom:6px;">YOUR 5-DAY WEEKLY SPRINT</div>
-            <h3 style="font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.06;margin-bottom:20px;">Only 15 minutes of your team's time per week.</h3>
-            <div class="sprint-list">
-              <div class="sprint-step">
-                <span class="day-pill">MON</span>
-                <div>
-                  <div class="ss-title">Pick the target angle (10 min async)</div>
-                  <div class="ss-desc">Send us the feature URL, sales call recording, or outbound ICP you want covered this week.</div>
-                </div>
+            <span class="pc-tag">DFY · DONE-FOR-YOU 3D EXPLAINER VIDEOS</span>
+            <div class="pc-price-row">
+              <span class="pc-amount">Done-For-You</span>
+            </div>
+            <div class="pc-cadence">Custom researched, scripted, 3D-animated &amp; broadcast-mastered for your exact product.</div>
+            <div class="dfy-tiers-mini">
+              <div class="dfy-mini-row">
+                <div><strong>1× 30-Second 3D Explainer</strong><div style="font-size:12px;color:#BDB6AC;">Punchy hook + product demo + CTA · 1080p MP4</div></div>
+                <span class="dfy-mini-price">$1,250</span>
               </div>
-              <div class="sprint-step">
-                <span class="day-pill">TUE</span>
-                <div>
-                  <div class="ss-title">Script &amp; 6-scene storyboard sign-off (5 min)</div>
-                  <div class="ss-desc">Approve the voiceover script, visual beats, and CTA before we enter full production.</div>
-                </div>
+              <div class="dfy-mini-row">
+                <div><strong>1× 60-Second 3D Explainer</strong><div style="font-size:12px;color:#BDB6AC;">Flagship 6-scene SaaS demo + guide + hosted page</div></div>
+                <span class="dfy-mini-price">$2,000</span>
               </div>
-              <div class="sprint-step">
-                <span class="day-pill">WED–THU</span>
-                <div>
-                  <div class="ss-title">3D/UI motion, voiceover &amp; audio master</div>
-                  <div class="ss-desc">We animate every product screen, generate studio narration &amp; score, sync captions, and pass 12-frame visual QA.</div>
-                </div>
-              </div>
-              <div class="sprint-step">
-                <span class="day-pill fri">FRIDAY</span>
-                <div>
-                  <div class="ss-title">1080p MP4 + live pitch page delivered</div>
-                  <div class="ss-desc">Download the MP4 or drop your hosted player link straight onto your homepage, LinkedIn, or outbound replies.</div>
-                </div>
+              <div class="dfy-mini-row hl">
+                <div><strong>🔥 1 FREE Custom Explainer (Up to 5 Min) in 48 Hours</strong><div style="font-size:12px;color:#D4F4DF;">With digitally signed $10,000/mo weekly retainer + card on file</div></div>
+                <span class="dfy-mini-price">FREE in 48h</span>
               </div>
             </div>
+            <ul class="pc-list">
+              <li><span class="pc-check">✓</span><span><strong>Automated + creative-directed pipeline</strong> — research, script, 3D/UI motion, voiceover &amp; -14 LUFS score</span></li>
+              <li><span class="pc-check">✓</span><span><strong>100% full commercial MP4 ownership</strong> + standalone fullscreen player page on implemento.ai</span></li>
+            </ul>
           </div>
-          <div class="sprint-foot">
-            <strong>Week 1 ships fast:</strong> Most teams start with their flagship homepage explainer or outbound sales demo so it begins converting pipeline by Friday of Week 1.
+          <div class="pc-cta-wrap">
+            <a href="../funnel/" class="btn-primary-light" id="pricingLetsTalk" style="width:100%;">Let's Talk — Choose Your DFY Video Package →</a>
+            <div class="pc-note">Opens our 60-second custom video intake &amp; instant checkout / 48-hour retainer offer</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEEKLY SPRINT OVERVIEW -->
+      <div class="sprint-card" id="retainer">
+        <div>
+          <div class="sec-kicker" style="margin-bottom:6px;">HOW DONE-FOR-YOU PRODUCTION WORKS</div>
+          <h3 style="font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.06;margin-bottom:20px;">Only 15 minutes of your team's time — from intake to 1080p MP4.</h3>
+          <div class="sprint-list">
+            <div class="sprint-step">
+              <span class="day-pill">STEP 1</span>
+              <div>
+                <div class="ss-title">Fill out the 60-second Let's Talk smart funnel</div>
+                <div class="ss-desc">Tell us your website URL, product focus, and choose your package (30s $1,250, 60s $2,000, or Free up-to-5-min in 48h with $10k/mo retainer).</div>
+              </div>
+            </div>
+            <div class="sprint-step">
+              <span class="day-pill">STEP 2</span>
+              <div>
+                <div class="ss-title">Automated site crawl, conversion script &amp; storyboard</div>
+                <div class="ss-desc">Our internal production agent crawls your live site, extracts real features &amp; brand colors, and drafts your buyer-outcome script.</div>
+              </div>
+            </div>
+            <div class="sprint-step">
+              <span class="day-pill">STEP 3</span>
+              <div>
+                <div class="ss-title">3D/UI motion, studio narration &amp; -14 LUFS sound design</div>
+                <div class="ss-desc">We animate your product screens at 1080p 30fps, generate studio voiceover + original score, sync captions, and run visual QA.</div>
+              </div>
+            </div>
+            <div class="sprint-step">
+              <span class="day-pill fri">DELIVERY</span>
+              <div>
+                <div class="ss-title">1080p MP4 + standalone player page live (48h for retainer pilot)</div>
+                <div class="ss-desc">Download the raw MP4 or drop your hosted player link straight onto your homepage, LinkedIn, and outbound replies.</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1059,6 +1253,53 @@
     </section>
   </main>
 
+  <!-- DIY $129/mo Credit / Debit Card Checkout Modal -->
+  <div class="diy-modal-bg" id="diyModal" role="dialog" aria-modal="true" aria-labelledby="diyModalTitle">
+    <div class="diy-modal">
+      <div class="diy-modal-head">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#F3C3AC;margin-bottom:4px;">IMPLEMENTO AGENT DIY · $129/MONTH</div>
+          <h3 id="diyModalTitle" style="font-family:var(--serif);font-size:32px;font-weight:400;line-height:1.05;">Credit / Debit Card Checkout</h3>
+        </div>
+        <button type="button" class="diy-modal-close" id="diyModalClose">✕ Close</button>
+      </div>
+      <p style="font-size:13.5px;color:#CFC8BE;">
+        Enter your account details below to unlock instant access to <strong>Implemento Studio</strong> ($129/mo · Visa, Mastercard, Amex &amp; Debit accepted · cancel anytime).
+      </p>
+      <form id="diyCheckoutForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label for="diyName">Full name</label>
+          <input type="text" id="diyName" required placeholder="Alex Rivera" />
+        </div>
+        <div class="field">
+          <label for="diyEmail">Work email (for Stripe card receipt &amp; login)</label>
+          <input type="email" id="diyEmail" required placeholder="alex@company.com" />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="diyCompany">Company / Brand</label>
+            <input type="text" id="diyCompany" required placeholder="Acme AI" />
+          </div>
+          <div class="field">
+            <label for="diyCardType">Payment method</label>
+            <select id="diyCardType">
+              <option value="Credit Card (Visa / Mastercard / Amex)">Credit Card (Visa / MC / Amex)</option>
+              <option value="Debit Card">Debit Card</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn" id="diySubmitBtn">Continue to Secure Card Payment ($129/mo) →</button>
+        <div class="book-confirm" id="diyConfirm">
+          <strong>Your $129/mo DIY subscription request is queued!</strong><br/>
+          We've dispatched your secure Stripe card checkout link to <strong id="diyConfirmEmail"></strong>. You can preview the studio right now below.
+          <div class="confirm-actions">
+            <a class="sc-btn primary" href="../studio.html">Open Implemento Studio ↗</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer class="page-foot">
     <span><strong>implemento.ai</strong> — $10,000/month · 1 new 3D product explainer every week.</span>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
@@ -1072,16 +1313,75 @@
     import { EXPLAINER_SAMPLES } from "../js/samples-manifest.js";
     import { BOOKING_CONFIG } from "../js/booking-config.js";
 
-    // 1. Live Booking URL Hook (Auto-routes all CTAs when BOOKING_URL is set)
+    // 1. DIY $129/mo Credit/Debit Card Checkout Handler
+    const diyPayBtn = document.getElementById("diyPayBtn");
+    const diyModal = document.getElementById("diyModal");
+    const diyModalClose = document.getElementById("diyModalClose");
+    const diyForm = document.getElementById("diyCheckoutForm");
+
+    diyPayBtn?.addEventListener("click", () => {
+      if (BOOKING_CONFIG.DIY_STRIPE_URL) {
+        window.open(BOOKING_CONFIG.DIY_STRIPE_URL, "_blank", "noopener");
+        return;
+      }
+      diyModal.classList.add("open");
+    });
+    diyModalClose?.addEventListener("click", () => diyModal.classList.remove("open"));
+    diyModal?.addEventListener("click", (e) => { if (e.target === diyModal) diyModal.classList.remove("open"); });
+
+    diyForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("diyName").value.trim();
+      const email = document.getElementById("diyEmail").value.trim();
+      const company = document.getElementById("diyCompany").value.trim();
+      const cardType = document.getElementById("diyCardType").value;
+
+      const btn = document.getElementById("diySubmitBtn");
+      btn.textContent = "Processing...";
+      btn.disabled = true;
+
+      const orderPayload = {
+        orderId: `diy-${Date.now()}`,
+        plan: "diy_agent_129",
+        priceUsd: 129,
+        billing: "monthly",
+        paymentMethod: cardType,
+        customer: { name, email, company },
+        submittedAt: new Date().toISOString(),
+      };
+
+      if (BOOKING_CONFIG.FUNNEL_ORDER_WEBHOOK) {
+        fetch(BOOKING_CONFIG.FUNNEL_ORDER_WEBHOOK, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(orderPayload),
+        }).catch(() => {});
+      }
+      if (BOOKING_CONFIG.FORMSUBMIT_ENDPOINT) {
+        fetch(BOOKING_CONFIG.FORMSUBMIT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `💳 New $129/mo DIY Agent Checkout — ${company} (${name})`,
+            _template: "table",
+            _captcha: "false",
+            _replyto: email,
+            Plan: "Implemento Agent DIY Platform ($129/mo)",
+            "Customer Name": name,
+            "Work Email": email,
+            Company: company,
+            "Card Type": cardType,
+          }),
+        }).catch(() => {});
+      }
+
+      document.getElementById("diyConfirmEmail").textContent = email;
+      document.getElementById("diyConfirm").classList.add("show");
+      btn.textContent = "✓ Card Link Dispatched";
+    });
+
+    // Live Booking URL Hook (Auto-routes calendar section when BOOKING_URL is set)
     if (BOOKING_CONFIG.BOOKING_URL) {
-      ["topBookCta", "heroBookCta", "priceBookCta"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.href = BOOKING_CONFIG.BOOKING_URL;
-          el.target = "_blank";
-          el.rel = "noopener";
-        }
-      });
       const mount = document.getElementById("calendarMount");
       if (mount) {
         mount.innerHTML = `

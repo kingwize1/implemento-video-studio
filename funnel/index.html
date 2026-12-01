@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>implemento.ai — Custom 3D Explainer Video Smart Funnel</title>
+    <meta
+      name="description"
+      content="Order a custom 30s ($1,250) or 60s ($2,000) 3D product explainer, or claim 1 FREE explainer up to 5 minutes delivered in 48 hours on our $10,000/mo weekly retainer."
+    />
+    <meta property="og:title" content="implemento.ai — Build Your Custom 3D Product Explainer" />
+    <meta property="og:description" content="Book more demos & shorten sales calls. 30s ($1,250), 60s ($2,000), or 1 FREE video up to 5 minutes in 48 hours with our $10k/mo retainer." />
+    <meta property="og:image" content="https://implemento.ai/samples/adaptive/poster.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./engine/styles.css" />
+    <link rel="stylesheet" href="./slideshow.css" />
+    <link rel="stylesheet" href="./funnel-extra.css" />
+  </head>
+  <body>
+    <header class="imp-top-strip">
+      <a href="../" class="imp-top-brand">implemento.ai.</a>
+      <nav class="imp-top-links" aria-label="Funnel Navigation">
+        <a href="../explainers.html" class="hide-sm">99 Samples</a>
+        <a href="../pitch/#pricing" class="imp-diy-pill">DIY Agent $129/mo ↗</a>
+        <a href="?reset=1" title="Start over">Restart</a>
+      </nav>
+    </header>
+
+    <main class="of-stage">
+      <div id="app" class="of-root" aria-live="polite"></div>
+    </main>
+
+    <script type="module">
+      import { createFunnel } from "./engine/index.js";
+
+      const app = document.getElementById("app");
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("reset") === "1") {
+        localStorage.removeItem("openfunnel:v1:implemento-dfy-explainer");
+      }
+
+      async function boot() {
+        const res = await fetch("./funnel.json", { cache: "no-cache" });
+        const funnel = await res.json();
+
+        createFunnel(app, funnel, {
+          hideBranding: true,
+          trackEvents: false,
+          resume: params.get("reset") !== "1",
+          onEvent: (evt) => {
+            if (window.dataLayer) {
+              window.dataLayer.push({ event: `of_${evt.type}`, ...evt });
+            }
+          },
+        });
+      }
+
+      boot().catch((err) => {
+        console.error("Failed to initialize implemento smart funnel:", err);
+        app.innerHTML =
+          '<div style="padding:48px;text-align:center;color:#fff;font-family:Montserrat,sans-serif;">Unable to load smart funnel. Please refresh or email <a href="mailto:darien@implemento.ai" style="color:#34d399;">darien@implemento.ai</a>.</div>';
+      });
+    </script>
+  </body>
+</html>
