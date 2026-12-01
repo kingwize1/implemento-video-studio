@@ -741,12 +741,44 @@
       background: #171614;
       color: #FFFFFF;
       border-radius: 26px;
-      padding: 44px 40px;
+      padding: 40px 36px;
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 36px;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 32px;
       align-items: start;
       box-shadow: 0 24px 60px rgba(23, 22, 20, 0.22);
+    }
+    .cal-embed-shell {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #101012;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+    }
+    .cal-embed-iframe {
+      width: 100%;
+      height: 620px;
+      border: 0;
+      display: block;
+      background: #101012;
+    }
+    .cal-embed-foot {
+      padding: 10px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #A8A096;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .cal-embed-foot a {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .book-kicker {
       font-size: 11px;
@@ -1202,52 +1234,20 @@
         </div>
 
         <div id="calendarMount">
-          <form class="book-form" id="bookForm">
-            <div class="form-row-2">
-              <div class="field">
-                <label for="bName">Your name</label>
-                <input type="text" id="bName" required placeholder="Alex Rivera" />
-              </div>
-              <div class="field">
-                <label for="bEmail">Work email</label>
-                <input type="email" id="bEmail" required placeholder="alex@company.com" />
-              </div>
+          <div class="cal-embed-shell">
+            <iframe
+              class="cal-embed-iframe"
+              id="pitchCalIframe"
+              src="https://cal.com/implementoai/freevideocall?embed=true&amp;theme=dark&amp;layout=month_view"
+              title="Book a Free Video Call with implemento.ai"
+              loading="lazy"
+              allow="camera; microphone; fullscreen; payment"
+            ></iframe>
+            <div class="cal-embed-foot">
+              <span>Live availability · Instant calendar invite</span>
+              <a href="https://cal.com/implementoai/freevideocall" target="_blank" rel="noopener">Open in new tab ↗</a>
             </div>
-            <div class="form-row-2">
-              <div class="field">
-                <label for="bCompany">Company website</label>
-                <input type="text" id="bCompany" required placeholder="company.com" />
-              </div>
-              <div class="field">
-                <label for="bWindow">Preferred call window (ET)</label>
-                <select id="bWindow">
-                  <option value="Tomorrow morning (10am–12pm ET)">Tomorrow morning (10am–12pm ET)</option>
-                  <option value="Tomorrow afternoon (1pm–4pm ET)">Tomorrow afternoon (1pm–4pm ET)</option>
-                  <option value="Later this week (Morning ET)">Later this week (Morning ET)</option>
-                  <option value="Later this week (Afternoon ET)">Later this week (Afternoon ET)</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="bGoal">Top priority for Week 1's explainer video</label>
-              <select id="bGoal">
-                <option value="Homepage explainer to book more demos">Homepage explainer — book more demos</option>
-                <option value="Pre-call / outbound explainer to shorten sales calls">Pre-call &amp; outbound video — shorten sales calls</option>
-                <option value="Product / feature launch video">Upcoming feature or product launch</option>
-                <option value="All of the above (full 4-video monthly cadence)">All of the above (4 videos / month)</option>
-              </select>
-            </div>
-            <button type="submit" class="submit-btn" id="bookSubmitBtn">Book 15-Min Intro Call →</button>
-
-            <div class="book-confirm" id="bookConfirm">
-              <strong>Almost done — your 15-min call request is ready!</strong><br/>
-              We've opened a pre-filled invite to <strong>darien@implemento.ai</strong>. If your email app didn't open, click below or copy the summary and reply directly in your thread.
-              <div class="confirm-actions">
-                <a class="sc-btn primary" id="mailtoFallback" href="mailto:darien@implemento.ai">Open Email Invite ↗</a>
-                <button type="button" class="sc-btn" id="copySummaryBtn">Copy Booking Summary</button>
-              </div>
-            </div>
-          </form>
+          </div>
         </div>
       </div>
     </section>
@@ -1380,18 +1380,10 @@
       btn.textContent = "✓ Card Link Dispatched";
     });
 
-    // Live Booking URL Hook (Auto-routes calendar section when BOOKING_URL is set)
-    if (BOOKING_CONFIG.BOOKING_URL) {
-      const mount = document.getElementById("calendarMount");
-      if (mount) {
-        mount.innerHTML = `
-          <div class="book-form" style="text-align:center;padding:34px 24px;">
-            <div style="font-family:var(--serif);font-size:32px;line-height:1.1;margin-bottom:6px;">Pick a 15-minute slot directly on Darien's calendar</div>
-            <p style="font-size:14px;color:#CFC8BE;margin-bottom:14px;">Instant calendar invite + Zoom link. Zero back-and-forth.</p>
-            <a class="submit-btn" style="display:inline-flex;justify-content:center;align-items:center;" href="${BOOKING_CONFIG.BOOKING_URL}" target="_blank" rel="noopener">Open Live Calendar ↗</a>
-          </div>
-        `;
-      }
+    // Sync embedded Cal.com iframe src with BOOKING_CONFIG
+    const pitchCalIframe = document.getElementById("pitchCalIframe");
+    if (pitchCalIframe && BOOKING_CONFIG.BOOKING_EMBED_URL) {
+      pitchCalIframe.src = BOOKING_CONFIG.BOOKING_EMBED_URL;
     }
 
     // 2. Curated 6-Sample Interactive Player (Verified from samples-manifest.js)

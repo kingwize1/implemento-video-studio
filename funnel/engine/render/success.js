@@ -5,6 +5,7 @@
  */
 
 import { el } from "../dom.js";
+import { BOOKING_CONFIG } from "../../../js/booking-config.js";
 
 function downloadTextFile(filename, content, mime) {
   const blob = new Blob([content], { type: mime });
@@ -158,5 +159,44 @@ export function renderSuccess(step, ctrl) {
     ]),
   ]);
 
-  return el("div", { class: "llc-success-wrap" }, [summaryCard, actionRow, nextPanel]);
+  const calEmbedSrc = (() => {
+    const base = BOOKING_CONFIG.BOOKING_EMBED_URL || "https://cal.com/implementoai/freevideocall?embed=true&theme=dark&layout=month_view";
+    try {
+      const u = new URL(base);
+      if (order.customer?.name) u.searchParams.set("name", String(order.customer.name));
+      if (order.customer?.email) u.searchParams.set("email", String(order.customer.email));
+      return u.toString();
+    } catch {
+      return base;
+    }
+  })();
+
+  const kickoffCalPanel = el("div", { class: "llc-success-hotline", style: "margin-top:16px;text-align:left;" }, [
+    el("div", { class: "imp-panel-kicker", style: "margin-bottom:6px;", text: "OPTIONAL · BOOK YOUR FREE VIDEO KICKOFF CALL" }),
+    el("p", {
+      class: "llc-success-hotline-text",
+      style: "margin-bottom:14px;",
+      text: "Want to walk through your product live with Darien before we lock the storyboard? Pick a time right below:",
+    }),
+    el("div", { class: "imp-cal-iframe-wrap" }, [
+      el("iframe", {
+        class: "imp-cal-iframe",
+        src: calEmbedSrc,
+        title: "Book a Free Video Call with implemento.ai",
+        loading: "lazy",
+        allow: "camera; microphone; fullscreen; payment",
+      }),
+      el("div", { class: "imp-cal-foot" }, [
+        el("span", { text: "Live Cal.com calendar · Instant invite" }),
+        el("a", {
+          href: BOOKING_CONFIG.BOOKING_URL || "https://cal.com/implementoai/freevideocall",
+          target: "_blank",
+          rel: "noopener",
+          text: "Open in new tab ↗",
+        }),
+      ]),
+    ]),
+  ]);
+
+  return el("div", { class: "llc-success-wrap" }, [summaryCard, actionRow, nextPanel, kickoffCalPanel]);
 }

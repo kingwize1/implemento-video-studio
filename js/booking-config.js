@@ -2,8 +2,9 @@
 // Paste your live Stripe Payment Links & webhook URL below — every button across
 // index.html, pitch/index.html, and funnel/ reads from this single config file.
 export const BOOKING_CONFIG = {
-  // Optional Calendly / Cal.com link for discovery calls
-  BOOKING_URL: "",
+  // Live Cal.com booking calendar (embedded inside iframes across all booking areas)
+  BOOKING_URL: "https://cal.com/implementoai/freevideocall",
+  BOOKING_EMBED_URL: "https://cal.com/implementoai/freevideocall?embed=true&theme=dark&layout=month_view",
 
   // Stripe Payment Links (credit/debit card checkout)
   // Create these in Stripe Dashboard -> Payment Links and paste them here:
