@@ -363,19 +363,19 @@
     <div class="topbar-inner">
       <a href="./" class="brand">implemento.ai.</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="https://thinkbigordietrying.com" target="_blank" rel="noopener">Websites</a>
-        <a href="./agents.html">Agents</a>
-        <a href="./explainers.html" class="active">3D Explainers</a>
-        <a href="./studio.html" class="nav-cta">Implemento Studio ↗</a>
+        <a href="./">3D Gallery</a>
+        <a href="./explainers.html" class="active">99 Samples</a>
+        <a href="./pitch/">$10k/mo Retainer</a>
+        <a href="./pitch/#book" class="nav-cta">Book a Call ↗</a>
       </nav>
     </div>
   </header>
 
   <section class="hero-wrap">
     <div class="hero-banner">
-      <div class="hero-eyebrow">IMPLEMENTO.AI · 3D EXPLAINER SHOWCASE</div>
-      <h1 class="hero-title">Browse All 99 Brand Explainers</h1>
-      <p class="hero-sub">Every company below has a bespoke 1080p 3D product explainer ready to stream fullscreen or download in one click. Tap any company to watch.</p>
+      <div class="hero-eyebrow">IMPLEMENTO.AI · $10,000/MO WEEKLY EXPLAINER RETAINER</div>
+      <h1 class="hero-title">99 Live SaaS Product Explainers</h1>
+      <p class="hero-sub">Watch real 45–60 second 1080p 3D explainers built to book more demos and shorten first sales calls. Tap any company to watch fullscreen or download the MP4.</p>
     </div>
   </section>
 
@@ -390,8 +390,8 @@
   <main class="list-wrap" id="companyList" aria-live="polite"></main>
 
   <footer class="footer-note">
-    <span>Built by <strong>implemento.ai</strong> — Your Brand Could Be The Next 3D Explainer.</span>
-    <a href="mailto:darien@implemento.ai" style="font-weight:600;color:var(--ink);">darien@implemento.ai ↗</a>
+    <span><strong>implemento.ai</strong> — 1 new 3D product explainer every week ($10,000/mo).</span>
+    <a href="./pitch/#book" style="font-weight:600;color:var(--ink);">Book a 15-min call ↗</a>
   </footer>
 
   <script type="module">
@@ -442,6 +442,7 @@
 
       listEl.innerHTML = filtered.map((item) => {
         const dlName = `${item.company.replace(/\s+/g, "-")}-Product-Explainer-1080p.mp4`;
+        const isExt = item.mp4Url.startsWith("http") && !item.mp4Url.includes(window.location.host);
         return `
           <article class="company-row">
             <a class="row-thumb" href="${item.pageUrl}" aria-label="Watch ${item.company} explainer">
@@ -459,7 +460,7 @@
             </div>
             <div class="row-actions">
               <a class="btn btn-watch" href="${item.pageUrl}">▶ Watch Video</a>
-              <a class="btn btn-dl" href="${item.mp4Url}" download="${dlName}">⬇ Download MP4</a>
+              <a class="btn btn-dl" href="${item.mp4Url}" download="${dlName}" ${isExt ? 'target="_blank" rel="noopener"' : ""}>⬇ Download MP4</a>
             </div>
           </article>
         `;
