@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Implemento Studio — Your Creative Workspace, Powered by AI Agents</title>
+  <meta name="description" content="Implemento Studio is your AI-agent video production workspace. Describe the 3D explainer, launch film, or commercial you want, and AI agents research, storyboard, narrate, render, and deliver it with you." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark-bg: #151116;
+      --dark-card: #1E1921;
+      --dark-panel: #251F28;
+      --dark-border: rgba(255, 255, 255, 0.11);
+      --cream: #F5F2EB;
+      --parchment: #FAF7F0;
+      --ink: #171514;
+      --ink-muted: #5F5951;
+      --text-light: #F6F3EE;
+      --text-dim: #AEA6A0;
+      --coral: #E47E60;
+      --rose: #C84B70;
+      --cerulean: #4E7AC7;
+      --violet: #8B5CF6;
+      --emerald: #6EE7B7;
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--dark-bg); color: var(--text-light); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body { background: var(--dark-bg); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky Top Navigation (Exact Reference Structure + Homepage Dusk/Coral Palette) */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(21, 17, 22, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner {
+      max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand-lockup {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #FFFFFF;
+    }
+    .brand-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--coral), var(--rose));
+      display: grid; place-items: center; font-family: var(--serif); font-size: 19px; color: #FFFFFF;
+    }
+    .nav-center {
+      display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; color: var(--text-dim);
+    }
+    .nav-center a:hover, .nav-center a.active { color: #FFFFFF; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .waitlist-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 20px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--coral) 0%, var(--rose) 52%, var(--cerulean) 100%);
+      color: #FFFFFF; font-size: 13.5px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(200, 75, 112, 0.34);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .waitlist-pill:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .menu-btn {
+      display: none; padding: 9px 14px; border-radius: 10px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 12px;
+      padding: 16px 24px 20px; border-top: 1px solid rgba(255,255,255,0.08);
+      background: #1A151C;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { font-size: 15px; color: var(--text-light); padding: 4px 0; }
+
+    /* Hero Section with Dusk/Coral Atmospheric Glow */
+    .hero {
+      position: relative;
+      padding: 68px 24px 56px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 68% 42% at 50% 24%, rgba(78, 122, 199, 0.22), transparent 70%),
+        radial-gradient(ellipse 52% 38% at 32% 48%, rgba(228, 126, 96, 0.16), transparent 65%),
+        radial-gradient(ellipse 46% 36% at 72% 52%, rgba(200, 75, 112, 0.14), transparent 65%),
+        var(--dark-bg);
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; }
+    .eyebrow-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 14px 7px 16px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+      font-size: 13px; color: var(--text-dim); margin-bottom: 28px;
+    }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    .eyebrow-pill strong { color: #FFFFFF; }
+    .eyebrow-pill span.cta-tag {
+      padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.1); color: #FFFFFF; font-weight: 600; font-size: 12px;
+    }
+    .hero-kicker {
+      font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--coral); margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-size: clamp(50px, 7.6vw, 96px);
+      line-height: 0.96; font-weight: 400; letter-spacing: -0.025em; color: var(--cream);
+    }
+    .hero-sub {
+      margin: 26px auto 34px; max-width: 660px;
+      font-size: 17px; line-height: 1.58; color: var(--text-dim);
+    }
+    .hero-ctas {
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+    .btn-coral {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 999px;
+      background: var(--coral); color: #161113; font-size: 15px; font-weight: 700;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn-coral:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-outline-dark {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.2);
+      color: #FFFFFF; font-size: 15px; font-weight: 600;
+    }
+    .btn-outline-dark:hover { background: rgba(255,255,255,0.12); }
+
+    .hero-bullets {
+      margin-top: 28px; display: flex; justify-content: center; flex-wrap: wrap; gap: 18px;
+      list-style: none; font-size: 13px; color: var(--text-dim);
+    }
+    .hero-bullets li::before { content: "•"; color: var(--coral); margin-right: 8px; }
+
+    /* Glowing Prompt Input Showcase Card */
+    .prompt-box {
+      margin: 42px auto 0; max-width: 720px; text-align: left;
+      padding: 24px 26px 20px; border-radius: 18px;
+      background: rgba(18, 14, 20, 0.92);
+      border: 1.5px solid transparent;
+      background-image: linear-gradient(#171319, #171319), linear-gradient(125deg, var(--coral), var(--rose), var(--cerulean));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+    .prompt-text {
+      font-family: var(--mono); font-size: 15px; line-height: 1.65; color: #F4EFE7;
+    }
+    .prompt-foot {
+      margin-top: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .prompt-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .p-chip {
+      font-family: var(--mono); font-size: 12px; color: #D7D0CA;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04);
+    }
+    .prompt-note { font-size: 12.5px; color: var(--text-dim); }
+
+    /* Embedded Implemento Studio Dashboard Preview (Matching Uploaded Image 1) */
+    .studio-preview-wrap {
+      max-width: 1140px; margin: 54px auto 0; padding: 0 24px;
+    }
+    .studio-mock {
+      border-radius: 20px; overflow: hidden;
+      background: #1B1618;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 36px 96px rgba(0,0,0,0.58);
+      text-align: left;
+    }
+    .sm-topbar {
+      padding: 13px 20px; background: #141012;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .sm-brand { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; color: #E8E2DC; display: flex; align-items: center; gap: 8px; }
+    .sm-title { font-family: var(--serif); font-size: 20px; color: #FFFFFF; }
+    .sm-status {
+      font-family: var(--mono); font-size: 10.5px; padding: 5px 11px; border-radius: 999px;
+      background: rgba(110, 231, 183, 0.12); border: 1px solid rgba(110, 231, 183, 0.4); color: var(--emerald);
+    }
+    .sm-grid {
+      display: grid; grid-template-columns: 205px 1fr 270px; min-height: 460px;
+    }
+    .sm-left {
+      padding: 16px 14px; border-right: 1px solid rgba(255,255,255,0.08); background: #161214;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .sm-sec-lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: #8A817C; text-transform: uppercase; margin-bottom: 6px; }
+    .sm-proj {
+      padding: 9px 10px; border-radius: 10px; font-size: 12.5px; color: #CFC8C3;
+    }
+    .sm-proj.active { background: rgba(228, 126, 96, 0.16); border: 1px solid rgba(228, 126, 96, 0.4); color: #FFFFFF; }
+    .sm-proj small { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--coral); margin-top: 2px; }
+    .sm-asset-row { display: flex; justify-content: space-between; font-size: 11.5px; color: #BDB5AF; padding: 4px 0; }
+    .sm-asset-row span:last-child { font-family: var(--mono); font-size: 10px; color: #7C736F; }
+
+    .sm-center { padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+    .sm-stepper {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+    }
+    .st-node { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10.5px; color: #9F9690; min-width: 58px; }
+    .st-dot {
+      width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 11px; font-weight: 800; background: #2A2327; color: #8A817C;
+    }
+    .st-node.done .st-dot { background: #34D399; color: #0B1914; }
+    .st-node.running .st-dot { background: var(--coral); color: #FFFFFF; box-shadow: 0 0 0 4px rgba(228,126,96,0.28); }
+    .st-node.running { color: #FFFFFF; font-weight: 600; }
+
+    .sm-tabs { display: flex; gap: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 12.5px; color: #9A908A; }
+    .sm-tabs span { padding-bottom: 9px; }
+    .sm-tabs span.active { color: #FFFFFF; font-weight: 600; border-bottom: 2px solid var(--coral); }
+
+    /* Cinema Filmstrip Storyboard Rail */
+    .filmstrip {
+      position: relative; padding: 18px 14px; border-radius: 14px;
+      background: #231D20; border: 1px solid rgba(255,255,255,0.08);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0 8px, transparent 8px 18px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0 8px, transparent 8px 18px);
+      background-size: 100% 6px, 100% 6px;
+      background-position: top 6px left 0, bottom 6px left 0;
+      background-repeat: no-repeat;
+    }
+    .sc-card {
+      background: #171315; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 11px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .sc-top { display: flex; justify-content: space-between; align-items: center; }
+    .sc-badge { font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #34D399; color: #0B1914; }
+    .sc-badge.run { background: var(--coral); color: #FFFFFF; }
+    .sc-thumb {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 7px; overflow: hidden; background: #100D0E;
+      position: relative;
+    }
+    .sc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sc-name { font-size: 12.5px; font-weight: 700; color: #FFFFFF; }
+    .sc-quote { font-size: 11px; color: #9F9690; line-height: 1.35; }
+    .sc-foot { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; color: #A69D98; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.07); }
+
+    .sm-right {
+      padding: 16px 14px; border-left: 1px solid rgba(255,255,255,0.08); background: #161214;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .chat-user {
+      align-self: flex-end; max-width: 90%; padding: 9px 11px; border-radius: 10px;
+      background: #332928; color: #F8EFE9; font-size: 11.5px; line-height: 1.4;
+    }
+    .chat-agent {
+      align-self: flex-start; max-width: 94%; padding: 10px 12px; border-radius: 10px;
+      background: #211C1E; border: 1px solid rgba(255,255,255,0.09); color: #E4DDD8; font-size: 11.5px; line-height: 1.45;
+    }
+    .chat-agent small { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--coral); margin-bottom: 4px; }
+    .decision-mini {
+      margin-top: auto; padding: 11px 12px; border-radius: 10px;
+      background: #201A1D; border: 1px solid rgba(255,255,255,0.1); font-size: 11px;
+    }
+    .sm-launch-bar {
+      padding: 14px 20px; background: #141012; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* Made with Implemento Showcase Strip */
+    .section-dark { padding: 88px 24px; max-width: 1200px; margin: 0 auto; }
+    .sec-kicker {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--coral); text-align: center; margin-bottom: 14px;
+    }
+    .sec-h2 {
+      font-family: var(--serif); font-size: clamp(38px, 5vw, 62px); line-height: 1.04;
+      font-weight: 400; text-align: center; color: var(--cream);
+    }
+    .sec-h2 em { font-style: italic; }
+
+    .showcase-row {
+      margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+    }
+    .show-card {
+      border-radius: 16px; overflow: hidden; background: var(--dark-card);
+      border: 1px solid var(--dark-border); display: flex; flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .show-card:hover { transform: translateY(-3px); border-color: rgba(228,126,96,0.55); }
+    .show-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .show-meta { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .show-name { font-family: var(--serif); font-size: 23px; color: #FFFFFF; }
+    .show-tag { font-family: var(--mono); font-size: 10px; color: var(--text-dim); text-transform: uppercase; }
+
+    /* 9-Step Warm Parchment Cards Grid (Exact Reference Layout!) */
+    .steps-head {
+      margin-top: 64px; margin-bottom: 32px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .steps-head h3 { font-family: var(--serif); font-size: clamp(32px, 4vw, 48px); font-weight: 400; color: var(--cream); }
+    .steps-head p { max-width: 460px; font-size: 15px; line-height: 1.55; color: var(--text-dim); }
+
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .step-card {
+      background: var(--parchment); color: var(--ink);
+      border-radius: 18px; padding: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+      border: 1px solid #E5DFD3;
+      min-height: 310px;
+    }
+    .step-card.highlight {
+      border: 2.5px solid var(--coral);
+      box-shadow: 0 14px 40px rgba(228, 126, 96, 0.24);
+    }
+    .step-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #7C7469;
+    }
+    .step-card.highlight .step-top { color: var(--coral); }
+    .step-card h4 { font-family: var(--serif); font-size: 28px; line-height: 1.08; font-weight: 400; }
+    .step-body { font-size: 13.5px; line-height: 1.52; color: #4A443D; flex: 1; }
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #3D3832; }
+    .step-list li { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid #EAE3D7; }
+    .step-stamp {
+      display: inline-block; padding: 5px 12px; border: 1.5px solid var(--coral); border-radius: 6px;
+      font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--coral); letter-spacing: 0.1em;
+      transform: rotate(-2deg); margin-bottom: 6px;
+    }
+    .step-foot {
+      padding-top: 12px; border-top: 1px solid #E6DFD3; font-size: 12px; color: #7C7469;
+    }
+
+    /* Warm Cream Split Section: "Your workspace. Your choice of agent." + Uploaded Image 2 Terminal Trace */
+    .section-cream {
+      background: var(--cream); color: var(--ink); padding: 92px 24px;
+    }
+    .cream-inner { max-width: 1160px; margin: 0 auto; }
+    .split-agent {
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: center;
+    }
+    .split-agent h2 {
+      font-family: var(--serif); font-size: clamp(40px, 5vw, 64px); line-height: 1.0; font-weight: 400; margin: 12px 0 18px;
+    }
+    .agent-points { display: flex; flex-direction: column; gap: 20px; margin-top: 28px; }
+    .ap-item { display: grid; grid-template-columns: 32px 1fr; gap: 12px; }
+    .ap-num { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--coral); padding-top: 3px; }
+    .ap-item h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .ap-item p { font-size: 14px; line-height: 1.52; color: var(--ink-muted); }
+
+    /* Exact Uploaded Image 2 Dark Terminal Agent Chat Trace */
+    .agent-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .agent-tab {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #D6CFC3;
+      background: #EFEAE0; color: var(--ink-muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .agent-tab.active { background: #191518; border-color: #191518; color: #FFFFFF; }
+
+    .trace-window {
+      background: #141214; color: #E8E4DC; border-radius: 18px; padding: 20px 22px;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 28px 70px rgba(23, 21, 20, 0.22);
+      font-family: var(--mono); font-size: 13px; line-height: 1.65;
+    }
+    .trace-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.09);
+      font-size: 11.5px; color: #9A928C;
+    }
+    .trace-dots { display: flex; gap: 6px; }
+    .trace-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+    .trace-prompt {
+      padding: 14px 16px; border-radius: 10px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+      color: #F7F4EE; margin-bottom: 16px;
+    }
+    .trace-step { margin-bottom: 13px; }
+    .trace-step .arrow { color: var(--coral); margin-right: 6px; }
+    .trace-step .cmd { color: #FFFFFF; font-weight: 600; }
+    .trace-step .detail { display: block; padding-left: 16px; color: #A69E97; font-size: 12.2px; }
+    .trace-step .branch { display: block; padding-left: 16px; color: #C5BDB5; font-size: 12.2px; margin-top: 3px; }
+
+    /* Implemento Studio Features + No Lock-In Grid */
+    .feat-grid-4 {
+      margin-top: 42px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    }
+    .feat-grid-6 {
+      margin-top: 42px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .dark-box {
+      padding: 24px; border-radius: 16px; background: var(--dark-card); border: 1px solid var(--dark-border);
+    }
+    .dark-box h3 { font-family: var(--serif); font-size: 27px; font-weight: 400; color: var(--cream); margin-bottom: 8px; }
+    .dark-box p { font-size: 14px; line-height: 1.55; color: var(--text-dim); }
+
+    /* FAQ + Waitlist Section (#waitlist) */
+    .faq-list { max-width: 780px; margin: 36px auto 0; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      border-radius: 14px; background: var(--dark-card); border: 1px solid var(--dark-border); padding: 18px 22px;
+    }
+    .faq-item summary { font-weight: 600; font-size: 15.5px; cursor: pointer; color: #FFFFFF; }
+    .faq-item p { margin-top: 10px; font-size: 14px; line-height: 1.58; color: var(--text-dim); }
+
+    .waitlist-section {
+      padding: 96px 24px 110px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 64% 50% at 50% 60%, rgba(228, 126, 96, 0.20), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 62% 30%, rgba(78, 122, 199, 0.18), transparent 70%),
+        var(--dark-bg);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .wl-box { max-width: 600px; margin: 0 auto; }
+    .wl-box h2 { font-family: var(--serif); font-size: clamp(46px, 6.5vw, 76px); line-height: 0.98; font-weight: 400; color: var(--cream); }
+    .wl-box p { margin: 16px auto 30px; font-size: 16px; line-height: 1.55; color: var(--text-dim); }
+    .wl-form {
+      display: flex; gap: 10px; max-width: 480px; margin: 0 auto; flex-wrap: wrap;
+    }
+    .wl-input {
+      flex: 1; min-width: 220px; padding: 14px 18px; border-radius: 999px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.22);
+      color: #FFFFFF; font-size: 15px; outline: none;
+    }
+    .wl-input:focus { border-color: var(--coral); }
+    .wl-submit {
+      padding: 14px 26px; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--coral), var(--rose), var(--cerulean));
+      color: #FFFFFF; font-size: 15px; font-weight: 700;
+    }
+    .wl-msg { margin-top: 14px; font-size: 14px; color: var(--emerald); min-height: 22px; }
+
+    .site-footer {
+      border-top: 1px solid rgba(255,255,255,0.08); padding: 28px 24px;
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      font-size: 13px; color: var(--text-dim);
+    }
+    .site-footer a:hover { color: #FFFFFF; }
+
+    @media (max-width: 960px) {
+      .nav-center { display: none; }
+      .menu-btn { display: inline-flex; }
+      .sm-grid { grid-template-columns: 1fr; }
+      .sm-left, .sm-right { border: none; border-top: 1px solid rgba(255,255,255,0.08); }
+      .filmstrip { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .split-agent { grid-template-columns: 1fr; }
+      .feat-grid-4, .feat-grid-6 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand-lockup">
+        <span class="brand-icon">I</span>
+        <span>IMPLEMENTO.AI</span>
+      </a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="./">Home</a>
+        <a href="#how-it-works">Capabilities</a>
+        <a href="./explainers.html">Showcases</a>
+        <a href="./studio.html">Implemento Studio</a>
+        <a href="https://thinkbigordietrying.com" target="_blank" rel="noopener">Websites</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#waitlist" class="waitlist-pill">Join the waitlist</a>
+        <button type="button" class="menu-btn" id="menuBtn">☰ Menu</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="./">Home</a>
+      <a href="#how-it-works">Capabilities</a>
+      <a href="./explainers.html">Browse 99 Explainers</a>
+      <a href="./studio.html">Open Implemento Studio</a>
+      <a href="https://thinkbigordietrying.com" target="_blank" rel="noopener">Websites (thinkbigordietrying.com)</a>
+      <a href="#waitlist">Join the waitlist</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <a href="#waitlist" class="eyebrow-pill">
+        <span class="eyebrow-dot"></span>
+        <span><strong>99+ brand explainers</strong> shipped in production</span>
+        <span class="cta-tag">Join the waitlist →</span>
+      </a>
+      <div class="hero-kicker">YOUR CREATIVE WORKSPACE, POWERED BY AI AGENTS</div>
+      <h1>Your ideas. A whole<br/>studio to make them.</h1>
+      <p class="hero-sub">Implemento Studio is an AI-agent creative workspace for Windows and web. Describe the 3D explainer, product demo, sound, or launch film you want—and AI agents research, storyboard, narrate, and edit it with you.</p>
+      <div class="hero-ctas">
+        <a href="./studio.html" class="btn-coral">Launch Implemento Studio ↗</a>
+        <a href="./explainers.html" class="btn-outline-dark">See what it can make</a>
+      </div>
+      <ul class="hero-bullets">
+        <li>Implemento Studio visual filmroom</li>
+        <li>Private alpha · beta invites from the waitlist</li>
+        <li>Works with Antigravity, Claude Code &amp; Codex</li>
+        <li>No watermarks</li>
+      </ul>
+
+      <div class="prompt-box">
+        <div class="prompt-text">Make a 55-second 3D product explainer for Adaptive. Crawl adaptive.build, extract the real brand kit and product workflows, add a studio human guide, and deliver a 1080p MP4 with -14 LUFS broadcast audio.</div>
+        <div class="prompt-foot">
+          <div class="prompt-chips">
+            <span class="p-chip">adaptive.build</span>
+            <span class="p-chip">brand-kit/</span>
+            <span class="p-chip">1080p · 3D</span>
+          </div>
+          <span class="prompt-note">You see the production plan before anything is rendered</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Embedded Implemento Studio Visual Preview (Matches Uploaded Image 1) -->
+    <div class="studio-preview-wrap">
+      <div class="studio-mock">
+        <div class="sm-topbar">
+          <div class="sm-brand"><span class="brand-icon" style="width:22px;height:22px;font-size:13px;border-radius:6px;">I</span> IMPLEMENTO STUDIO</div>
+          <div class="sm-title">Adaptive — 3D Product Explainer <span style="font-family:var(--mono);font-size:11px;color:#8E8580;margin-left:8px;">PROD N° 0001 · V3</span></div>
+          <div class="sm-status">● PRODUCTION ACTIVE</div>
+        </div>
+        <div class="sm-grid">
+          <aside class="sm-left">
+            <div>
+              <div class="sm-sec-lbl">LIBRARY</div>
+              <div class="sm-proj active">Adaptive 3D Explainer<small>● IN PRODUCTION</small></div>
+              <div class="sm-proj">Upwind Cloud Security<small style="color:#8A817C;">DELIVERED · 1080P</small></div>
+              <div class="sm-proj">Supabase Launch Film<small style="color:#8A817C;">DELIVERED · 1080P</small></div>
+            </div>
+            <div>
+              <div class="sm-sec-lbl">ASSETS</div>
+              <div class="sm-asset-row"><span>Adaptive Brand Kit</span><span>JSON</span></div>
+              <div class="sm-asset-row"><span>site_summary.json</span><span>CRAWL</span></div>
+              <div class="sm-asset-row"><span>scene1_desk.jpg</span><span>16:9</span></div>
+              <div class="sm-asset-row"><span>human_guide.jpg</span><span>3:4</span></div>
+              <div class="sm-asset-row"><span>master_audio.wav</span><span>-14 LUFS</span></div>
+            </div>
+          </aside>
+
+          <div class="sm-center">
+            <div class="sm-stepper">
+              <div class="st-node done"><div class="st-dot">✓</div><span>Research</span></div>
+              <div class="st-node done"><div class="st-dot">✓</div><span>Proposal</span></div>
+              <div class="st-node done"><div class="st-dot">✓</div><span>Script</span></div>
+              <div class="st-node done"><div class="st-dot">✓</div><span>Scene plan</span></div>
+              <div class="st-node running"><div class="st-dot">●</div><span>Assets</span></div>
+              <div class="st-node"><div class="st-dot"></div><span>Edit</span></div>
+              <div class="st-node"><div class="st-dot"></div><span>Compose</span></div>
+              <div class="st-node"><div class="st-dot"></div><span>Publish</span></div>
+            </div>
+            <div class="sm-tabs">
+              <span>Brief</span>
+              <span>Script</span>
+              <span class="active">Storyboard</span>
+              <span>Timeline</span>
+              <span>Renders</span>
+            </div>
+            <div class="filmstrip">
+              <div class="sc-card">
+                <div class="sc-top"><span class="sc-badge">DONE</span><span style="font-family:var(--mono);font-size:10px;color:#A69D98;">0:09</span></div>
+                <div class="sc-thumb"><img src="./samples/adaptive/poster.jpg" alt="SC 01" /></div>
+                <div class="sc-name">SC 01 · The Problem</div>
+                <div class="sc-quote">"Job costs move every hour while accounting lags weeks behind."</div>
+                <div class="sc-foot"><span>LOCKED</span><span>MOTION GFX</span></div>
+              </div>
+              <div class="sc-card">
+                <div class="sc-top"><span class="sc-badge">DONE</span><span style="font-family:var(--mono);font-size:10px;color:#A69D98;">0:10</span></div>
+                <div class="sc-thumb"><img src="./samples/upwind/poster.jpg" alt="SC 02" /></div>
+                <div class="sc-name">SC 02 · Guide &amp; Hub</div>
+                <div class="sc-quote">"Plug straight into QuickBooks, Sage, Foundation, and Procore."</div>
+                <div class="sc-foot"><span>UNLOCKED</span><span>3D STAGE</span></div>
+              </div>
+              <div class="sc-card">
+                <div class="sc-top"><span class="sc-badge run">RENDERING</span><span style="font-family:var(--mono);font-size:10px;color:#A69D98;">0:10</span></div>
+                <div class="sc-thumb"><img src="./samples/supabase/poster.jpg" alt="SC 03" /></div>
+                <div class="sc-name">SC 03 · Live Product UI</div>
+                <div class="sc-quote">"Incoming bills job-coded, duplicates blocked automatically."</div>
+                <div class="sc-foot"><span>UNLOCKED</span><span>SCREEN DEMO</span></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sm-right">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="sm-sec-lbl" style="margin:0;">PRODUCTION CHAT</span>
+              <span style="font-family:var(--mono);font-size:9.5px;color:var(--emerald);">● AGENT ACTIVE</span>
+            </div>
+            <div class="chat-user">Make the opening more dramatic and keep every claim verified from adaptive.build.</div>
+            <div class="chat-agent">
+              <small>IMPLEMENTO · 10:18</small>
+              Done — SC 01 opens on a golden-hour jobsite desk with crimson variance cards timed to VO. Want to inspect the contact sheet?
+            </div>
+            <div class="chat-user">Swap Scene 3 to show live AP job-coding and duplicate blocking.</div>
+            <div class="chat-agent">
+              <small>IMPLEMENTO · 10:21</small>
+              Updated SC 03 with animated cursor click, PO match strip, and compliance lock. Audio mastered to -14 LUFS.
+            </div>
+            <div class="decision-mini">
+              <div class="sm-sec-lbl">DECISION LOG</div>
+              <div style="color:#FFFFFF;font-weight:600;">Voice: Ava · Commercial Warm</div>
+              <div style="color:#9F9690;margin-top:2px;">Music: Warm Rhodes Pulse · 108 BPM</div>
+            </div>
+          </aside>
+        </div>
+        <div class="sm-launch-bar">
+          <span style="font-size:13px;color:var(--text-dim);">Interactive studio preview — click to open the full Implemento Studio dashboard &amp; guided video chat agent.</span>
+          <a href="./studio.html" class="btn-coral" style="padding:9px 18px;font-size:13px;">Open Implemento Studio ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MADE WITH IMPLEMENTO SHOWCASE -->
+  <section class="section-dark">
+    <div class="sec-kicker">MADE WITH IMPLEMENTO STUDIO</div>
+    <h2 class="sec-h2">Get to your next creation now</h2>
+    <div class="showcase-row" id="showcaseRow"></div>
+    <div style="text-align:center;margin-top:32px;">
+      <a href="./explainers.html" class="btn-outline-dark">Browse all 99 brand explainers →</a>
+    </div>
+
+    <!-- HOW IT WORKS — 9 STAGES -->
+    <div id="how-it-works" style="margin-top:110px;">
+      <div class="sec-kicker">HOW IT WORKS</div>
+      <h2 class="sec-h2">Start with an idea or something you already have.<br/>Make a film. Clean up audio. Create a visual.<br/><em>One workspace. Every step yours to direct.</em></h2>
+
+      <div class="steps-head">
+        <h3>Every stage, in the open.</h3>
+        <p>Nine transparent steps from brief to finished film. You inspect every artifact, and nothing is rendered until you approve the plan.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-top"><span>STEP 1 · BRIEF</span><span>DONE</span></div>
+          <h4>Give the context that shapes the brief.</h4>
+          <ul class="step-list">
+            <li><span>Audience</span><strong>B2B buyers &amp; founders</strong></li>
+            <li><span>Length</span><strong>45–60 seconds</strong></li>
+            <li><span>Tone</span><strong>Confident, plain-spoken</strong></li>
+          </ul>
+          <div class="step-body">Lead with a concrete user problem, reveal the real product quickly, connect 3 features to outcomes, and close with one clear CTA.</div>
+          <div class="step-foot">Saved as structured brief.json</div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top"><span>STEP 2 · RESEARCH</span><span>DONE</span></div>
+          <h4>It does its homework first.</h4>
+          <ul class="step-list">
+            <li><span>Live website crawl &amp; exact brand hex palette</span></li>
+            <li><span>Verified product screens &amp; real integrations</span></li>
+            <li><span>Zero hallucinated metrics or competitor copies</span></li>
+            <li><span>Exact CTA copy &amp; target domain verified</span></li>
+          </ul>
+          <div class="step-foot">Findings saved where you can verify them</div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top"><span>STEP 3 · SCRIPT</span><span>APPROVED</span></div>
+          <h4>A screenplay, not a caption.</h4>
+          <div class="step-body" style="font-family:var(--mono);font-size:12px;">
+            <strong>Scene 3 · Live Workspace</strong><br/><br/>
+            VO: Incoming bills are read, job-coded, and checked for duplicates automatically.<br/><br/>
+            <em>[UI: Cursor clicks INV-4821; crimson fraud shield blocks duplicate]</em>
+          </div>
+          <div class="step-foot">6 acts · 115 spoken words · 54s read aloud</div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top"><span>STEP 4 · SCENE PLAN</span><span>MIXED</span></div>
+          <h4>The right method for each scene.</h4>
+          <div class="step-body">Combine photorealistic human guides, interactive 3D motion graphics, real screen demos, 4K optical-bloom plates, or generated cinema clips—scene by scene, yours to swap at any time.</div>
+          <div class="step-foot">12-frame visual QA contact sheet before final render</div>
+        </article>
+
+        <article class="step-card highlight">
+          <div class="step-top"><span>STEP 5 · YOUR APPROVAL</span><span>WAITING</span></div>
+          <h4>See the whole production plan first.</h4>
+          <div><span class="step-stamp">WAITING FOR YOUR APPROVAL</span></div>
+          <ul class="step-list">
+            <li><span>Opening + Human Guide</span><strong>Generated</strong></li>
+            <li><span>Narration · 54s</span><strong>Word-timed</strong></li>
+            <li><span>Original Music + SFX</span><strong>-14 LUFS</strong></li>
+            <li><span>1080p / 4K Render</span><strong>Ready</strong></li>
+          </ul>
+          <div class="step-foot"><a href="./studio.html" style="font-weight:700;color:var(--coral);">Approve and render in Studio →</a></div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top"><span>STEP 6 · NARRATION</span><span>READY</span></div>
+          <h4>A voice you can give notes to.</h4>
+          <div class="step-body">Regional commercial neural voices (US, UK, AU) with exact millisecond <code>WordBoundary</code> timestamps so every cursor click, alert pop, and caption word hits dead-on beat.</div>
+          <div class="step-foot">Select any scene to adjust pacing or voice</div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top"><span>STEP 7 · MUSIC</span><span>CHOSEN</span></div>
+          <h4>Music chosen for the cut.</h4>
+          <div class="step-body"><strong>♫ “Warm Rhodes Pulse” · 108 BPM</strong><br/><br/>Six original procedural grooves with smooth voiceover sidechain ducking and crisp transition whooshes &amp; UI clicks—100% copyright-free.</div>
+          <div class="step-foot">Beat markers synced to scene cuts</div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top"><span>STEP 8 · ASSEMBLE</span><span>DONE</span></div>
+          <h4>Assembled to your brand.</h4>
+          <ul class="step-list">
+            <li><span>Word-synced captions</span><strong>Checked</strong></li>
+            <li><span>Brand colors &amp; dark/light theme</span><strong>Applied</strong></li>
+            <li><span>Loudness (-14 LUFS / -1.5 dBFS)</span><strong>Verified</strong></li>
+          </ul>
+          <div class="step-foot">Deterministic Chrome CDP + FFmpeg pipeline</div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top"><span>STEP 9 · RENDER</span><span>READY</span></div>
+          <h4>The formats you need. Yours to keep.</h4>
+          <div class="step-body">Export crisp <strong>16:9 Launch (1080p/4K)</strong>, <strong>1:1 Feed</strong>, or <strong>9:16 Social Reels</strong>—zero watermarks, fast-start web streaming, plus standalone player page &amp; direct MP4 download.</div>
+          <div class="step-foot">Rendered locally with full provenance</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WARM CREAM SPLIT SECTION: YOUR WORKSPACE + UPLOADED IMAGE 2 AGENT TRACE -->
+  <section class="section-cream">
+    <div class="cream-inner split-agent">
+      <div>
+        <div class="sec-kicker" style="text-align:left;">WORKS WITH THE AI YOU ALREADY USE</div>
+        <h2>Your workspace.<br/>Your choice of agent.</h2>
+        <p style="font-size:15.5px;line-height:1.58;color:var(--ink-muted);">Work visually inside <strong>Implemento Studio</strong>, or run the exact same programmatic video production pipeline straight from your chat agent.</p>
+        <div class="agent-points">
+          <div class="ap-item">
+            <span class="ap-num">01</span>
+            <div>
+              <h3>Create in Implemento Studio</h3>
+              <p>Describe what you want, steer the filmstrip storyboard, review contact sheets, and direct revisions in one conversation.</p>
+            </div>
+          </div>
+          <div class="ap-item">
+            <span class="ap-num">02</span>
+            <div>
+              <h3>Bring your own models &amp; local tools</h3>
+              <p>Connect your preferred image generators, neural TTS, Three.js / HTML5 motion engines, and FFmpeg locally with zero lock-in.</p>
+            </div>
+          </div>
+          <div class="ap-item">
+            <span class="ap-num">03</span>
+            <div>
+              <h3>Or run programmatically in chat</h3>
+              <p>Use our reverse-engineered 6-step chat prompts in Antigravity, Claude Code, or Codex to generate 3D explainers, 4K showcases, and 9:16 reels on demand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="agent-tabs">
+          <button type="button" class="agent-tab active" data-trace="explainer">3D SaaS Explainer</button>
+          <button type="button" class="agent-tab" data-trace="showcase4k">4K Product Showcase</button>
+          <button type="button" class="agent-tab" data-trace="reel">9:16 Transformation Reel</button>
+        </div>
+        <div class="trace-window" id="traceWindow"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:var(--ink-muted);">
+          <span>Same tools and programmatic steps, whichever agent you use</span>
+          <a href="./studio.html" style="font-weight:700;color:var(--ink);">Try live in Implemento Studio →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPLEMENTO STUDIO FEATURES + NO LOCK-IN -->
+  <section class="section-dark">
+    <div class="sec-kicker">THE STUDIO WORKSPACE</div>
+    <h2 class="sec-h2">Implemento Studio.</h2>
+    <p style="text-align:center;max-width:640px;margin:16px auto 0;color:var(--text-dim);font-size:16px;">Your creative workspace for research, storyboarding, generation, mastering, and delivery—built around transparent approval gates.</p>
+
+    <div class="feat-grid-4">
+      <div class="dark-box"><h3>A storyboard you steer</h3><p>Every scene is a locked or editable filmstrip card. Click any scene and direct the agent to swap visuals or tighten pacing.</p></div>
+      <div class="dark-box"><h3>The plan, laid out</h3><p>Inspect the full research brief, 6-act script, and visual contact sheet before spending render time on the final master.</p></div>
+      <div class="dark-box"><h3>Voices you can direct</h3><p>Word-level timestamp alignment locks every highlight, cursor click, and subtitle word to the exact syllable spoken.</p></div>
+      <div class="dark-box"><h3>Every format</h3><p>16:9 launch explainers, 4K hardware showcases, and 9:16 social reels—plus instant standalone sample player pages.</p></div>
+    </div>
+
+    <div style="margin-top:96px;">
+      <div class="sec-kicker">NO LOCK-IN</div>
+      <h2 class="sec-h2">Yours where it counts.</h2>
+      <div class="feat-grid-6">
+        <div class="dark-box"><h3>Runs on your machine</h3><p>Deterministic HTML5, Three.js, Pillow, and FFmpeg renders run locally—you decide what ships to the web.</p></div>
+        <div class="dark-box"><h3>Bring your own agent</h3><p>Run inside Implemento Studio or drive the exact same scripts from Antigravity, Claude Code, or Codex.</p></div>
+        <div class="dark-box"><h3>Nothing gets lost</h3><p>Every brief, research crawl, voice stem, contact sheet, and final MP4 stays organized per project.</p></div>
+        <div class="dark-box"><h3>No watermarks. Ever.</h3><p>Clean broadcast-ready 1080p and 4K H.264 masters normalized to -14 LUFS with fast-start streaming.</p></div>
+        <div class="dark-box"><h3>Steer every step</h3><p>Every brief, script, and timeline is readable JSON/HTML you can inspect, tweak, or batch across 100 companies.</p></div>
+        <div class="dark-box"><h3>Scale to 100+ brands</h3><p>Parallel multi-worker rendering + lightweight standalone pitch pages with MP4 binaries hosted cleanly on releases.</p></div>
+      </div>
+    </div>
+
+    <!-- QUESTIONS -->
+    <div style="margin-top:96px;">
+      <div class="sec-kicker">QUESTIONS</div>
+      <h2 class="sec-h2">Before you join</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What do waitlist members get?</summary>
+          <p>Waitlist members receive priority beta invites to Implemento Studio as spots open, plus direct access to our 3D Explainer production workflow and custom brand-video packages. Reach us anytime at <a href="mailto:darien@implemento.ai" style="color:var(--coral);font-weight:600;">darien@implemento.ai</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can Implemento Studio make 3D product explainers like the 99 showcases on this site?</summary>
+          <p>Yes. Every showcase in our <a href="./explainers.html" style="color:var(--coral);font-weight:600;">99-company directory</a> was built using the exact Implemento Studio pipeline: live website research, 6-act verified scripting, studio human guides, interactive UI &amp; 3D motion rendering, word-synced captions, and -14 LUFS audio mastering.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I preview Implemento Studio right now?</summary>
+          <p>Yes — open <a href="./studio.html" style="color:var(--coral);font-weight:600;">Implemento Studio</a> to explore the full filmstrip storyboard dashboard, live chat agent, decision log, and programmatic step-by-step chat recipes.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST SECTION (#waitlist) -->
+  <section id="waitlist" class="waitlist-section">
+    <div class="wl-box">
+      <div class="sec-kicker">PRIVATE ALPHA · BETA INVITES</div>
+      <h2>Be on the crew.</h2>
+      <p>Implemento Studio is in private alpha. Join the waitlist to build 3D explainers, product demos, and launch films with our AI production agents.</p>
+      <form class="wl-form" id="waitlistForm">
+        <label for="wlEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;">Email address</label>
+        <input id="wlEmail" type="email" required class="wl-input" placeholder="you@company.com" />
+        <button type="submit" class="wl-submit">Join the waitlist</button>
+      </form>
+      <div class="wl-msg" id="wlMsg"></div>
+      <div style="margin-top:20px;font-size:13.5px;color:var(--text-dim);">
+        Want a custom 3D explainer for your brand right away? Email <a href="mailto:darien@implemento.ai" style="color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:4px;">darien@implemento.ai</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div><strong>implemento.ai</strong> — Implemento Studio &amp; 3D Brand Explainers</div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;">
+      <a href="./">Home</a>
+      <a href="./explainers.html">99 Explainers</a>
+      <a href="./studio.html">Implemento Studio</a>
+      <a href="https://thinkbigordietrying.com" target="_blank" rel="noopener">thinkbigordietrying.com</a>
+      <a href="mailto:darien@implemento.ai">darien@implemento.ai</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { EXPLAINER_SAMPLES } from "./js/samples-manifest.js";
+
+    // Mobile nav toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuBtn.addEventListener("click", () => mobileDrawer.classList.toggle("open"));
+
+    // Populate Made with Implemento showcase row with real explainers
+    const picks = EXPLAINER_SAMPLES.filter((x) => x.featured).slice(0, 8);
+    document.getElementById("showcaseRow").innerHTML = picks.map((p) => `
+      <a class="show-card" href="${p.pageUrl}">
+        <img src="${p.posterUrl}" alt="${p.company} explainer" loading="lazy" />
+        <div class="show-meta">
+          <span class="show-name">${p.company}</span>
+          <span class="show-tag">${p.category} · ${p.duration}s</span>
+        </div>
+      </a>`).join("");
+
+    // Interactive Agent Trace Tabs (Uploaded Image 2 Aesthetic)
+    const TRACES = {
+      explainer: {
+        title: "Antigravity — Implemento 3D Explainer Pipeline",
+        prompt: "> make a 55-second 3D product explainer for Adaptive — crawl adaptive.build, extract brand palette & real workflows. B2B SaaS audience.",
+        steps: [
+          ["implemento · brief", "audience: B2B buyers · 55s · tone: confident, plain", "└ brief.json · 6 acts · 118 spoken words · CTA: adaptive.build"],
+          ["implemento · research", "live site crawl · hex palette (#73C75C, #152920) · real UI copy", ""],
+          ["implemento · visual cast", "photorealistic jobsite opener + studio human guide portrait", ""],
+          ["implemento · narration & mix", "neural VO with WordBoundary timestamps + original soundtrack (-14 LUFS)", ""],
+          ["implemento · render & qa", "1920×1080 30fps Chrome CDP + FFmpeg · 12-frame contact sheet verified", ""],
+          ["implemento · publish", "standalone fullscreen player + MP4 download on implemento.ai/samples/", ""]
+        ]
+      },
+      showcase4k: {
+        title: "Antigravity — Implemento 4K Hardware Showcase",
+        prompt: "> produce a 4K 24fps product showcase film with architectural plates, optical bloom glow passes, and capital-markets callout cards.",
+        steps: [
+          ["implemento · plates", "generate 5 locked 16:9 4K editorial product & environment plates", ""],
+          ["implemento · motion engine", "3840×2160 24fps Pillow compositor + quarter-res optical bloom buffer", "└ smoothstep camera pushes · gold/cyan HUD telemetry overlays"],
+          ["implemento · audio master", "cinematic stereo synth score + subtle riser/impact foley · -14 LUFS", ""],
+          ["implemento · deliver", "4K H.264 master + web-optimized 1080p stream + poster frame", ""]
+        ]
+      },
+      reel: {
+        title: "Antigravity — Implemento 9:16 Transformation Reel",
+        prompt: "> create a 30-second 9:16 vertical transformation reel with locked-camera stage dissolves, restored founder voiceover, and burned captions.",
+        steps: [
+          ["implemento · keyframes", "locked-camera multi-stage architectural progression stills (720×1280)", ""],
+          ["implemento · voice restore", "adeclick + highpass + afftdn + broadcast vocal EQ + phrase timing", "└ captions_timing.json · zero-overlap SRT & burned-in subtitles"],
+          ["implemento · foley & beat", "100% original procedural beat + transformation foley synced to cuts", ""],
+          ["implemento · dual master", "export voiced master + clean no-narration master + Kdenlive project", ""]
+        ]
+      }
+    };
+
+    const traceWin = document.getElementById("traceWindow");
+    function renderTrace(key) {
+      const tr = TRACES[key] || TRACES.explainer;
+      traceWin.innerHTML = `
+        <div class="trace-bar">
+          <div class="trace-dots"><span></span><span></span><span></span></div>
+          <span>${tr.title}</span>
+          <span>Studio Skill</span>
+        </div>
+        <div class="trace-prompt">${tr.prompt}</div>
+        <div style="color:#C8C0B8;margin-bottom:14px;"><span style="color:var(--coral);">▸</span> Running a full production — brief, research, script, scene plan, then the Production Plan.</div>
+        ${tr.steps.map(([cmd, det, br]) => `
+          <div class="trace-step">
+            <span class="arrow">▸</span><span class="cmd">${cmd}</span>
+            <span class="detail">${det}</span>
+            ${br ? `<span class="branch">${br}</span>` : ""}
+          </div>`).join("")}
+      `;
+    }
+    document.querySelectorAll(".agent-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".agent-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTrace(btn.dataset.trace);
+      });
+    });
+    renderTrace("explainer");
+
+    // Waitlist signup handler (instant confirmation + local persistence + optional mailto handoff)
+    const wlForm = document.getElementById("waitlistForm");
+    const wlEmail = document.getElementById("wlEmail");
+    const wlMsg = document.getElementById("wlMsg");
+    wlForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = wlEmail.value.trim();
+      if (!email) return;
+      try {
+        const list = JSON.parse(localStorage.getItem("implemento:waitlist") || "[]");
+        if (!list.includes(email)) list.push(email);
+        localStorage.setItem("implemento:waitlist", JSON.stringify(list));
+      } catch {}
+      wlMsg.innerHTML = `You're on the Implemento Studio waitlist (<strong>${email}</strong>). <a href="mailto:darien@implemento.ai?subject=Implemento%20Studio%20Waitlist&body=Please%20add%20${encodeURIComponent(email)}%20to%20the%20Implemento%20Studio%20waitlist." style="color:#FFFFFF;text-decoration:underline;margin-left:6px;">Notify darien@implemento.ai directly ↗</a>`;
+      wlEmail.value = "";
+    });
+  </script>
+</body>
+</html>

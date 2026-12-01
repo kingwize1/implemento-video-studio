@@ -675,9 +675,9 @@
         <nav class="nav-links" aria-label="Primary">
           <a href="https://thinkbigordietrying.com" target="_blank" rel="noopener">Websites</a>
           <span class="nav-sep">/</span>
-          <a href="./workspace.html">Agents</a>
+          <a href="./agents.html">Agents</a>
           <span class="nav-sep">/</span>
-          <a href="#inside" id="navExplainers">3D Explainers</a>
+          <a href="./explainers.html">3D Explainers</a>
         </nav>
       </div>
       <div class="nav-right">
@@ -724,7 +724,7 @@
         <div class="act3-pills">
           <a class="pill-white" href="mailto:darien@implemento.ai">darien@implemento.ai ↗</a>
           <a class="pill-glass" href="https://thinkbigordietrying.com" target="_blank" rel="noopener">thinkbigordietrying.com ↗</a>
-          <button type="button" class="pill-glass" id="openDirBtn">Browse all 99 explainers ↗</button>
+          <a class="pill-glass" href="./explainers.html">Browse all 99 explainers ↗</a>
         </div>
       </div>
     </section>
@@ -732,7 +732,7 @@
     <!-- Act 1 Bottom Editorial Strip -->
     <footer id="act1-footer">
       <div class="hero-statement">
-        I build <a class="u-web" href="https://thinkbigordietrying.com" target="_blank" rel="noopener">websites<sup>↗</sup></a> that move, <a class="u-agent" href="./workspace.html">AI agents<sup>↗</sup></a> that work, and <a class="u-explainer" href="#inside" id="linkExplainers">build 3D explainers<sup>↗</sup></a> that stop the scroll.
+        We build <a class="u-web" href="https://thinkbigordietrying.com" target="_blank" rel="noopener">websites<sup>↗</sup></a> that move, <a class="u-agent" href="./agents.html">AI agents<sup>↗</sup></a> that work, and <a class="u-explainer" href="./explainers.html">build 3D explainers<sup>↗</sup></a> that stop the scroll.
       </div>
       <div class="stats-strip">
         <div class="stat-col">
@@ -1275,8 +1275,6 @@
       window.scrollTo({ top: frac * maxS, behavior: "smooth" });
     }
     document.getElementById("brandTop").addEventListener("click", (e) => { e.preventDefault(); scrollToFraction(0); });
-    document.getElementById("navExplainers").addEventListener("click", (e) => { e.preventDefault(); scrollToFraction(0.46); });
-    document.getElementById("linkExplainers").addEventListener("click", (e) => { e.preventDefault(); scrollToFraction(0.46); });
     document.getElementById("navSayHi").addEventListener("click", (e) => { e.preventDefault(); scrollToFraction(1.0); });
     document.querySelectorAll("[data-jump]").forEach((btn) => {
       btn.addEventListener("click", () => scrollToFraction(parseFloat(btn.dataset.jump)));
@@ -1340,10 +1338,13 @@
         });
       });
     }
-    document.getElementById("openDirBtn").addEventListener("click", () => {
-      renderDir(dirSearch.value);
-      dirModal.classList.add("open");
-    });
+    const openDirBtn = document.getElementById("openDirBtn");
+    if (openDirBtn) {
+      openDirBtn.addEventListener("click", () => {
+        renderDir(dirSearch.value);
+        dirModal.classList.add("open");
+      });
+    }
     dirSearch.addEventListener("input", () => renderDir(dirSearch.value));
     document.getElementById("dirClose").addEventListener("click", () => dirModal.classList.remove("open"));
     dirModal.addEventListener("click", (e) => { if (e.target === dirModal) dirModal.classList.remove("open"); });

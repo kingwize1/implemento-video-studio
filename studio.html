@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Implemento Studio — AI Video Production Workspace</title>
+  <meta name="description" content="Implemento Studio interactive storyboard dashboard, AI production chat, decision log, and programmatic 3D explainer chat recipes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #151113;
+      --panel: #1B1618;
+      --panel-2: #221C1F;
+      --card: #171315;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F4EFE9;
+      --muted: #9D948E;
+      --dim: #736B66;
+      --coral: #E47E60;
+      --rose: #C84B70;
+      --cerulean: #4E7AC7;
+      --emerald: #6EE7B7;
+      --amber: #FBBF24;
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; background: var(--bg); color: var(--text);
+      font-family: var(--sans); -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* App Shell */
+    .studio-app {
+      display: grid;
+      grid-template-rows: 56px 1fr;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Top Bar (Matches Uploaded Image 1) */
+    .top-bar {
+      background: #120E10;
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .tb-left { display: flex; align-items: center; gap: 12px; }
+    .studio-mark {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em;
+    }
+    .studio-badge-ico {
+      width: 24px; height: 24px; border-radius: 6px;
+      background: linear-gradient(135deg, var(--coral), var(--rose));
+      display: grid; place-items: center; font-family: var(--serif); font-size: 15px; color: #FFFFFF;
+    }
+    .tb-nav { display: flex; gap: 12px; font-size: 12px; color: var(--muted); margin-left: 8px; }
+    .tb-nav a:hover { color: #FFFFFF; }
+
+    .tb-center { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+    .proj-title-main { font-family: var(--serif); font-size: 24px; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .proj-code { font-family: var(--mono); font-size: 10.5px; color: var(--dim); letter-spacing: 0.1em; white-space: nowrap; }
+
+    .tb-right { display: flex; align-items: center; gap: 10px; }
+    .active-pill {
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(110, 231, 183, 0.10); border: 1px solid rgba(110, 231, 183, 0.35);
+      font-family: var(--mono); font-size: 10.5px; color: var(--emerald); letter-spacing: 0.08em;
+    }
+    .avatar-dot {
+      width: 30px; height: 30px; border-radius: 50%; background: #2B2327;
+      border: 1px solid var(--border-strong); display: grid; place-items: center;
+      font-size: 11px; font-weight: 700; color: #E4DDD8;
+    }
+
+    /* 3-Column Studio Body */
+    .studio-body {
+      display: grid;
+      grid-template-columns: 240px 1fr 360px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: #130F11;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      overflow-y: auto;
+      padding: 16px 12px;
+      gap: 20px;
+    }
+    .sec-hdr {
+      font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.16em;
+      color: var(--dim); text-transform: uppercase; padding: 0 6px 8px;
+    }
+    .lib-list { display: flex; flex-direction: column; gap: 6px; }
+    .lib-item {
+      padding: 10px 11px; border-radius: 10px; cursor: pointer;
+      border: 1px solid transparent; transition: background-color 0.14s, border-color 0.14s;
+    }
+    .lib-item:hover { background: rgba(255,255,255,0.04); }
+    .lib-item.active { background: rgba(228, 126, 96, 0.14); border-color: rgba(228, 126, 96, 0.42); }
+    .lib-name { font-size: 13px; font-weight: 600; color: #FFFFFF; }
+    .lib-sub { font-family: var(--mono); font-size: 9.5px; color: var(--muted); margin-top: 3px; letter-spacing: 0.06em; }
+    .lib-item.active .lib-sub { color: var(--coral); }
+
+    .asset-list { display: flex; flex-direction: column; gap: 6px; padding: 0 6px; }
+    .asset-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #CCC3BD; padding: 4px 0; }
+    .asset-row span.ext { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+    .tag-chip { font-family: var(--mono); font-size: 9px; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(110,231,183,0.4); color: var(--emerald); }
+    .add-asset-btn {
+      margin-top: auto; padding: 10px 12px; border-radius: 10px;
+      background: rgba(255,255,255,0.04); border: 1px dashed var(--border-strong);
+      color: var(--muted); font-family: var(--mono); font-size: 11px; cursor: pointer;
+      text-align: left;
+    }
+    .add-asset-btn:hover { color: #FFFFFF; border-color: var(--coral); }
+
+    /* Center Workspace */
+    .workspace {
+      display: flex; flex-direction: column; min-width: 0; overflow-y: auto;
+      padding: 18px 24px 28px; gap: 18px;
+      background: radial-gradient(ellipse 60% 35% at 50% 0%, rgba(78, 122, 199, 0.08), transparent 65%), var(--bg);
+    }
+
+    /* 8-Stage Pipeline Stepper */
+    .stepper {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 4px 12px; overflow-x: auto;
+    }
+    .step-item {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      min-width: 72px; position: relative; cursor: pointer;
+    }
+    .step-circle {
+      width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 12px; font-weight: 800; background: #262023; color: var(--dim);
+      border: 1px solid var(--border);
+    }
+    .step-item.done .step-circle { background: #34D399; color: #0B1914; border-color: #34D399; }
+    .step-item.running .step-circle {
+      background: var(--coral); color: #FFFFFF; border-color: var(--coral);
+      box-shadow: 0 0 0 5px rgba(228, 126, 96, 0.24);
+    }
+    .step-lbl { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .step-item.running .step-lbl { color: #FFFFFF; font-weight: 700; }
+    .step-time { font-family: var(--mono); font-size: 9.5px; color: var(--dim); }
+
+    /* Workspace Sub-Tabs */
+    .ws-tabs {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .tab-row { display: flex; gap: 20px; overflow-x: auto; }
+    .tab-btn {
+      background: none; border: none; color: var(--muted); font-size: 13.5px; font-weight: 500;
+      padding: 0 0 11px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap;
+    }
+    .tab-btn:hover { color: #FFFFFF; }
+    .tab-btn.active { color: #FFFFFF; font-weight: 600; border-bottom-color: var(--coral); }
+
+    .ws-actions { display: flex; gap: 8px; padding-bottom: 8px; }
+    .mini-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--panel-2); color: #E8E1DC; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--coral); color: #FFFFFF; }
+
+    /* Filmstrip Storyboard (Matches Uploaded Image 1 Sprocket Rail!) */
+    .strip-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.1em;
+    }
+    .filmstrip-rail {
+      padding: 24px 16px;
+      border-radius: 14px;
+      background: #231D20;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(248px, 268px);
+      gap: 14px;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 10px, transparent 10px 22px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 10px, transparent 10px 22px);
+      background-size: 100% 7px, 100% 7px;
+      background-position: top 8px left 0, bottom 8px left 0;
+      background-repeat: no-repeat;
+    }
+    .scene-card {
+      background: #171315; border: 1px solid rgba(255,255,255,0.11); border-radius: 12px;
+      padding: 13px; display: flex; flex-direction: column; gap: 10px;
+      cursor: pointer; transition: border-color 0.15s ease, transform 0.14s ease;
+    }
+    .scene-card:hover { border-color: rgba(228,126,96,0.65); transform: translateY(-2px); }
+    .scene-card.selected { border-color: var(--coral); box-shadow: 0 0 0 2px rgba(228,126,96,0.28); }
+    .sc-head { display: flex; justify-content: space-between; align-items: center; }
+    .badge-done {
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 3px 8px;
+      border-radius: 5px; background: #34D399; color: #0B1914;
+    }
+    .badge-run {
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 3px 8px;
+      border-radius: 5px; background: var(--coral); color: #FFFFFF;
+    }
+    .sc-dur { font-family: var(--mono); font-size: 10.5px; padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,0.08); color: #E4DDD8; }
+    .sc-preview {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
+      background: repeating-linear-gradient(-45deg, #1E191B 0 10px, #191416 10px 20px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .sc-preview img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.92; }
+    .sc-id-title { font-size: 13.5px; font-weight: 700; color: #FFFFFF; }
+    .sc-id-title span { font-family: var(--mono); font-size: 11px; color: var(--coral); margin-right: 6px; }
+    .sc-narr { font-size: 11.5px; line-height: 1.42; color: var(--muted); flex: 1; }
+    .sc-type-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 9.5px; }
+    .type-pill { padding: 3px 7px; border-radius: 4px; background: rgba(78, 122, 199, 0.18); border: 1px solid rgba(78, 122, 199, 0.45); color: #93C5FD; }
+    .type-pill.green { background: rgba(110, 231, 183, 0.14); border-color: rgba(110, 231, 183, 0.4); color: var(--emerald); }
+    .type-pill.amber { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.4); color: var(--amber); }
+    .sc-ctrl-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .lock-btn, .regen-btn {
+      padding: 4px 9px; border-radius: 6px; font-family: var(--mono); font-size: 10px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border-strong); background: rgba(255,255,255,0.04); color: var(--muted);
+    }
+    .lock-btn.locked { border-color: var(--coral); color: var(--coral); background: rgba(228,126,96,0.12); }
+    .regen-btn:hover { color: #FFFFFF; border-color: #FFFFFF; }
+
+    /* Non-storyboard tab panels */
+    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel.active { display: flex; }
+    .doc-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .doc-box pre {
+      font-family: var(--mono); font-size: 12px; line-height: 1.58; color: #DFD8D2;
+      white-space: pre-wrap; background: #130F11; padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .recipe-card {
+      background: #1B1619; border: 1px solid var(--border-strong); border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .recipe-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .recipe-head h3 { font-family: var(--serif); font-size: 26px; font-weight: 400; color: #FFFFFF; }
+    .recipe-steps { display: flex; flex-direction: column; gap: 8px; }
+    .r-step {
+      padding: 10px 12px; border-radius: 10px; background: #130F11; border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .r-step code { font-family: var(--mono); font-size: 11.5px; color: #EAE3DC; line-height: 1.48; display: block; }
+    .r-step small { display: block; font-size: 11px; color: var(--coral); font-family: var(--mono); margin-bottom: 3px; }
+    .send-step-btn {
+      flex-shrink: 0; padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(228,126,96,0.45);
+      background: rgba(228,126,96,0.14); color: #FFFFFF; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .send-step-btn:hover { background: var(--coral); color: #161113; }
+
+    /* Right Panel: PRODUCTION CHAT + DECISION LOG (Matches Uploaded Images 1 & 2) */
+    .chat-panel {
+      background: #130F11;
+      border-left: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      min-height: 0;
+    }
+    .chat-hdr {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .chat-log {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .msg-user {
+      align-self: flex-end; max-width: 88%; padding: 10px 13px; border-radius: 12px;
+      background: #352B29; color: #FAF3EE; font-size: 12.5px; line-height: 1.45;
+    }
+    .msg-agent {
+      align-self: flex-start; max-width: 94%; padding: 12px 13px; border-radius: 12px;
+      background: #1D181B; border: 1px solid var(--border); color: #E5DED9; font-size: 12.5px; line-height: 1.5;
+    }
+    .msg-meta { font-family: var(--mono); font-size: 9.5px; color: var(--dim); margin-bottom: 5px; letter-spacing: 0.08em; }
+    .msg-trace {
+      margin-top: 8px; padding: 10px 11px; border-radius: 8px; background: #120E10;
+      border: 1px solid rgba(255,255,255,0.08); font-family: var(--mono); font-size: 11px; line-height: 1.55; color: #C5BDB7;
+    }
+    .msg-trace .ar { color: var(--coral); }
+    .msg-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .msg-chip {
+      padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.04); color: #D7D0CB; font-size: 11px; cursor: pointer;
+    }
+    .msg-chip:hover { border-color: var(--coral); color: #FFFFFF; }
+
+    .quick-prompts {
+      padding: 8px 14px 4px; display: flex; gap: 6px; overflow-x: auto; border-top: 1px solid var(--border);
+    }
+    .qp-btn {
+      flex: 0 0 auto; padding: 5px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-strong);
+      color: #CFC7C1; font-size: 11px; cursor: pointer;
+    }
+    .qp-btn:hover { border-color: var(--coral); color: #FFFFFF; }
+
+    .composer {
+      padding: 10px 14px 12px;
+    }
+    .comp-box {
+      background: #1C171A; border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .comp-row { display: flex; gap: 8px; align-items: center; }
+    .comp-input {
+      flex: 1; background: none; border: none; color: #FFFFFF; font-size: 13px; outline: none;
+    }
+    .send-btn {
+      width: 34px; height: 34px; border-radius: 9px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--coral), var(--rose));
+      color: #FFFFFF; font-size: 14px; display: grid; place-items: center;
+    }
+    .comp-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .c-tag {
+      font-family: var(--mono); font-size: 9.5px; padding: 3px 7px; border-radius: 5px;
+      background: rgba(255,255,255,0.06); color: var(--muted);
+    }
+
+    /* Decision Log Card (Bottom Right of Uploaded Image 1) */
+    .decision-log {
+      border-top: 1px solid var(--border); padding: 12px 14px 14px; background: #171215;
+    }
+    .dl-card {
+      margin-top: 8px; padding: 11px 12px; border-radius: 10px;
+      background: #1F1A1D; border: 1px solid var(--border); font-size: 12px;
+    }
+    .dl-btns { display: flex; gap: 8px; margin-top: 8px; }
+    .dl-approve {
+      padding: 5px 12px; border-radius: 7px; border: 1px solid rgba(110,231,183,0.5);
+      background: rgba(110,231,183,0.14); color: var(--emerald); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .dl-override {
+      padding: 5px 12px; border-radius: 7px; border: 1px solid var(--border-strong);
+      background: transparent; color: var(--muted); font-size: 11.5px; cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .studio-app { height: auto; overflow: visible; }
+      .studio-body { grid-template-columns: 1fr; overflow: visible; }
+      .sidebar, .chat-panel { border: none; border-top: 1px solid var(--border); }
+      .chat-log { max-height: 420px; }
+      .tb-nav, .proj-code { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-app">
+    <header class="top-bar">
+      <div class="tb-left">
+        <a href="./agents.html" class="studio-mark">
+          <span class="studio-badge-ico">I</span>
+          <span>IMPLEMENTO STUDIO</span>
+        </a>
+        <nav class="tb-nav">
+          <a href="./">Home</a>
+          <a href="./agents.html">Agents</a>
+          <a href="./explainers.html">99 Explainers</a>
+          <a href="https://thinkbigordietrying.com" target="_blank" rel="noopener">Websites</a>
+        </nav>
+      </div>
+      <div class="tb-center">
+        <div class="proj-title-main" id="topProjTitle">Adaptive — 3D Explainer</div>
+        <div class="proj-code" id="topProjCode">PROD N° 0001 · V3</div>
+      </div>
+      <div class="tb-right">
+        <span class="active-pill">PRODUCTION ACTIVE</span>
+        <a href="./agents.html#waitlist" class="avatar-dot" title="Waitlist & Account">IM</a>
+      </div>
+    </header>
+
+    <div class="studio-body">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <div class="sec-hdr">LIBRARY</div>
+          <div class="lib-list" id="libList"></div>
+        </div>
+        <div>
+          <div class="sec-hdr">ASSETS</div>
+          <div class="asset-list" id="assetList"></div>
+        </div>
+        <div>
+          <div class="sec-hdr">STOCK &amp; AUDIO PICKS</div>
+          <div class="asset-list">
+            <div class="asset-row"><span>Warm Rhodes Pulse (108 BPM)</span><span class="tag-chip">ORIGINAL</span></div>
+            <div class="asset-row"><span>Studio Human Guide Pack</span><span class="tag-chip">LICENSED</span></div>
+            <div class="asset-row"><span>UI Foley &amp; Whoosh Stems</span><span class="tag-chip">CC0</span></div>
+          </div>
+        </div>
+        <button type="button" class="add-asset-btn" id="addAssetBtn">+ ADD BRAND URL OR ASSETS</button>
+      </aside>
+
+      <!-- CENTER WORKSPACE -->
+      <main class="workspace">
+        <div class="stepper" id="stepper"></div>
+
+        <div class="ws-tabs">
+          <div class="tab-row">
+            <button type="button" class="tab-btn" data-tab="brief">Brief</button>
+            <button type="button" class="tab-btn" data-tab="script">Script</button>
+            <button type="button" class="tab-btn active" data-tab="storyboard">Storyboard</button>
+            <button type="button" class="tab-btn" data-tab="timeline">Timeline</button>
+            <button type="button" class="tab-btn" data-tab="renders">Renders</button>
+            <button type="button" class="tab-btn" data-tab="recipes">Programmatic Chat Steps</button>
+          </div>
+          <div class="ws-actions">
+            <button type="button" class="mini-btn" id="addSceneBtn">+ Add scene</button>
+            <button type="button" class="mini-btn" id="regenUnlockedBtn">↻ Regenerate unlocked</button>
+          </div>
+        </div>
+
+        <!-- TAB: STORYBOARD -->
+        <section class="tab-panel active" id="tab-storyboard">
+          <div class="strip-meta">
+            <span id="stripSummary">STORYBOARD · 6 SCENES · 0:57 TOTAL</span>
+            <span>CLICK ANY CARD TO DIRECT THE AGENT</span>
+          </div>
+          <div class="filmstrip-rail" id="filmstrip"></div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:0.12em;">
+            <span>LOCK SCENES TO PRESERVE THEM · CLICK REGENERATE TO ITERATE</span>
+            <span>1920×1080 · 30 FPS · -14 LUFS</span>
+          </div>
+        </section>
+
+        <!-- TAB: BRIEF -->
+        <section class="tab-panel" id="tab-brief">
+          <div class="doc-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="font-family:var(--serif);font-size:28px;font-weight:400;">Verified Production Brief</h3>
+              <span class="tag-chip">WEBSITE-GROUNDED</span>
+            </div>
+            <pre id="briefPre"></pre>
+          </div>
+        </section>
+
+        <!-- TAB: SCRIPT -->
+        <section class="tab-panel" id="tab-script">
+          <div class="doc-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="font-family:var(--serif);font-size:28px;font-weight:400;">6-Act Screenplay &amp; Narration Timing</h3>
+              <span class="tag-chip">WORD-SYNCED</span>
+            </div>
+            <pre id="scriptPre"></pre>
+          </div>
+        </section>
+
+        <!-- TAB: TIMELINE -->
+        <section class="tab-panel" id="tab-timeline">
+          <div class="doc-box">
+            <h3 style="font-family:var(--serif);font-size:28px;font-weight:400;">Multi-Track Master Timeline</h3>
+            <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:11.5px;">
+              <div style="padding:12px;border-radius:10px;background:#130F11;border-left:4px solid var(--coral);">V1 · 1920×1080 30fps Chrome CDP / 3D Kinetic Stage (SC 01 → SC 06)</div>
+              <div style="padding:12px;border-radius:10px;background:#130F11;border-left:4px solid var(--cerulean);">V2 · Word-Synced Broadcast Caption Pill (WCAG AAA, safe zone y &gt; 945)</div>
+              <div style="padding:12px;border-radius:10px;background:#130F11;border-left:4px solid var(--emerald);">A1 · Neural Studio Voiceover (48kHz Stereo · WordBoundary Timestamps)</div>
+              <div style="padding:12px;border-radius:10px;background:#130F11;border-left:4px solid var(--amber);">A2 · Original Procedural Music Bed (Auto-Ducked -18 dB under VO)</div>
+              <div style="padding:12px;border-radius:10px;background:#130F11;border-left:4px solid var(--rose);">A3 · Beat-Anchored UI Clicks, Chimes &amp; Scene Transition Whooshes (-14 LUFS)</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: RENDERS -->
+        <section class="tab-panel" id="tab-renders">
+          <div class="doc-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <h3 style="font-family:var(--serif);font-size:28px;font-weight:400;" id="renderTitle">1080p Broadcast Master</h3>
+              <div style="display:flex;gap:8px;">
+                <a class="mini-btn" id="renderPageLink" href="./samples/adaptive/" target="_blank" rel="noopener">Standalone Page ↗</a>
+                <a class="mini-btn" id="renderDlLink" href="#" download style="background:var(--coral);color:#161113;border-color:var(--coral);">⬇ Download MP4</a>
+              </div>
+            </div>
+            <video id="renderVideo" controls playsinline style="width:100%;border-radius:12px;background:#000;aspect-ratio:16/9;"></video>
+          </div>
+        </section>
+
+        <!-- TAB: PROGRAMMATIC CHAT STEPS (Reverse-Engineered Account Pipelines!) -->
+        <section class="tab-panel" id="tab-recipes">
+          <div id="recipesContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+        </section>
+      </main>
+
+      <!-- RIGHT PANEL: PRODUCTION CHAT + DECISION LOG -->
+      <aside class="chat-panel">
+        <div class="chat-hdr">
+          <span class="sec-hdr" style="padding:0;">PRODUCTION CHAT</span>
+          <span style="font-family:var(--mono);font-size:10px;color:var(--emerald);">● AGENT ACTIVE</span>
+        </div>
+
+        <div class="chat-log" id="chatLog"></div>
+
+        <div class="quick-prompts">
+          <button type="button" class="qp-btn" data-q="Make a 55-second 3D product explainer for my brand">Make 3D Explainer</button>
+          <button type="button" class="qp-btn" data-q="Make the opening more dramatic">Opening dramatic</button>
+          <button type="button" class="qp-btn" data-q="Swap scene 3 with live product screenshots">Swap SC 03</button>
+          <button type="button" class="qp-btn" data-q="Run 12-frame QA and export 1080p MP4">Run QA &amp; Render</button>
+        </div>
+
+        <div class="composer">
+          <form class="comp-box" id="chatForm">
+            <div class="comp-row">
+              <input type="text" id="chatInput" class="comp-input" placeholder="Direct the agent..." autocomplete="off" />
+              <button type="submit" class="send-btn" aria-label="Send">▶</button>
+            </div>
+            <div class="comp-tags">
+              <span class="c-tag">IMPLEMENTO</span>
+              <span class="c-tag">3D ENGINE</span>
+              <span class="c-tag">EFFORT · HIGH</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="decision-log">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="sec-hdr" style="padding:0;">DECISION LOG</span>
+            <span style="font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(200,75,112,0.28);color:#FDA4AF;" id="dlCount">3</span>
+          </div>
+          <div class="dl-card">
+            <div style="font-family:var(--mono);font-size:9.5px;color:var(--dim);">VOICE</div>
+            <div style="font-weight:700;margin-top:2px;" id="dlVoice">Warm commercial narrator — "Ava"</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">also considered: Andrew (US Male) · Sonia (UK)</div>
+            <div class="dl-btns">
+              <button type="button" class="dl-approve" id="dlApproveBtn">✓ Approve</button>
+              <button type="button" class="dl-override" id="dlOverrideBtn">Override...</button>
+            </div>
+          </div>
+          <div style="margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6;">
+            MUSIC — "Warm Rhodes Pulse", original (-14 LUFS)<br/>
+            GRADE — Dusk high-contrast · 1920×1080 30fps
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module">
+    import { EXPLAINER_SAMPLES } from "./js/samples-manifest.js";
+
+    const bySlug = (s) => EXPLAINER_SAMPLES.find((x) => x.slug === s) || EXPLAINER_SAMPLES[0];
+
+    const PROJECTS = [
+      {
+        id: "adaptive",
+        title: "Adaptive — 3D Explainer",
+        code: "PROD N° 0001 · V3",
+        status: "● IN PRODUCTION",
+        sample: bySlug("adaptive"),
+        voice: 'Warm commercial narrator — "Ava"',
+        assets: [["Adaptive Brand Kit","JSON"],["site_summary.json","CRAWL"],["scene1_problem_desk.jpg","16:9"],["scene2_human_guide.jpg","3:4"],["master_audio.wav","-14 LUFS"]],
+        scenes: [
+          { id:"SC 01", name:"The Problem", dur:"0:09", state:"DONE", type:"MOTION GFX", locked:true, quote:"Job costs move every hour while scattered invoices, field texts, and spreadsheets leave accounting weeks behind." },
+          { id:"SC 02", name:"Guide & Product Hub", dur:"0:10", state:"DONE", type:"3D STAGE", locked:false, quote:"Meet Adaptive—AI project accounting agents plugging into QuickBooks, Sage, Foundation, and Procore." },
+          { id:"SC 03", name:"AP & Compliance UI", dur:"0:10", state:"DONE", type:"SCREEN DEMO", locked:false, quote:"Incoming bills are read, job-coded, and checked for duplicates automatically before a dollar moves." },
+          { id:"SC 04", name:"Field Coordination", dur:"0:11", state:"DONE", type:"GENERATED", locked:false, quote:"Adaptive texts or calls superintendents directly—turning jobsite updates into drafted change orders." },
+          { id:"SC 05", name:"Live WIP & Approval", dur:"0:09", state:"RENDERING", type:"SCREEN DEMO", locked:false, quote:"WIP reports and AIA billings stay live mid-job—nothing hits your ledger until your team clicks approve." },
+          { id:"SC 06", name:"Closing CTA Lockup", dur:"0:08", state:"DONE", type:"3D STAGE", locked:true, quote:"See how over 800 builders run leaner books. Book your walkthrough today at adaptive.build." }
+        ]
+      },
+      {
+        id: "upwind",
+        title: "Upwind — Cloud Security 3D",
+        code: "PROD N° 0072 · V1",
+        status: "DELIVERED · 1080P",
+        sample: bySlug("upwind"),
+        voice: 'Crisp tech narrator — "Emma"',
+        assets: [["Upwind Brand Kit","JSON"],["open_security.jpg","16:9"],["guide_female_2.jpg","3:4"],["master_audio.wav","-14 LUFS"]],
+        scenes: [
+          { id:"SC 01", name:"Alert Fatigue", dur:"0:08", state:"DONE", type:"MOTION GFX", locked:true, quote:"Legacy cloud security tools flood teams with static posture alerts and zero runtime context." },
+          { id:"SC 02", name:"Runtime CNAPP Hub", dur:"0:09", state:"DONE", type:"3D STAGE", locked:true, quote:"Meet Upwind—unifying cloud posture, runtime context, and real-time protection." },
+          { id:"SC 03", name:"Exploitable Risk UI", dur:"0:09", state:"DONE", type:"SCREEN DEMO", locked:false, quote:"Map your entire cloud and AI inventory from endpoint to code to cloud." },
+          { id:"SC 04", name:"Live Threat Feed", dur:"0:09", state:"DONE", type:"GENERATED", locked:false, quote:"Prioritize only active exploitable risks using live runtime context." },
+          { id:"SC 05", name:"CIEM Control Gate", dur:"0:08", state:"DONE", type:"SCREEN DEMO", locked:false, quote:"Stop chasing noise and enforce least-privilege policy in one click." },
+          { id:"SC 06", name:"Closing CTA", dur:"0:07", state:"DONE", type:"3D STAGE", locked:true, quote:"Secure your cloud and AI from the inside out. Get a demo at upwind.io." }
+        ]
+      },
+      {
+        id: "supabase",
+        title: "Supabase — Launch Explainer",
+        code: "PROD N° 0042 · V1",
+        status: "DELIVERED · 1080P",
+        sample: bySlug("supabase"),
+        voice: 'Developer narrator — "Andrew"',
+        assets: [["Supabase Brand Kit","JSON"],["open_devtools.jpg","16:9"],["guide_male_1.jpg","3:4"],["master_audio.wav","-14 LUFS"]],
+        scenes: [
+          { id:"SC 01", name:"Backend Sprawl", dur:"0:09", state:"DONE", type:"MOTION GFX", locked:true, quote:"Wiring databases, auth, storage, and realtime APIs slows launches before users arrive." },
+          { id:"SC 02", name:"Postgres Platform", dur:"0:10", state:"DONE", type:"3D STAGE", locked:true, quote:"Meet Supabase—the Postgres development platform with instant APIs, auth, and edge functions." },
+          { id:"SC 03", name:"Instant Schema UI", dur:"0:10", state:"DONE", type:"SCREEN DEMO", locked:false, quote:"Launch a dedicated Postgres database with row-level security and realtime sync out of the box." },
+          { id:"SC 04", name:"Edge & Vector Flow", dur:"0:10", state:"DONE", type:"GENERATED", locked:false, quote:"Run vector search and edge functions right next to your production data." },
+          { id:"SC 05", name:"Production Scale", dur:"0:09", state:"DONE", type:"SCREEN DEMO", locked:false, quote:"Scale cleanly from weekend prototype to millions of users with zero vendor lock-in." },
+          { id:"SC 06", name:"Closing CTA", dur:"0:08", state:"DONE", type:"3D STAGE", locked:true, quote:"Build in a weekend, scale to millions. Start your project at supabase.com." }
+        ]
+      },
+      {
+        id: "profound",
+        title: "Profound — AI Search Film",
+        code: "PROD N° 0051 · V1",
+        status: "DELIVERED · 1080P",
+        sample: bySlug("profound"),
+        voice: 'Warm editorial narrator — "Ava"',
+        assets: [["Profound Brand Kit","JSON"],["open_devtools.jpg","16:9"],["guide_female_1.jpg","3:4"],["master_audio.wav","-14 LUFS"]],
+        scenes: [
+          { id:"SC 01", name:"AI Search Blindspot", dur:"0:09", state:"DONE", type:"MOTION GFX", locked:true, quote:"Buyers ask AI engines before clicking links—leaving brands blind to how answers describe them." },
+          { id:"SC 02", name:"Answer Intelligence", dur:"0:09", state:"DONE", type:"3D STAGE", locked:true, quote:"Meet Profound—measuring and optimizing brand visibility across AI search." },
+          { id:"SC 03", name:"Citation Audit UI", dur:"0:10", state:"DONE", type:"SCREEN DEMO", locked:false, quote:"Track live citations, sentiment, and share of voice across every major answer engine." },
+          { id:"SC 04", name:"Crawler Telemetry", dur:"0:09", state:"DONE", type:"GENERATED", locked:false, quote:"See exactly how AI bots crawl your docs and landing pages in real time." },
+          { id:"SC 05", name:"Growth Control", dur:"0:09", state:"DONE", type:"SCREEN DEMO", locked:false, quote:"Turn answer insights into high-converting content briefs in one click." },
+          { id:"SC 06", name:"Closing CTA", dur:"0:07", state:"DONE", type:"3D STAGE", locked:true, quote:"Win every answer in AI search. Request a demo at tryprofound.com." }
+        ]
+      }
+    ];
+
+    const RECIPES = [
+      {
+        title: "1. 3D & Interactive SaaS Product Explainer (45–60s, 1080p 30fps)",
+        badge: "USED FOR ALL 99 IMPLEMENTO EXPLAINERS",
+        steps: [
+          ["STEP 1 · RESEARCH & BRAND EXTRACTION", "Crawl https://<company-domain> (homepage + /product). Extract verified headlines, 3 real product features, real integrations, exact CTA copy, and CSS hex palette. Never invent metrics."],
+          ["STEP 2 · 6-ACT BRIEF & SCRIPT (110–125 WORDS)", "Write a 6-act JSON brief (1: Specific User Problem, 2: Human Guide + Real Product Hub, 3: Feature 1 Live UI, 4: Feature 2 Workflow Bridge, 5: Feature 3 Executive Control + Cursor Click, 6: Clear CTA). Keep total narration strictly 110–125 words."],
+          ["STEP 3 · PHOTOREALISTIC VISUAL CAST", "Generate a 16:9 industry-authentic opening problem photo (zero overlaid text) and a 3:4 studio human guide portrait matching the brand's visual tone."],
+          ["STEP 4 · WORD-TIMED NEURAL VO + ORIGINAL SCORE", "Synthesize per-scene narration with edge_tts WordBoundary timestamps. Mix an original procedural soundtrack (6 rotating grooves/tempos) + transition whooshes & UI clicks, ducked under VO and loudnorm mastered to -14 LUFS / -1.5 dBTP."],
+          ["STEP 5 · DETERMINISTIC 3D / HTML5 RENDER & 12-FRAME QA", "Build a deterministic window.renderAt(t) 1920×1080 HTML5/CSS3D/Three.js scene synced to timeline.json. Capture a 12-frame preview contact sheet, fix any overlap, then render 30fps H.264 MP4 via Chrome CDP piped into FFmpeg."],
+          ["STEP 6 · STANDALONE PITCH PAGE + DOWNLOAD", "Upload the MP4 to GitHub Releases and publish a lightweight fullscreen player page with poster.jpg and one-click Download MP4 button."]
+        ]
+      },
+      {
+        title: "2. 4K Photorealistic Hardware / Product Showcase (3840×2160, 24fps)",
+        badge: "VFOX / SERIOUS SHINE 4K PIPELINE",
+        steps: [
+          ["STEP 1 · LOCKED 4K EDITORIAL PLATES", "Generate 4–5 cohesive 16:9 architectural/product plates with matching color palette (e.g., gold + cyan on deep navy or emerald on obsidian) and zero text artifacts."],
+          ["STEP 2 · OPTICAL BLOOM & MOTION COMPOSITOR", "Render 3840×2160 24fps frames with Pillow sub-pixel smoothstep camera pushes, a quarter-res (960×540) Gaussian optical bloom pass screened over highlights, and crisp HUD telemetry cards."],
+          ["STEP 3 · CINEMATIC SCORE & 4K MASTER", "Compose stereo synth score + impact risers, normalize to -14 LUFS, and mux to 4K H.264 (+faststart)."]
+        ]
+      },
+      {
+        title: "3. AI Cinema Commercial (Image-to-Video + Dual VO + Storyboard Deck)",
+        badge: "SBS-X1 COMMERCIAL PIPELINE",
+        steps: [
+          ["STEP 1 · CHARACTER-LOCKED KEYFRAMES", "Generate 4–6 sequential 35mm commercial keyframes locking character wardrobe, lighting, and props across every shot."],
+          ["STEP 2 · IMAGE-TO-VIDEO MOTION PROMPTS", "Animate each locked keyframe with explicit camera push-in, subtle micro-expressions, and background motion prompts (5–6s per shot)."],
+          ["STEP 3 · DUAL VOICE MASTERS & STORYBOARD DECK", "Mix both male and female commercial voiceovers + foley, assemble cuts in FFmpeg, and export an interactive HTML storyboard deck."]
+        ]
+      },
+      {
+        title: "4. 9:16 Architectural / Transformation Social Reel (30–34s, Vertical)",
+        badge: "CHINTANA / COACHG REEL PIPELINE",
+        steps: [
+          ["STEP 1 · LOCKED-CAMERA PROGRESSION STAGES", "Generate locked-angle before/build/after architectural keyframes normalized to 1080×1920 for sub-pixel vertical smoothness."],
+          ["STEP 2 · VOICE RESTORATION OR REGIONAL NEURAL VO", "Restore authentic founder audio (adeclick + highpass + afftdn + broadcast EQ) or synthesize regional neural VO, exporting exact captions_timing.json + SRT."],
+          ["STEP 3 · PROCEDURAL FOLEY + DUAL MASTERS", "Generate original procedural beat + transformation foley, render both Voiced and No-Narration 9:16 MP4 masters + editable Kdenlive timeline."]
+        ]
+      }
+    ];
+
+    let activeProj = PROJECTS[0];
+    let selectedSceneIdx = 0;
+
+    const STAGES = [
+      ["Research","10:02","done"],["Proposal","10:04","done"],["Script","10:11","done"],
+      ["Scene plan","10:13","done"],["Assets","RUNNING","running"],["Edit","—",""],
+      ["Compose","—",""],["Publish","—",""]
+    ];
+
+    function renderAll() {
+      document.getElementById("topProjTitle").textContent = activeProj.title;
+      document.getElementById("topProjCode").textContent = activeProj.code;
+      document.getElementById("dlVoice").textContent = activeProj.voice;
+
+      // Library
+      document.getElementById("libList").innerHTML = PROJECTS.map((p) => `
+        <div class="lib-item ${p.id === activeProj.id ? "active" : ""}" data-pid="${p.id}">
+          <div class="lib-name">${p.title}</div>
+          <div class="lib-sub">${p.status}</div>
+        </div>`).join("");
+      document.querySelectorAll(".lib-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          activeProj = PROJECTS.find((p) => p.id === el.dataset.pid);
+          selectedSceneIdx = 0;
+          renderAll();
+          addAgentMsg(`Loaded **${activeProj.title}** (${activeProj.sample.duration}s · 1080p). Click any filmstrip card or type a direction below.`);
+        });
+      });
+
+      // Assets
+      document.getElementById("assetList").innerHTML = activeProj.assets.map(([n, e]) => `
+        <div class="asset-row"><span>${n}</span><span class="ext">${e}</span></div>`).join("");
+
+      // Stepper
+      document.getElementById("stepper").innerHTML = STAGES.map(([name, tm, st]) => `
+        <div class="step-item ${st}">
+          <div class="step-circle">${st === "done" ? "✓" : (st === "running" ? "●" : "")}</div>
+          <div class="step-lbl">${name}</div>
+          <div class="step-time">${tm}</div>
+        </div>`).join("");
+
+      // Storyboard Filmstrip
+      document.getElementById("stripSummary").textContent = `STORYBOARD · ${activeProj.scenes.length} SCENES · 0:${String(activeProj.sample.duration).padStart(2,"0")} TOTAL`;
+      document.getElementById("filmstrip").innerHTML = activeProj.scenes.map((sc, i) => `
+        <article class="scene-card ${i === selectedSceneIdx ? "selected" : ""}" data-sidx="${i}">
+          <div class="sc-head">
+            <span class="${sc.state === "DONE" ? "badge-done" : "badge-run"}">${sc.state}</span>
+            <span class="sc-dur">${sc.dur}</span>
+          </div>
+          <div class="sc-preview"><img src="${activeProj.sample.posterUrl}" alt="${sc.name}" /></div>
+          <div class="sc-id-title"><span>${sc.id}</span>${sc.name}</div>
+          <div class="sc-narr">"${sc.quote}"</div>
+          <div class="sc-type-row">
+            <span class="type-pill ${sc.type === "3D STAGE" ? "green" : (sc.type === "SCREEN DEMO" ? "amber" : "")}">${sc.type}</span>
+            <span style="color:var(--dim);">${sc.state === "DONE" ? "READY" : "ACTIVE"}</span>
+          </div>
+          <div class="sc-ctrl-row">
+            <button type="button" class="lock-btn ${sc.locked ? "locked" : ""}" data-lock="${i}">${sc.locked ? "🔒 LOCKED" : "UNLOCKED"}</button>
+            <button type="button" class="regen-btn" data-regen="${i}">↻ Regenerate</button>
+          </div>
+        </article>`).join("");
+
+      document.querySelectorAll(".scene-card").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          selectedSceneIdx = Number(el.dataset.sidx);
+          renderAll();
+        });
+      });
+      document.querySelectorAll("[data-lock]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.lock);
+          activeProj.scenes[idx].locked = !activeProj.scenes[idx].locked;
+          renderAll();
+        });
+      });
+      document.querySelectorAll("[data-regen]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sc = activeProj.scenes[Number(btn.dataset.regen)];
+          if (sc.locked) { addAgentMsg(`${sc.id} (${sc.name}) is locked. Unlock it first to regenerate.`); return; }
+          sc.state = "RENDERING";
+          renderAll();
+          addUserMsg(`Regenerate ${sc.id} (${sc.name}) with tighter pacing`);
+          setTimeout(() => {
+            sc.state = "DONE";
+            renderAll();
+            addAgentMsg(`Done — ${sc.id} (${sc.name}) re-rendered at 1080p 30fps with updated camera easing and synced word boundary.`, [
+              `implemento · scene_regen · ${sc.id}`,
+              `chrome_cdp_capture -> 1920x1080 30fps · QA 10/10 passed`
+            ]);
+          }, 900);
+        });
+      });
+
+      // Brief, Script & Renders
+      document.getElementById("briefPre").textContent = JSON.stringify({
+        company: activeProj.sample.company,
+        website: activeProj.sample.website,
+        category: activeProj.sample.category,
+        runtime_target: "45–60s",
+        actual_duration_s: activeProj.sample.duration,
+        brand_accent: activeProj.sample.accent,
+        cta_headline: activeProj.sample.tagline,
+        audio_spec: "48kHz stereo AAC · -14.0 LUFS / -1.5 dBFS peak",
+        video_spec: "1920x1080 · 30fps · H.264 yuv420p +faststart",
+      }, null, 2);
+
+      document.getElementById("scriptPre").textContent = activeProj.scenes.map((sc) =>
+        `${sc.id} · ${sc.name} (${sc.dur}) [${sc.type}]\n  VO: "${sc.quote}"`
+      ).join("\n\n");
+
+      document.getElementById("renderTitle").textContent = `${activeProj.sample.company} — 1080p Broadcast Master (${activeProj.sample.duration}s)`;
+      document.getElementById("renderPageLink").href = activeProj.sample.pageUrl;
+      document.getElementById("renderDlLink").href = activeProj.sample.mp4Url;
+      const rv = document.getElementById("renderVideo");
+      rv.poster = activeProj.sample.posterUrl;
+      rv.innerHTML = `<source src="${activeProj.sample.mp4Url}" type="video/mp4" />`;
+      rv.load();
+    }
+
+    // Populate Programmatic Chat Recipes Tab
+    document.getElementById("recipesContainer").innerHTML = RECIPES.map((r) => `
+      <div class="recipe-card">
+        <div class="recipe-head">
+          <h3>${r.title}</h3>
+          <span class="tag-chip">${r.badge}</span>
+        </div>
+        <div class="recipe-steps">
+          ${r.steps.map(([lbl, prompt]) => `
+            <div class="r-step">
+              <div><small>${lbl}</small><code>${prompt}</code></div>
+              <button type="button" class="send-step-btn" data-send="${prompt.replace(/"/g, "&quot;")}">Send to Chat →</button>
+            </div>`).join("")}
+        </div>
+      </div>`).join("");
+
+    // Chat helpers
+    const chatLog = document.getElementById("chatLog");
+    function addUserMsg(text) {
+      const div = document.createElement("div");
+      div.className = "msg-user";
+      div.textContent = text;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+    function addAgentMsg(text, traceLines = null) {
+      const div = document.createElement("div");
+      div.className = "msg-agent";
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      div.innerHTML = `
+        <div class="msg-meta">IMPLEMENTO · ${now}</div>
+        <div>${text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}</div>
+        ${traceLines ? `<div class="msg-trace">${traceLines.map((l) => `<div><span class="ar">▸</span> ${l}</div>`).join("")}</div>` : ""}
+        <div class="msg-actions">
+          <button type="button" class="msg-chip" onclick="document.querySelector('[data-tab=renders]').click()">View Render</button>
+          <button type="button" class="msg-chip" onclick="document.querySelector('[data-tab=recipes]').click()">View Chat Steps</button>
+        </div>`;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function handleUserCommand(raw) {
+      const q = raw.trim();
+      if (!q) return;
+      addUserMsg(q);
+      const low = q.toLowerCase();
+      if (low.includes("3d") || low.includes("explainer") || low.includes("brand")) {
+        addAgentMsg(
+          `Running full **Implemento 3D Explainer** production sequence — brief, live website research, 6-act script, visual cast, neural VO, and 1080p Chrome CDP render:`,
+          [
+            "implemento · brief — 6 acts · 115 words · 54s target · B2B SaaS",
+            "implemento · research — crawl live site · extract hex palette & verified UI",
+            "implemento · voice & music — edge_tts WordBoundary + procedural groove (-14 LUFS)",
+            "implemento · render & publish — 1920×1080 30fps MP4 + standalone player page"
+          ]
+        );
+      } else if (low.includes("dramatic") || low.includes("opening")) {
+        addAgentMsg(
+          `Done — **SC 01 (${activeProj.scenes[0].name})** updated with higher-contrast dusk vignette, tighter Ken Burns push-in, and crimson alert pop synced to the first spoken beat. Want to preview the contact sheet?`,
+          ["implemento · edit · SC 01 — vignette +18% · push_scale 1.02->1.12"]
+        );
+      } else if (low.includes("swap") || low.includes("scene 3") || low.includes("screenshot")) {
+        addAgentMsg(
+          `Swapped **SC 03 (${activeProj.scenes[2].name})** to feature live interactive product UI rows with cursor-click highlight and guardrail badge lock. Remaining locked scenes stay untouched.`,
+          ["implemento · asset_swap · SC 03 — interactive UI verified · 0 layout overlap"]
+        );
+      } else {
+        addAgentMsg(
+          `Queued your direction on **${activeProj.title}**. Every step stays readable in Brief, Script, Storyboard, and Programmatic Chat Steps — open the **Renders** tab anytime to watch or download the 1080p MP4.`,
+          ["implemento · pipeline — artifacts synced · QA 10/10 green"]
+        );
+      }
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("chatInput");
+      handleUserCommand(inp.value);
+      inp.value = "";
+    });
+    document.querySelectorAll(".qp-btn").forEach((b) => b.addEventListener("click", () => handleUserCommand(b.dataset.q)));
+    document.querySelectorAll("[data-send]").forEach((b) => b.addEventListener("click", () => handleUserCommand(b.dataset.send)));
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("addSceneBtn").addEventListener("click", () => {
+      const n = activeProj.scenes.length + 1;
+      activeProj.scenes.push({ id: `SC 0${n}`, name: "Custom Product Beat", dur: "0:08", state: "RENDERING", type: "3D STAGE", locked: false, quote: "Custom interactive scene added from Implemento Studio." });
+      renderAll();
+      addAgentMsg(`Added **SC 0${n}** to the filmstrip storyboard. Tell me what product workflow to showcase in it.`);
+    });
+    document.getElementById("regenUnlockedBtn").addEventListener("click", () => {
+      const count = activeProj.scenes.filter((s) => !s.locked).length;
+      addAgentMsg(`Regenerating **${count} unlocked scenes** while keeping locked scenes untouched.`, ["implemento · batch_regen — deterministic 30fps frames · -14 LUFS locked"]);
+    });
+    document.getElementById("addAssetBtn").addEventListener("click", () => {
+      document.getElementById("chatInput").value = "Crawl https://mybrand.com and import brand colors + real product screens";
+      document.getElementById("chatInput").focus();
+    });
+    document.getElementById("dlApproveBtn").addEventListener("click", (e) => {
+      e.target.textContent = "✓ Approved";
+      document.getElementById("dlCount").textContent = "0";
+      addAgentMsg("Decision Log approved — voice, soundtrack, and dusk color grade locked for final 1080p render.");
+    });
+    document.getElementById("dlOverrideBtn").addEventListener("click", () => {
+      document.getElementById("chatInput").value = "Switch voiceover to British female narrator (Sonia) and music preset 3";
+      document.getElementById("chatInput").focus();
+    });
+
+    // Seed initial realistic conversation matching Uploaded Images 1 & 2
+    renderAll();
+    addUserMsg("Make a 55-second 3D product explainer for Adaptive — crawl adaptive.build and use real product workflows.");
+    addAgentMsg(
+      "Running a full production — brief, research, script, scene plan, neural VO, and 1080p master.",
+      [
+        "implemento · brief — B2B construction CFOs · 57s · confident, plain",
+        "implemento · research — adaptive.build palette (#73C75C) & 8 verified agents",
+        "implemento · script — 6 acts · 123 VO words · WordBoundary synced",
+        "implemento · render — 1920×1080 30fps · -13.9 LUFS · 0 black frames"
+      ]
+    );
+  </script>
+</body>
+</html>
