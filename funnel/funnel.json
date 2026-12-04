@@ -37,7 +37,7 @@
       "headlineBefore": "Turn Cold Visitors & Prospects Into ",
       "headlineUnderline": "Booked Demos & Shorter Sales Calls With A Custom 3D Product Explainer",
       "headlineAfter": " — Built Completely Done-For-You...",
-      "punchline": "From $1,250 — Or Get Your First Video (Up To 5 Min) FREE In 48 Hours.",
+      "punchline": "Get Your First Custom Video (Up To 5 Min) FREE In 48 Hours — Or Order A Single Cut.",
       "subtext": "Click through these quick slides to see the video conversion data, tell us about your product, and lock your custom 3D explainer.",
       "cueLine1": "Press The Right",
       "cueLine2": "Arrow To Continue",
@@ -78,7 +78,7 @@
             {
               "icon": "🎬",
               "title": "03 · Zero Agency Bloat Or 8-Week Wait",
-              "text": "Traditional studios charge $15k–$30k and take 2 months. Our automated + creative-directed pipeline ships broadcast-grade 1080p MP4s in days — or 48 hours on our retainer pilot."
+              "text": "Traditional studios take 6 to 8 weeks and endless revision cycles. Our automated + creative-directed pipeline ships broadcast-grade 1080p MP4s in days — or 48 hours on our retainer pilot."
             }
           ]
         }
@@ -141,7 +141,7 @@
           "value": "Weekly explainer engine (4 videos/mo)",
           "icon": "🏆",
           "subtext": "Homepage + outbound + launches + paid ads every single week",
-          "badge": "⭐ Best For $10k/mo Retainer"
+          "badge": "⭐ Best For Weekly Retainer"
         }
       ]
     },
@@ -206,7 +206,7 @@
         },
         {
           "id": "agency_slow",
-          "label": "Video agencies quote $15k–$30k and take 6–8 weeks for a single cut",
+          "label": "Video agencies take 6–8 weeks and charge huge retainers for a single cut",
           "icon": "💸"
         },
         {
@@ -226,25 +226,32 @@
       "options": [
         {
           "id": "pref_30s",
-          "label": "1× 30-Second Custom 3D Explainer ($1,250)",
-          "value": "30-second explainer ($1,250)",
+          "label": "1× 30-Second Custom 3D Explainer",
+          "value": "30-second custom 3D explainer",
           "icon": "⚡",
           "subtext": "Fast, punchy hook + real UI demo + CTA for ads, social, or hero sections"
         },
         {
           "id": "pref_60s",
-          "label": "1× 60-Second Flagship 3D Product Demo ($2,000)",
-          "value": "60-second explainer ($2,000)",
+          "label": "1× 60-Second Flagship 3D Product Demo",
+          "value": "60-second flagship 3D explainer",
           "icon": "🎬",
           "subtext": "Complete 6-scene SaaS story with human guide, 3 features & outcomes"
         },
         {
           "id": "pref_retainer_48h",
-          "label": "1 FREE Explainer (Up to 5 Min) in 48 Hours + $10k/mo Weekly Retainer",
-          "value": "Free up to 5-min in 48h + $10k/mo retainer",
+          "label": "1 FREE Explainer (Up to 5 Min) in 48 Hours + Weekly Retainer",
+          "value": "Free up to 5-min in 48h + weekly retainer",
           "icon": "🔥",
-          "subtext": "Digitally sign the retainer + card on file & get your first deep-dive video free in 48h",
+          "subtext": "Get your first deep-dive custom video free in 48 hours with our weekly explainer engine",
           "badge": "🔥 Highest ROI"
+        },
+        {
+          "id": "pref_diy",
+          "label": "Implemento Agent DIY Platform (Self-Serve Studio)",
+          "value": "Implemento Agent DIY Platform",
+          "icon": "🛠️",
+          "subtext": "Direct our AI video agent & storyboard workspace to create videos yourself"
         }
       ]
     },
@@ -313,7 +320,7 @@
         "Indexing {{website}} positioning, product workflow & brand palette",
         "Structuring buyer-outcome hook for {{answers.video_goal}}",
         "Allocating 1080p 3D scene renderer, neural voiceover & -14 LUFS sound design",
-        "Unlocking $1,250 (30s), $2,000 (60s) & Free 48-Hour Retainer Pilot options"
+        "Unlocking your custom 30s, 60s, DIY Agent & Free 48-Hour Retainer Pilot options"
       ],
       "durationMs": 2400
     },
@@ -323,7 +330,7 @@
       "width": "wide",
       "eyebrow": "FINAL STEP · CHOOSE YOUR DONE-FOR-YOU PACKAGE",
       "headline": "Ready To Build {{company}}'s Custom 3D Explainer, {{name}}",
-      "subtext": "Pick a one-time 30s ($1,250) or 60s ($2,000) video — OR claim 1 FREE custom explainer up to 5 minutes delivered in 48 hours by digitally signing our $10,000/month weekly retainer with a card on file."
+      "subtext": "Pick your option below: Implemento Agent DIY ($129/mo), a one-time 30s ($1,250) or 60s ($2,000) custom 3D explainer — OR claim 1 FREE custom explainer up to 5 minutes delivered in 48 hours by digitally signing our $10,000/month weekly retainer with a card on file."
     },
     {
       "id": "done",

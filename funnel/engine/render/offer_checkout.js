@@ -9,6 +9,24 @@ import { BOOKING_CONFIG } from "../../../js/booking-config.js";
 
 const PACKAGES = [
   {
+    id: "diy_agent_129",
+    badge: "SELF-SERVE STUDIO",
+    title: "Implemento Agent DIY Plan",
+    priceLabel: "$129/mo",
+    cadence: "Monthly · Credit / Debit Card",
+    durationTargetSec: 60,
+    turnaround: "Instant platform access",
+    requiresSignature: false,
+    stripeKey: "DIY_STRIPE_URL",
+    ctaText: "Start DIY Agent Platform — $129/mo (Card) →",
+    bullets: [
+      "Full access to Implemento Studio storyboard & AI Production Chat",
+      "Programmatic 3D explainer chat workflows & scene locking",
+      "1080p MP4 exports with neural VO, music & captions",
+      "Pay by credit or debit card · Cancel anytime",
+    ],
+  },
+  {
     id: "dfy_30s",
     badge: "FAST LAUNCH",
     title: "1× 30-Second 3D Explainer",
@@ -90,7 +108,11 @@ export function renderOfferCheckout(step, ctrl) {
   const buyerName = String(lead.name || "");
   const buyerEmail = String(lead.email || "");
 
-  let selectedPkg = PACKAGES[2]; // Default to high-value 48h Free Pilot + $10k Retainer
+  const pref = String(answers.turnaround_pref || "").toLowerCase();
+  let selectedPkg = PACKAGES[3]; // Default to 48h Free Pilot + $10k Retainer
+  if (pref.includes("diy")) selectedPkg = PACKAGES[0];
+  else if (pref.includes("30-second")) selectedPkg = PACKAGES[1];
+  else if (pref.includes("60-second")) selectedPkg = PACKAGES[2];
   let hasDrawnSig = false;
   const agreementId = `IMP-RET-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
 
@@ -483,10 +505,10 @@ export function renderOfferCheckout(step, ctrl) {
     ]),
   ]);
 
-  // DIY fallback note
+  // Remove redundant DIY footer link now that DIY $129/mo is selectable right above
   const diyNote = el("div", { class: "imp-diy-footnote" }, [
-    el("span", { text: "Prefer to create videos yourself? " }),
-    el("a", { href: "../pitch/#pricing", text: "Get Implemento Agent DIY Platform for $129/mo (Credit/Debit Card) ↗" }),
+    el("span", { text: "Want to inspect the self-serve workspace first? " }),
+    el("a", { href: "../studio.html", text: "Preview Implemento Studio ↗" }),
   ]);
 
   root.appendChild(pkgGrid);

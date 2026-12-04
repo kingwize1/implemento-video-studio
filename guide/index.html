@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Free 2027 Guide: The 10-Step 3D Product Explainer Playbook — implemento.ai × Darien Baker</title>
+  <meta name="description" content="Download the free 10-step playbook by Darien Baker & implemento.ai. Learn how to create broadcast-grade 3D company product demo explainer videos that book more demos, shorten sales calls, and scale to $10k/mo." />
+  <meta property="og:title" content="FREE GUIDE: The 10-Step 3D Product Explainer Playbook (2027 Edition)" />
+  <meta property="og:description" content="Turn any company website into a high-converting 1080p 3D product demo explainer — without 8-week agencies or Blender bloat. By Darien Baker (implemento.ai & thinkbigordietrying.com)." />
+  <meta property="og:url" content="https://implemento.ai/guide/" />
+  <meta property="og:image" content="https://implemento.ai/samples/adaptive/poster.jpg" />
+  <link rel="canonical" href="https://implemento.ai/guide/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F5F2EB;
+      --paper: #FFFDF9;
+      --ink: #171614;
+      --ink-soft: #3D3933;
+      --muted: #6A6359;
+      --border: #E3DDD2;
+      --border-strong: #CFC7B9;
+      --navy: #0B1020;
+      --navy-card: #12182B;
+      --blue: #3B6DF0;
+      --cerulean: #436CB5;
+      --coral: #D96B4F;
+      --rose: #C84B70;
+      --emerald: #10B981;
+      --emerald-deep: #15734D;
+      --amber: #F5B82E;
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.58;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Top YouTube / Campaign Continuity Ribbon */
+    .campaign-bar {
+      background: var(--navy);
+      color: #F8FAFC;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: center;
+      padding: 10px 16px;
+      letter-spacing: 0.01em;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .campaign-bar .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+    .campaign-bar .pill-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+    }
+    .campaign-bar strong { color: #FFFFFF; font-weight: 700; }
+
+    /* Sticky Topbar (Matches implemento.ai) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(245, 242, 235, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      border-left: 1px solid var(--border-strong);
+      padding-left: 12px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); transition: color 0.15s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF !important;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    section { padding: 48px 0; }
+
+    /* HERO: High-Converting Authority Lead Magnet Split */
+    .hero-sec { padding: 28px 0 36px; }
+    .hero-shell {
+      position: relative;
+      border-radius: 28px;
+      padding: 48px 46px;
+      background:
+        radial-gradient(900px 520px at 92% 8%, rgba(239, 169, 139, 0.34), transparent 62%),
+        radial-gradient(760px 520px at 8% 92%, rgba(59, 109, 240, 0.28), transparent 60%),
+        linear-gradient(155deg, #0D1428 0%, #141E38 52%, #1C2541 100%);
+      color: #FFFFFF;
+      box-shadow: 0 28px 70px rgba(15, 22, 44, 0.22);
+      border: 1px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FDE68A;
+      background: rgba(245, 184, 46, 0.12);
+      border: 1px solid rgba(245, 184, 46, 0.32);
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(40px, 4.7vw, 62px);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+      margin-bottom: 18px;
+      color: #FFFFFF;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: #F5C3A2;
+    }
+    .hero-sub {
+      font-size: 16.5px;
+      line-height: 1.62;
+      color: rgba(241, 245, 249, 0.86);
+      max-width: 590px;
+      margin-bottom: 24px;
+    }
+    .hero-bullets {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      margin-bottom: 28px;
+    }
+    .hero-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 14.5px;
+      color: rgba(248, 250, 252, 0.92);
+    }
+    .check-badge {
+      flex-shrink: 0;
+      width: 21px; height: 21px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #6EE7B7;
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    /* Opt-in Card Inside Hero (Right Column — Book + Form) */
+    .optin-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .book-stage {
+      position: relative;
+      border-radius: 20px;
+      padding: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px);
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .book-3d {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px 12px 12px 6px;
+      background: linear-gradient(150deg, #436CB5 0%, #7C96CE 42%, #C995B7 78%, #EFA98B 100%);
+      padding: 13px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow:
+        -6px 8px 22px rgba(0,0,0,0.45),
+        inset 6px 0 10px rgba(255,255,255,0.28),
+        inset -2px 0 6px rgba(0,0,0,0.25);
+      transform: perspective(600px) rotateY(-10deg) rotateX(2deg);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .book-tag {
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.92);
+    }
+    .book-name {
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.05;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(15,23,42,0.35);
+    }
+    .book-foot {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.88);
+      border-top: 1px solid rgba(255,255,255,0.32);
+      padding-top: 6px;
+    }
+    .book-meta h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 5px;
+    }
+    .book-meta p {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: rgba(226, 232, 240, 0.82);
+      margin-bottom: 10px;
+    }
+    .book-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .book-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      color: #E2E8F0;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .optin-card {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 26px 24px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.34);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .optin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .optin-head h2 {
+      font-family: var(--serif);
+      font-size: 27px;
+      line-height: 1.1;
+      font-weight: 400;
+    }
+    .free-pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #E6F7EF;
+      color: var(--emerald-deep);
+      border: 1px solid #B7E8D0;
+      flex-shrink: 0;
+    }
+    .optin-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .form-grid {
+      display: grid;
+      gap: 11px;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(59, 109, 240, 0.14);
+    }
+    .btn-submit {
+      width: 100%;
+      margin-top: 4px;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #171614 0%, #262320 100%);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 10px 24px rgba(23, 22, 20, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(23, 22, 20, 0.3);
+    }
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .trust-note {
+      margin-top: 11px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Authority Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .metric-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 20px;
+      text-align: center;
+    }
+    .metric-val {
+      font-family: var(--serif);
+      font-size: 40px;
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .metric-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Section Headings */
+    .sec-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cerulean);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 3.8vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.018em;
+      font-weight: 400;
+      margin-bottom: 14px;
+      max-width: 780px;
+    }
+    .sec-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    /* Dual Persona Fit Strip */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .persona-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 28px 26px;
+    }
+    .persona-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .persona-pill.blue { background: #EBF1FE; color: #2651C7; }
+    .persona-pill.coral { background: #FCEEE9; color: #B44D32; }
+    .persona-card h3 {
+      font-family: var(--serif);
+      font-size: 29px;
+      line-height: 1.12;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .persona-card p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+    .persona-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+    .persona-list li::before {
+      content: "→ ";
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* 10-Step Playbook Curriculum Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 22px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.04em;
+    }
+    .step-body h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .step-body p {
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.52;
+    }
+
+    /* Live Proof Samples Strip */
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .sample-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .sample-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(23,22,20,0.1);
+    }
+    .sample-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0B1020;
+      overflow: hidden;
+    }
+    .sample-thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .play-chip {
+      position: absolute;
+      right: 10px; bottom: 10px;
+      background: rgba(11, 16, 32, 0.84);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(6px);
+    }
+    .sample-info {
+      padding: 13px 15px 15px;
+    }
+    .sample-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .sample-cat {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Author / Authority Bio Card (Darien Baker) */
+    .author-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 38px;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .author-avatar {
+      width: 120px; height: 120px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #0D1428 0%, #436CB5 55%, #D96B4F 100%);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-family: var(--serif);
+      font-size: 46px;
+      letter-spacing: -0.03em;
+      box-shadow: 0 14px 32px rgba(15, 22, 44, 0.16);
+    }
+    .author-body h3 {
+      font-family: var(--serif);
+      font-size: 34px;
+      line-height: 1.1;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .author-role {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cerulean);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .author-body p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+      max-width: 760px;
+    }
+    .author-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .author-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      transition: background-color 0.14s ease;
+    }
+    .author-link:hover { background: #EAE4D8; }
+
+    /* UNLOCKED FULL PLAYBOOK READER (Revealed after opt-in or instant preview) */
+    #unlocked-guide {
+      display: none;
+      margin-top: 24px;
+    }
+    #unlocked-guide.visible { display: block; }
+    .reader-shell {
+      background: var(--paper);
+      border: 2px solid var(--emerald);
+      border-radius: 26px;
+      padding: 38px 40px;
+      box-shadow: 0 24px 64px rgba(16, 185, 129, 0.12);
+    }
+    .reader-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .reader-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald-deep);
+      background: #E6F7EF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .reader-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .btn-outline:hover { background: var(--ink); color: #FFFFFF; }
+    .btn-solid-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--emerald-deep);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .playbook-chapters {
+      display: grid;
+      gap: 20px;
+    }
+    .chapter-box {
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+    }
+    .chapter-k {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cerulean);
+      margin-bottom: 4px;
+    }
+    .chapter-box h4 {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .chapter-box p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+    .formula-box {
+      background: #0D1428;
+      color: #E2E8F0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    /* Value Ladder Next-Steps Band (Cloned from Authority.io Post-Guide Funnel Bridge) */
+    .ladder-band {
+      background: linear-gradient(155deg, #436CB5 0%, #7C96CE 40%, #C995B7 75%, #EFA98B 100%);
+      border-radius: 28px;
+      padding: 46px 42px;
+      color: #FFFFFF;
+      box-shadow: 0 24px 60px rgba(32, 42, 74, 0.18);
+    }
+    .ladder-band .sec-kicker { color: rgba(255,255,255,0.88); }
+    .ladder-band .sec-title { color: #FFFFFF; }
+    .ladder-band .sec-sub { color: rgba(255,255,255,0.9); }
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .ladder-card {
+      background: rgba(11, 16, 32, 0.78);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 20px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+    .ladder-card.featured {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: #FFFFFF;
+      box-shadow: 0 18px 44px rgba(11,16,32,0.28);
+    }
+    .ladder-tier {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FDE68A;
+      margin-bottom: 8px;
+    }
+    .ladder-card.featured .ladder-tier { color: var(--emerald-deep); }
+    .ladder-price {
+      font-family: var(--serif);
+      font-size: 38px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .ladder-desc {
+      font-size: 13.8px;
+      line-height: 1.52;
+      color: rgba(241,245,249,0.82);
+      margin-bottom: 18px;
+    }
+    .ladder-card.featured .ladder-desc { color: var(--muted); }
+    .ladder-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.28);
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .ladder-btn:hover { transform: translateY(-1px); background: rgba(255,255,255,0.24); }
+    .ladder-card.featured .ladder-btn {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Video Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 24, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(920px, 100%);
+      background: #0D1428;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.16);
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.65);
+    }
+    .modal-head {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .modal-head strong { font-family: var(--serif); font-size: 24px; font-weight: 400; }
+    .modal-close {
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .modal-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 22px 48px;
+      margin-top: 28px;
+    }
+    .foot-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .foot-links a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 940px) {
+      .hero-grid, .persona-grid, .steps-grid, .ladder-grid { grid-template-columns: 1fr; }
+      .metrics-strip, .samples-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-shell { padding: 30px 22px; }
+      .author-card { grid-template-columns: 1fr; padding: 26px 22px; }
+      .brand-sub, .hide-sm { display: none; }
+    }
+    @media (max-width: 560px) {
+      .book-stage { grid-template-columns: 1fr; }
+      .metrics-strip, .samples-grid { grid-template-columns: 1fr; }
+      .ladder-band { padding: 30px 20px; }
+      .reader-shell { padding: 24px 18px; }
+    }
+    @media print {
+      .campaign-bar, .topbar, .hero-sec, .no-print, footer { display: none !important; }
+      #unlocked-guide { display: block !important; margin: 0 !important; }
+      .reader-shell { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dynamic YouTube / Campaign Continuity Bar -->
+  <div class="campaign-bar" id="campaignBar">
+    <span class="pill-live"><span class="pill-dot"></span>Free 2027 Playbook</span>
+    <span id="campaignText">From <strong>Darien Baker</strong> (thinkbigordietrying.com) &amp; <strong>implemento.ai</strong> — Instant Free Access Below</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="../" class="brand">implemento.ai.</a>
+        <span class="brand-sub">3D Product Explainer Authority Guide</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../" class="hide-sm">3D Gallery</a>
+        <a href="../explainers.html" class="hide-sm">99 Samples</a>
+        <a href="../pitch/" class="hide-sm">How It Works</a>
+        <a href="#optin-form" class="active">Free Guide</a>
+        <a href="../funnel/" class="nav-cta">Let's Talk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO: AUTHORITY FREE GUIDE OPT-IN -->
+    <section class="hero-sec">
+      <div class="wrap">
+        <div class="hero-shell">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow">FREE 2027 PLAYBOOK · NO FLUFF · INSTANT ACCESS</div>
+              <h1 class="hero-title">The 10-Step <em>3D Product Explainer</em> Playbook</h1>
+              <p class="hero-sub">
+                The exact system behind <strong>99 live SaaS &amp; AI 3D product demos</strong> — showing founders, marketers, and creators how to turn any company website into a broadcast-grade 1080p 3D explainer that books more demos, cuts 15 minutes off sales calls, and scales into a <strong>$10k/mo offer</strong> without 8-week agencies or Blender bloat.
+              </p>
+              <ul class="hero-bullets">
+                <li>
+                  <span class="check-badge">✓</span>
+                  <span><strong>The 55-Second Conversion Script:</strong> Our exact 6-scene SaaS hook, UI proof, and buyer-outcome framework that turns cold visitors into booked demos.</span>
+                </li>
+                <li>
+                  <span class="check-badge">✓</span>
+                  <span><strong>The URL-to-3D Pipeline:</strong> How to capture real interfaces, stage them in cinematic 3D motion, and ship in 48 hours instead of 8 weeks.</span>
+                </li>
+                <li>
+                  <span class="check-badge">✓</span>
+                  <span><strong>Broadcast Audio &amp; Retention Polish:</strong> Neural voiceover pacing, procedural sound design, -14 LUFS mastering, and muted-autoplay captions.</span>
+                </li>
+                <li>
+                  <span class="check-badge">✓</span>
+                  <span><strong>Monetization &amp; Authority Flywheel:</strong> How to deploy explainers on homepages &amp; outbound — or package this skill into $1,250–$10,000/mo B2B clients.</span>
+                </li>
+              </ul>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+                <button type="button" id="watchProofBtn" style="display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.28);color:#FFFFFF;font-size:13.5px;font-weight:600;">
+                  ▶ Watch a 57-Second 3D Sample Built With This Playbook
+                </button>
+                <a href="../explainers.html" style="font-size:13px;color:rgba(226,232,240,0.85);text-decoration:underline;text-underline-offset:4px;">Browse all 99 samples ↗</a>
+              </div>
+            </div>
+
+            <!-- Right Column: 3D Guide Mockup + Opt-In Card -->
+            <div class="optin-stack">
+              <div class="book-stage">
+                <div class="book-3d" aria-hidden="true">
+                  <div class="book-tag">2027 EDITION</div>
+                  <div class="book-name">10 Steps to 3D Product Explainers</div>
+                  <div class="book-foot">DARIEN BAKER · IMPLEMENTO.AI</div>
+                </div>
+                <div class="book-meta">
+                  <h3>Includes 6-Scene Script Template + Shot List + Tool Stack</h3>
+                  <p>Built from 99 real B2B SaaS, FinTech, AI, and DevTools explainer builds — zero theory, 100% production SOP.</p>
+                  <div class="book-chips">
+                    <span class="book-chip">10-Step SOP</span>
+                    <span class="book-chip">55s Script Formula</span>
+                    <span class="book-chip">Audio -14 LUFS</span>
+                    <span class="book-chip">PDF + Web Edition</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="optin-card" id="optin-form">
+                <div class="optin-head">
+                  <h2>Get Instant Free Access</h2>
+                  <span class="free-pill">100% Free</span>
+                </div>
+                <p class="optin-sub">Enter your details to unlock the full 10-Step Playbook right now (plus printable PDF view).</p>
+                <form id="guideForm" class="form-grid">
+                  <div class="field">
+                    <label for="leadName">First Name</label>
+                    <input type="text" id="leadName" name="name" placeholder="e.g. Alex Rivera" required />
+                  </div>
+                  <div class="field">
+                    <label for="leadEmail">Best Email</label>
+                    <input type="email" id="leadEmail" name="email" placeholder="alex@company.com" required />
+                  </div>
+                  <div class="field">
+                    <label for="leadRole">Which Best Describes You?</label>
+                    <select id="leadRole" name="role" required>
+                      <option value="SaaS Founder / Marketing Leader">SaaS Founder / Marketing / GTM Leader (Need demos)</option>
+                      <option value="Creator / Agency / AI Video Builder">Creator / Agency / Freelancer (Building 3D videos for clients)</option>
+                      <option value="Product Manager / Sales Leader">Product / Sales Leader (Shortening sales calls)</option>
+                      <option value="Exploring 3D Explainers">Exploring 3D Explainer Video Systems</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn-submit" id="submitBtn">Unlock The Free 10-Step Playbook Now →</button>
+                </form>
+                <p class="trust-note">
+                  Unlocks immediately on this page &amp; sends your copy from <strong>darien@implemento.ai</strong>. Zero spam — unsubscribe anytime.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Authority Proof Metrics -->
+        <div class="metrics-strip no-print">
+          <div class="metric-box">
+            <div class="metric-val">99+</div>
+            <div class="metric-lbl">Live B2B 3D Product Explainers Shipped</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">91%</div>
+            <div class="metric-lbl">Of Buyers Watch an Explainer Before Buying</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">48h</div>
+            <div class="metric-lbl">Turnaround vs. 6–8 Weeks at Agencies</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">15m</div>
+            <div class="metric-lbl">Cut Off Every First Discovery Sales Call</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNLOCKED FULL INTERACTIVE + PRINTABLE PLAYBOOK (REVEALED ON OPT-IN) -->
+    <section id="unlocked-guide">
+      <div class="wrap">
+        <div class="reader-shell">
+          <div class="reader-banner">
+            <div>
+              <div class="reader-badge">✓ UNLOCKED FOR <span id="readerName">YOU</span> · FULL 2027 PLAYBOOK</div>
+              <h2 class="sec-title" style="margin-bottom:4px;">The 10-Step 3D Product Explainer Playbook</h2>
+              <p style="font-size:14.5px;color:var(--muted);">By Darien Baker · Founder of implemento.ai &amp; thinkbigordietrying.com</p>
+            </div>
+            <div class="reader-actions no-print">
+              <button type="button" class="btn-outline" onclick="window.print()">⬇ Save / Print PDF</button>
+              <a href="../funnel/" class="btn-solid-emerald">Get One Built Done-For-You →</a>
+            </div>
+          </div>
+
+          <div class="playbook-chapters">
+            <div class="chapter-box">
+              <div class="chapter-k">STEPS 01–02 · POSITIONING &amp; THE MARKET OF ONE</div>
+              <h4>1. Diagnose the Buyer Friction &amp; 2. Write the 55-Second "Zero-to-Hero" Script</h4>
+              <p>Most company explainers fail in the first 6 seconds because they open with a spinning logo and vague adjectives ("Meet the next-generation AI platform"). Buyers don't care about your architecture—they care about their bleeding-neck workflow pain ("Zero State") and the exact measurable outcome ("Hero State").</p>
+              <div class="formula-box">SCENE 1 (00–07s) HOOK:      Name the painful status quo in 14 words or fewer.
+SCENE 2 (07–15s) REVEAL:    Introduce the product as the category-of-one fix.
+SCENE 3 (15–26s) UI PROOF 1: Animate Feature #1 on a 3D glass stage (Input → Instant Output).
+SCENE 4 (26–37s) UI PROOF 2: Show automation / integration replacing manual busywork.
+SCENE 5 (37–47s) OUTCOME:   Display quantified ROI (hours saved, pipeline lifted, errors cut).
+SCENE 6 (47–55s) CTA:       One clear action (Book a 15-Min Demo / Start Free Trial).</div>
+            </div>
+
+            <div class="chapter-box">
+              <div class="chapter-k">STEPS 03–04 · VISUAL ARCHITECTURE &amp; 3D STAGING</div>
+              <h4>3. Extract Brand DNA From the Live URL &amp; 4. Stage Real UI in 3D Depth</h4>
+              <p>Never invent generic fake dashboards. Capture clean 2x retina views of the company's actual product workflow, strip visual clutter down to the single hero interaction, and place UI cards inside a lit 3D stage (15° isometric perspective tilt, rim lighting, subtle camera push-ins, and brand-matched background depth). Every 3.5 to 5 seconds needs a deliberate camera move or visual state change so retention never flatlines.</p>
+            </div>
+
+            <div class="chapter-box">
+              <div class="chapter-k">STEPS 05–06 · AI-ASSISTED MOTION &amp; SHOT ASSEMBLY</div>
+              <h4>5. Storyboard With Cost-Scored Shots &amp; 6. Enforce Visual Continuity Across Scenes</h4>
+              <p>Traditional 3D agencies burn 6 weeks modeling bespoke geometry that breaks the moment the software ships a UI update. Instead, lock a consistent color palette, camera lens grammar, lighting temperature, and typography system across all 6 scenes—combining 3D hero metaphors (opening + transition) with crisp 3D-staged UI motion scenes so updates take hours, not months.</p>
+            </div>
+
+            <div class="chapter-box">
+              <div class="chapter-k">STEPS 07–08 · BROADCAST SOUND &amp; MUTED AUTOPLAY</div>
+              <h4>7. Master Voiceover + SFX to -14 LUFS &amp; 8. Burn Word-Synced Captions</h4>
+              <p>Amateur explainers look 80% as good as pro explainers—and sound 10% as good. Use a warm, authoritative voice at 150–160 WPM (no frantic hype), duck a custom procedural music bed -18 dB beneath speech, punctuate every UI click/transition with crisp micro-SFX, master final loudness to -14 LUFS, and add clean word-synced captions because 70%+ of LinkedIn, X, and homepage views start muted.</p>
+            </div>
+
+            <div class="chapter-box">
+              <div class="chapter-k">STEPS 09–10 · CONVERSION DEPLOYMENT &amp; $10K/MO MONETIZATION</div>
+              <h4>9. Deploy Across 4 Pipeline Touchpoints &amp; 10. Package Into a Repeatable Growth Engine</h4>
+              <p>A single 55-second 3D explainer shouldn't sit buried on a YouTube tab. Put it (1) above the fold on the homepage, (2) as a standalone player link inside outbound cold email replies, (3) in every pre-call calendar confirmation email to cut 15 minutes of basic explanation, and (4) cut into 30-second vertical hooks for LinkedIn/YouTube Shorts. For agencies and creators: ship a 1-video flagship ($2,000) to prove conversion lift, then ascend clients into a weekly 4-video/mo retainer ($10,000/mo).</p>
+              <div class="formula-box">IMPLEMENTO VALUE LADDER (MODEL THIS FOR YOUR OWN OFFER OR PARTNER WITH US):
+• DIY Platform:    $129/mo   — Implemento Agent DIY (build unlimited 3D explainers yourself)
+• Single 30s Cut:  $1,250    — Fast paid-ad / hero hook
+• Single 60s Cut:  $2,000    — Complete 6-scene SaaS flagship demo
+• Weekly Retainer: $10,000/mo — 4 custom 3D explainers/mo + Free 48h Pilot (up to 5 min)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WHO THIS GUIDE IS FOR (DUAL VIEWER PERSONAS) -->
+    <section class="no-print">
+      <div class="wrap">
+        <div class="sec-kicker">BUILT FOR TWO HIGH-LEVERAGE READERS</div>
+        <h2 class="sec-title">Whether you want to build 3D explainers yourself—or scale pipeline with them.</h2>
+        <p class="sec-sub">In the age of AI, generic content is free and ignored. Visual proof of what a product actually does—and the human authority who teaches or directs it—wins the market.</p>
+
+        <div class="persona-grid">
+          <div class="persona-card">
+            <span class="persona-pill blue">FOR SAAS FOUNDERS &amp; MARKETING LEADERS</span>
+            <h3>Turn confused visitors into educated, ready-to-buy demos</h3>
+            <p>Your software is genuinely better than the competition—but prospects bounce in 12 seconds because static screenshots and walls of text don't make them "get it."</p>
+            <ul class="persona-list">
+              <li>Put a 55-second 3D product demo above the fold to lift demo bookings</li>
+              <li>Send a hosted video link before calls so AEs skip the 15-minute basics</li>
+              <li>Ship weekly product &amp; feature launch videos without $25k agency wait times</li>
+            </ul>
+          </div>
+          <div class="persona-card">
+            <span class="persona-pill coral">FOR CREATORS, AGENCIES &amp; AI VIDEO BUILDERS</span>
+            <h3>Master a high-ticket B2B skill companies happily pay $2k–$10k/mo for</h3>
+            <p>Stop competing in $150 Fiverr editing races. Every funded B2B SaaS, AI, FinTech, and DevTools company urgently needs clear product demo videos—and almost nobody builds them fast in 3D.</p>
+            <ul class="persona-list">
+              <li>Learn the exact 10-step URL-to-3D production SOP behind 99 real brand demos</li>
+              <li>Use Implemento Agent DIY ($129/mo) to cut production time from weeks to hours</li>
+              <li>Turn YouTube breakdowns into inbound authority &amp; high-ticket retainer clients</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WHAT'S INSIDE: THE 10 STEPS -->
+    <section class="no-print" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-kicker">INSIDE THE FREE PLAYBOOK</div>
+        <h2 class="sec-title">10 steps from blank website URL to a broadcast-grade 3D product demo.</h2>
+        <p class="sec-sub">Every chapter gives you the exact checklist, timecodes, and production standards we use across our 99 live SaaS explainers.</p>
+
+        <div class="steps-grid">
+          <div class="step-card"><div class="step-num">01</div><div class="step-body"><h3>The "Market of One" Buyer Friction Audit</h3><p>Extract the single expensive bottleneck from a company's landing page so your first 7 seconds stop the exact decision-maker cold.</p></div></div>
+          <div class="step-card"><div class="step-num">02</div><div class="step-body"><h3>The 6-Scene, 55-Second Conversion Script</h3><p>Word-count limits, beat-by-beat pacing, and the Zero-to-Hero story arc engineered specifically for demo bookings—not vanity art.</p></div></div>
+          <div class="step-card"><div class="step-num">03</div><div class="step-body"><h3>Brand DNA &amp; Live UI Extraction</h3><p>How to audit a live website's typography, color hierarchy, and hero workflows so the video feels 100% custom—never templated.</p></div></div>
+          <div class="step-card"><div class="step-num">04</div><div class="step-body"><h3>3D Camera Grammar &amp; Isometric UI Staging</h3><p>The exact depth layers, rim lighting, tilt angles, and 4-second visual pattern interrupts that hold 75%+ watch retention.</p></div></div>
+          <div class="step-card"><div class="step-num">05</div><div class="step-body"><h3>AI + Creative-Directed Shot Storyboarding</h3><p>Combine cinematic 3D conceptual scenes with crystal-clear product UI captures using a repeatable shot-list architecture.</p></div></div>
+          <div class="step-card"><div class="step-num">06</div><div class="step-body"><h3>Visual QA &amp; Zero-Hallucination UI Integrity</h3><p>How to guarantee legible text, accurate brand colors, and authentic interface states across every single frame at 1080p.</p></div></div>
+          <div class="step-card"><div class="step-num">07</div><div class="step-body"><h3>Neural Voiceover Direction &amp; Pacing</h3><p>Why 150–160 WPM executive cadence outperforms hyped-up "commercial voices," plus phonetic pronunciation fixes for brand names.</p></div></div>
+          <div class="step-card"><div class="step-num">08</div><div class="step-body"><h3>-14 LUFS Broadcast Audio &amp; Synced Captions</h3><p>Procedural music ducking, UI micro-SFX layering, and word-synced captions so your demo converts even on muted autoplay.</p></div></div>
+          <div class="step-card"><div class="step-num">09</div><div class="step-body"><h3>The 4-Touchpoint Pipeline Deployment Map</h3><p>Where to embed your finished MP4 (Homepage, Outbound Replies, Pre-Call Calendar, Launch Reels) to compress sales cycles fast.</p></div></div>
+          <div class="step-card"><div class="step-num">10</div><div class="step-body"><h3>From 1 Explainer to a $10k/mo Video Engine</h3><p>The exact pricing &amp; retainer architecture ($129 DIY · $1,250/$2,000 DFY · $10k/mo weekly engine) that turns video into recurring ROI.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REAL PROOF: SAMPLES BUILT WITH THIS EXACT SYSTEM -->
+    <section class="no-print" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-kicker">DON'T TAKE THEORY ON FAITH — WATCH THE OUTPUT</div>
+        <h2 class="sec-title">Built with this exact 10-step 3D explainer system.</h2>
+        <p class="sec-sub">Click any live sample below to inspect the pacing, 3D staging, voiceover cadence, and conversion CTA—or explore all 99 brand demos.</p>
+
+        <div class="samples-grid">
+          <a href="../samples/adaptive/" target="_blank" rel="noopener" class="sample-card">
+            <div class="sample-thumb">
+              <img src="../samples/adaptive/poster.jpg" alt="Adaptive 3D product explainer preview" loading="lazy" />
+              <span class="play-chip">▶ 57s · 1080p</span>
+            </div>
+            <div class="sample-info">
+              <div class="sample-name">Adaptive</div>
+              <div class="sample-cat">AI Financial &amp; Construction Ops</div>
+            </div>
+          </a>
+          <a href="../samples/botpress/" target="_blank" rel="noopener" class="sample-card">
+            <div class="sample-thumb">
+              <img src="../samples/botpress/poster.jpg" alt="Botpress 3D product explainer preview" loading="lazy" />
+              <span class="play-chip">▶ Watch ↗</span>
+            </div>
+            <div class="sample-info">
+              <div class="sample-name">Botpress</div>
+              <div class="sample-cat">AI Agent Building Platform</div>
+            </div>
+          </a>
+          <a href="../samples/allium/" target="_blank" rel="noopener" class="sample-card">
+            <div class="sample-thumb">
+              <img src="../samples/allium/poster.jpg" alt="Allium 3D product explainer preview" loading="lazy" />
+              <span class="play-chip">▶ Watch ↗</span>
+            </div>
+            <div class="sample-info">
+              <div class="sample-name">Allium</div>
+              <div class="sample-cat">Enterprise Blockchain Data</div>
+            </div>
+          </a>
+          <a href="../samples/aegisai/" target="_blank" rel="noopener" class="sample-card">
+            <div class="sample-thumb">
+              <img src="../samples/aegisai/poster.jpg" alt="AegisAI 3D product explainer preview" loading="lazy" />
+              <span class="play-chip">▶ Watch ↗</span>
+            </div>
+            <div class="sample-info">
+              <div class="sample-name">AegisAI</div>
+              <div class="sample-cat">AI Email Security Platform</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MEET THE AUTHOR: DARIEN BAKER -->
+    <section class="no-print" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="author-card">
+          <div class="author-avatar" aria-hidden="true">DB</div>
+          <div class="author-body">
+            <div class="author-role">Created By Darien Baker · Founder of implemento.ai &amp; thinkbigordietrying.com</div>
+            <h3>Why I'm giving away the exact 3D explainer playbook we use for $10k/mo clients.</h3>
+            <p>
+              I'm Darien Baker — data engineer, AI agent architect, and founder of <strong>implemento.ai</strong>. After shipping 99 custom 1080p 3D product explainers for high-growth SaaS, AI, FinTech, and DevTools companies, I realized two things: (1) buyers decide whether they trust your product in the first 55 seconds, and (2) you don't need an 8-week traditional studio to create category-defining 3D demos anymore.
+            </p>
+            <p>
+              I teach the complete playbook publicly on YouTube and inside this guide so creators can master a real high-income skill — and so founders who want the fastest path to pipeline can either use <strong>Implemento Agent DIY</strong> or have our team build it Done-For-You in 48 hours.
+            </p>
+            <div class="author-links">
+              <a href="https://thinkbigordietrying.com" target="_blank" rel="noopener" class="author-link">thinkbigordietrying.com ↗</a>
+              <a href="../explainers.html" class="author-link">View 99 Live Explainers ↗</a>
+              <a href="mailto:darien@implemento.ai" class="author-link">darien@implemento.ai</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. NEXT-STEP VALUE LADDER (AUTHORITY FUNNEL BRIDGE) -->
+    <section class="no-print" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="ladder-band">
+          <div class="sec-kicker">READY TO GO BEYOND THE GUIDE?</div>
+          <h2 class="sec-title">Choose how fast you want your 3D product explainers live.</h2>
+          <p class="sec-sub">Start with the free playbook above—then pick the path that matches your team's speed and budget.</p>
+
+          <div class="ladder-grid">
+            <div class="ladder-card">
+              <div>
+                <div class="ladder-tier">STEP 01 · FREE PLAYBOOK</div>
+                <div class="ladder-price">Free</div>
+                <p class="ladder-desc">Unlock the complete 10-step SOP, 55-second 6-scene SaaS script template, and -14 LUFS broadcast checklist right now.</p>
+              </div>
+              <a href="#optin-form" class="ladder-btn">Get The Free Playbook ↑</a>
+            </div>
+
+            <div class="ladder-card">
+              <div>
+                <div class="ladder-tier">STEP 02 · IMPLEMENTO AGENT DIY</div>
+                <div class="ladder-price">DIY Studio</div>
+                <p class="ladder-desc">Use the exact AI-assisted 3D explainer production platform yourself to build product demos for your startup or agency clients.</p>
+              </div>
+              <a href="../funnel/" class="ladder-btn">Explore DIY &amp; DFY Options →</a>
+            </div>
+
+            <div class="ladder-card featured">
+              <div>
+                <div class="ladder-tier">STEP 03 · DONE-FOR-YOU STUDIO</div>
+                <div class="ladder-price">Done-For-You</div>
+                <p class="ladder-desc">Order a custom 30s or 60s 3D explainer—or claim 1 FREE custom video (up to 5 min) delivered in 48 hours for qualified teams.</p>
+              </div>
+              <a href="../funnel/" class="ladder-btn">Let's Talk — Get Your Custom Video →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Proof Video Lightbox Modal -->
+  <div class="modal-backdrop" id="proofModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>Adaptive — 57s Custom 3D Product Explainer (1080p)</strong>
+        <button type="button" class="modal-close" id="closeProofModal">✕ Close</button>
+      </div>
+      <video id="proofVideo" class="modal-video" controls playsinline poster="../samples/adaptive/poster.jpg">
+        <source src="../samples/adaptive/adaptive-explainer.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-inner">
+      <div>© 2026–2027 <strong>implemento.ai</strong> × <strong>Darien Baker</strong> (thinkbigordietrying.com). All rights reserved.</div>
+      <div class="foot-links">
+        <a href="../">Home</a>
+        <a href="../explainers.html">99 Samples</a>
+        <a href="../pitch/">How It Works</a>
+        <a href="../funnel/">Done-For-You Funnel</a>
+        <a href="https://thinkbigordietrying.com" target="_blank" rel="noopener">thinkbigordietrying.com</a>
+        <a href="mailto:darien@implemento.ai">darien@implemento.ai</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Parse YouTube & Campaign UTM parameters (just like authoritydotio.com/scale10x-1)
+      const params = new URLSearchParams(window.location.search);
+      const utmSource = params.get("utm_source") || "direct";
+      const utmMedium = params.get("utm_medium") || "web";
+      const utmCampaign = params.get("utm_campaign") || "";
+      const utmContent = params.get("utm_content") || "";
+
+      const campaignText = document.getElementById("campaignText");
+      if (utmSource.toLowerCase() === "youtube" && utmContent) {
+        const cleanTitle = utmContent.replace(/\+/g, " ");
+        campaignText.innerHTML =
+          'Welcome from YouTube · Free Companion Guide for <strong>"' +
+          escapeHtml(cleanTitle) +
+          '"</strong>';
+      } else if (utmCampaign) {
+        campaignText.innerHTML =
+          "Welcome from <strong>" +
+          escapeHtml(utmCampaign.replace(/\+/g, " ")) +
+          "</strong> — Instant Free Playbook Access Below";
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+        });
+      }
+
+      // 2. Unlock state persistence (so returning viewers stay unlocked)
+      const STORAGE_KEY = "implemento_guide_unlocked_v1";
+      const unlockedEl = document.getElementById("unlocked-guide");
+      const readerNameEl = document.getElementById("readerName");
+      const guideForm = document.getElementById("guideForm");
+      const submitBtn = document.getElementById("submitBtn");
+
+      function revealGuide(name, scrollNow) {
+        const firstName = (name || "YOU").trim().split(/\s+/)[0].toUpperCase();
+        readerNameEl.textContent = firstName;
+        unlockedEl.classList.add("visible");
+        submitBtn.textContent = "✓ Playbook Unlocked Below — Scroll to Read ↓";
+        submitBtn.style.background = "#15734D";
+        if (scrollNow) {
+          setTimeout(function () {
+            unlockedEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 120);
+        }
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && saved.email) {
+          revealGuide(saved.name, false);
+        }
+      } catch (e) {}
+
+      // 3. Lead submission to existing implemento.ai endpoint (formsubmit.co/ajax/darien@implemento.ai)
+      guideForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const name = document.getElementById("leadName").value.trim();
+        const email = document.getElementById("leadEmail").value.trim();
+        const role = document.getElementById("leadRole").value;
+
+        if (!name || !email) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Unlocking Your 2027 Playbook...";
+
+        const payload = {
+          _subject: "New Free 3D Explainer Guide Download — " + name,
+          _template: "table",
+          _captcha: "false",
+          lead_magnet: "The 10-Step 3D Product Explainer Playbook (2027)",
+          name: name,
+          email: email,
+          role: role,
+          utm_source: utmSource,
+          utm_medium: utmMedium,
+          utm_campaign: utmCampaign || "implemento.ai/guide",
+          utm_content: utmContent || "organic",
+          landing_url: window.location.href
+        };
+
+        try {
+          await fetch("https://formsubmit.co/ajax/darien@implemento.ai", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          // Even if offline or blocked by ad-blocker, never trap the viewer from receiving the guide
+          console.warn("Lead webhook fallback:", err);
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ name, email, role, ts: Date.now() }));
+        } catch (e) {}
+
+        submitBtn.disabled = false;
+        revealGuide(name, true);
+      });
+
+      // 4. Proof Video Modal
+      const proofModal = document.getElementById("proofModal");
+      const proofVideo = document.getElementById("proofVideo");
+      const watchProofBtn = document.getElementById("watchProofBtn");
+      const closeProofModal = document.getElementById("closeProofModal");
+
+      function closeModal() {
+        proofModal.classList.remove("open");
+        proofModal.setAttribute("aria-hidden", "true");
+        proofVideo.pause();
+      }
+
+      watchProofBtn.addEventListener("click", function () {
+        proofModal.classList.add("open");
+        proofModal.setAttribute("aria-hidden", "false");
+        proofVideo.currentTime = 0;
+        proofVideo.play().catch(function () {});
+      });
+
+      closeProofModal.addEventListener("click", closeModal);
+      proofModal.addEventListener("click", function (e) {
+        if (e.target === proofModal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && proofModal.classList.contains("open")) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
