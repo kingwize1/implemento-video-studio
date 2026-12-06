@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>IMPLEMENTO — AI Workflow Infrastructure Marketplace (49 Skills)</title>
+  <meta name="description" content="Explore 49 production-grade AI agent workflows ($4.99–$999) compatible with Claude Code, Antigravity, Cursor, Codex & any MCP agent — or unlock everything for $199/mo." />
+  <meta property="og:title" content="IMPLEMENTO — AI Workflow Infrastructure Marketplace" />
+  <meta property="og:description" content="49 production AI skills ($4.99–$999) + $199/month All-Access Membership. Drop into any AI agent in seconds." />
+  <meta property="og:image" content="https://implemento.ai/assets/implemento-logo-banner.png" />
+  <link rel="icon" type="image/png" href="../assets/implemento-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F3EFE8;
+      --paper: #FAF7F1;
+      --ink: #161513;
+      --muted: #726B61;
+      --border: #E0D9CD;
+      --serif: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
+      --display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body { overflow-x: clip; background: var(--cream); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* Minimalist Valmond-Style Fixed Editorial Top Navigation */
+    .runway-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 80;
+      height: 68px;
+      padding: 0 34px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      color: #FFFFFF;
+      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .runway-nav.scrolled {
+      background: rgba(243, 239, 232, 0.94);
+      backdrop-filter: blur(12px);
+      color: var(--ink);
+      border-bottom-color: var(--border);
+    }
+    .rn-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      justify-self: start;
+    }
+    .rn-brand img {
+      width: 26px; height: 26px; border-radius: 6px; object-fit: cover;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+    .rn-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .rn-links a, .rn-links button {
+      background: none; border: none; color: inherit; font: inherit;
+      letter-spacing: inherit; text-transform: inherit; cursor: pointer;
+      opacity: 0.78; transition: opacity 0.16s ease;
+    }
+    .rn-links a:hover, .rn-links button:hover, .rn-links button.active { opacity: 1; }
+    .rn-right {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .rn-icon-btn {
+      background: none; border: none; color: inherit; font: inherit;
+      letter-spacing: inherit; text-transform: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      opacity: 0.88; transition: opacity 0.15s ease;
+    }
+    .rn-icon-btn:hover { opacity: 1; }
+
+    /* Full-Bleed Valmond Runway Hero Stage */
+    .runway-hero {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 680px;
+      overflow: hidden;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.75s ease;
+    }
+    .runway-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.13) 0%, transparent 56%),
+                  radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+                  linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, transparent 28%, rgba(0, 0, 0, 0.42) 100%);
+      pointer-events: none;
+    }
+    .runway-backdrop-word {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      font-family: var(--serif);
+      font-size: clamp(92px, 19vw, 270px);
+      font-weight: 400;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.55s ease;
+      line-height: 0.9;
+    }
+
+    /* Centerpiece Floating Editorial Workflow Card */
+    .runway-centerpiece {
+      position: relative;
+      z-index: 6;
+      width: min(410px, 86vw);
+      padding: 26px 24px 24px;
+      border-radius: 16px;
+      background: rgba(11, 14, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 38px 90px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(-10px);
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .rc-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .rc-price-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #141312;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .rc-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .rc-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: rgba(244, 246, 250, 0.92);
+    }
+    .rc-step-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .rc-prompt-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: #D5E2F2;
+    }
+    .rc-agents {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rc-agent-chip {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.09);
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Bottom-Left Editorial Copy & Bordered CTA (Exact Valmond Placement) */
+    .runway-left-meta {
+      position: absolute;
+      left: 38px;
+      bottom: 42px;
+      z-index: 10;
+      max-width: 440px;
+    }
+    .rl-kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 8px;
+    }
+    .rl-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 56px);
+      line-height: 0.98;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+    .rl-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 22px;
+    }
+    .rl-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .valmond-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .valmond-btn:hover { background: #FFFFFF; color: #161513; }
+    .valmond-btn.solid {
+      background: #FFFFFF;
+      color: #161513;
+      border-color: #FFFFFF;
+    }
+    .valmond-btn.solid:hover { opacity: 0.9; }
+
+    /* Bottom-Right Valmond Counter + Progress + Circle Controls */
+    .runway-right-ctrl {
+      position: absolute;
+      right: 42px;
+      bottom: 42px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .rr-counter {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 46px;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+    .rr-counter span {
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 13px;
+      opacity: 0.65;
+      margin-left: 4px;
+    }
+    .rr-bars {
+      display: flex;
+      gap: 6px;
+    }
+    .rr-bar {
+      width: 22px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .rr-bar.active { background: #FFFFFF; }
+    .rr-btns { display: flex; gap: 10px; }
+    .rr-circle {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      background: transparent; color: #FFFFFF;
+      font-size: 14px; cursor: pointer;
+      display: grid; place-items: center;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .rr-circle:hover, .rr-circle.lit { background: #FFFFFF; color: #161513; border-color: #FFFFFF; }
+
+    .runway-scroll-vert {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: center;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* All-Access $199/mo Membership Band */
+    .membership-band {
+      background: #121211;
+      color: #F3EFE8;
+      padding: 58px 34px;
+    }
+    .mb-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .mb-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #38BDF8;
+      margin-bottom: 10px;
+    }
+    .mb-title {
+      font-family: var(--serif);
+      font-size: clamp(34px, 4.2vw, 56px);
+      line-height: 1.02;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .mb-sub {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: rgba(243, 239, 232, 0.78);
+      max-width: 640px;
+    }
+    .mb-card {
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .mb-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 14px;
+    }
+    .mb-price {
+      font-family: var(--serif);
+      font-size: 52px;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+    .mb-price span { font-family: var(--sans); font-size: 14px; color: #94A3B8; }
+
+    /* Collection Grid (Valmond Cream 3-Column Editorial Gallery) */
+    .collection-sec {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 76px 34px 86px;
+    }
+    .col-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .col-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .col-heading {
+      font-family: var(--serif);
+      font-size: clamp(44px, 5.4vw, 72px);
+      line-height: 0.96;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .col-heading em { font-style: italic; }
+    .col-note {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 340px;
+      text-align: right;
+    }
+
+    /* Filter Pills + Search + Sort Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid #C8C0B4;
+      background: transparent;
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .search-sort {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .col-input, .col-select {
+      padding: 10px 14px;
+      border: 1px solid #CFC8BC;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+    }
+    .col-input { min-width: 240px; }
+    .col-input:focus, .col-select:focus { border-color: var(--ink); }
+
+    /* 3-Column Valmond Portrait Workflow Cards */
+    .wf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 34px 24px;
+    }
+    .wf-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .wf-poster {
+      position: relative;
+      aspect-ratio: 4 / 4.85;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .wf-card:hover .wf-poster {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 52px rgba(22, 21, 19, 0.18);
+    }
+    .wf-poster-num {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 24px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .wf-poster-price {
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #161513;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .wf-poster-word {
+      position: absolute;
+      left: 50%;
+      top: 25%;
+      transform: translate(-50%, -50%);
+      font-family: var(--serif);
+      font-size: clamp(44px, 4.8vw, 68px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      opacity: 1;
+    }
+    .wf-poster-glass {
+      position: relative;
+      z-index: 3;
+      margin: auto 0;
+      padding: 15px 14px;
+      border-radius: 10px;
+      background: rgba(10, 13, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .wf-pg-step {
+      display: flex;
+      gap: 7px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      color: rgba(242, 246, 252, 0.9);
+    }
+    .wf-pg-n { font-family: var(--mono); font-size: 10.5px; font-weight: 700; flex-shrink: 0; }
+    .wf-poster-foot {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .wf-meta-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+    .wf-title {
+      font-family: var(--serif);
+      font-size: 27px;
+      line-height: 1.06;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .wf-title:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .wf-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .wf-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .wf-link-sm {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .wf-link-sm:hover { opacity: 0.7; }
+    .wf-add-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .wf-add-btn:hover { background: var(--ink); color: #FFFFFF; }
+
+    /* Dark Editorial Marquee Strip (Matches Valmond Frame 09) */
+    .editorial-ticker {
+      background: #0E0E0D;
+      color: #F3EFE8;
+      padding: 24px 0;
+      overflow: hidden;
+      border-top: 1px solid #24221F;
+      border-bottom: 1px solid #24221F;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 44px;
+      white-space: nowrap;
+      width: max-content;
+      animation: wfMarquee 42s linear infinite;
+      font-family: var(--serif);
+      font-size: 48px;
+      line-height: 1;
+    }
+    .ticker-track span:nth-child(even) {
+      font-style: italic;
+      color: rgba(243, 239, 232, 0.45);
+    }
+    @keyframes wfMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Valmond-Style Luxury Footer (Matches Frame 10) */
+    .valmond-footer {
+      background: var(--cream);
+      color: var(--ink);
+      padding: 68px 34px 36px;
+    }
+    .vf-top {
+      max-width: 1320px;
+      margin: 0 auto 54px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 0.7fr 0.7fr;
+      gap: 32px;
+    }
+    .vf-list-k {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .vf-list-title {
+      font-family: var(--serif);
+      font-size: 38px;
+      line-height: 1.06;
+      font-weight: 400;
+      margin-bottom: 22px;
+    }
+    .vf-email-row {
+      display: flex;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 8px;
+      max-width: 380px;
+    }
+    .vf-email-row input {
+      flex: 1; background: none; border: none; outline: none;
+      font-size: 13.5px; color: var(--ink);
+    }
+    .vf-email-row button {
+      background: none; border: none; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+    }
+    .vf-col h4 {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+    }
+    .vf-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; }
+    .vf-col a:hover { text-decoration: underline; }
+    .vf-giant-mark {
+      max-width: 1320px;
+      margin: 0 auto;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: clamp(48px, 11.5vw, 178px);
+      letter-spacing: 0.18em;
+      line-height: 0.92;
+      color: var(--ink);
+      padding: 12px 0 28px;
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+    }
+    .vf-bottom {
+      max-width: 1320px;
+      margin: 18px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .wf-grid { grid-template-columns: repeat(2, 1fr); }
+      .mb-inner { grid-template-columns: 1fr; }
+      .vf-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 780px) {
+      .runway-nav { padding: 0 18px; grid-template-columns: auto 1fr; }
+      .rn-links { display: none; }
+      .runway-hero { height: auto; min-height: 100dvh; padding: 92px 18px 34px; flex-direction: column; justify-content: flex-start; gap: 22px; }
+      .runway-left-meta, .runway-right-ctrl { position: static; max-width: 100%; align-items: flex-start; }
+      .runway-scroll-vert { display: none; }
+      .collection-sec { padding: 52px 18px 64px; }
+      .wf-grid { grid-template-columns: 1fr; }
+      .vf-top { grid-template-columns: 1fr; }
+      .col-note { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Minimalist Editorial Navigation -->
+  <header class="runway-nav" id="runwayNav">
+    <a href="../" class="rn-brand">
+      <img src="../assets/implemento-icon.png" alt="implemento.ai logo" />
+      <span>IMPLEMENTO</span>
+    </a>
+    <nav class="rn-links" aria-label="Categories">
+      <button type="button" data-nav-cat="all" class="active">ALL (49)</button>
+      <button type="button" data-nav-cat="agents">AGENTS</button>
+      <button type="button" data-nav-cat="video">VIDEO &amp; 3D</button>
+      <button type="button" data-nav-cat="data">DATA &amp; ML</button>
+      <button type="button" data-nav-cat="engineering">ENGINEERING</button>
+      <button type="button" data-nav-cat="growth">SEO &amp; FINANCE</button>
+      <a href="#membership">$199/MO PASS</a>
+    </nav>
+    <div class="rn-right">
+      <button type="button" class="rn-icon-btn" id="navSearchBtn">🔍 SEARCH</button>
+      <button type="button" class="rn-icon-btn" id="navBagBtn">🛍 BAG (<span data-bag-count>0</span>)</button>
+    </div>
+  </header>
+
+  <!-- 1. FULL-BLEED VALMOND RUNWAY SHOWCASE -->
+  <section class="runway-hero" id="runwayHero">
+    <div class="runway-glow"></div>
+    <div class="runway-backdrop-word" id="rwWord">LIBRARY</div>
+
+    <div class="runway-centerpiece" id="rwCenter">
+      <div class="rc-top-row">
+        <span id="rwFileSpec">SKILL.MD · 6 FILES · 153 KB</span>
+        <span class="rc-price-pill" id="rwPricePill">$999</span>
+      </div>
+      <div class="rc-steps" id="rwSteps"></div>
+      <div class="rc-prompt-box" id="rwPrompt"></div>
+      <div class="rc-agents">
+        <span class="rc-agent-chip">Claude Code</span>
+        <span class="rc-agent-chip">Antigravity</span>
+        <span class="rc-agent-chip">Cursor</span>
+        <span class="rc-agent-chip">Codex</span>
+        <span class="rc-agent-chip">Any MCP Agent</span>
+      </div>
+    </div>
+
+    <div class="runway-left-meta">
+      <div class="rl-kicker" id="rwKicker">AGENTS &amp; ORCHESTRATION — FLAGSHIP</div>
+      <h1 class="rl-title" id="rwTitle">Claude Skills Library Suite</h1>
+      <p class="rl-desc" id="rwDesc"></p>
+      <div class="rl-cta-row">
+        <a href="../workflows/claude-skills-library/" class="valmond-btn solid" id="rwInspectLink">INSPECT WORKFLOW →</a>
+        <button type="button" class="valmond-btn" id="rwAddBtn">ADD TO BAG — $999</button>
+      </div>
+    </div>
+
+    <div class="runway-right-ctrl">
+      <div class="rr-counter" id="rwCounter">01 <span>/ 09</span></div>
+      <div class="rr-bars" id="rwBars"></div>
+      <div class="rr-btns">
+        <button type="button" class="rr-circle" id="rwPrev" aria-label="Previous workflow">←</button>
+        <button type="button" class="rr-circle" id="rwPause" aria-label="Pause rotation">❚❚</button>
+        <button type="button" class="rr-circle lit" id="rwNext" aria-label="Next workflow">→</button>
+      </div>
+    </div>
+
+    <div class="runway-scroll-vert">THE COLLECTION &nbsp;—&nbsp; SCROLL</div>
+  </section>
+
+  <!-- 2. $199/MONTH ALL-ACCESS INFRASTRUCTURE MEMBERSHIP -->
+  <section class="membership-band" id="membership">
+    <div class="mb-inner">
+      <div>
+        <div class="mb-kicker">ALL-ACCESS INFRASTRUCTURE MEMBERSHIP · SAVE OVER 98%</div>
+        <h2 class="mb-title">Unlock every single workflow in the marketplace for one flat pass.</h2>
+        <p class="mb-sub">
+          Instead of buying individual workflows from $4.99 to $999 (total catalog value <strong id="mbCatalogVal">$11,643+</strong>),
+          activate the <strong>Implemento All-Access Pass</strong> to download all <strong>49 ready-to-run AI workflows</strong> plus every future release — compatible with Claude Code, Antigravity, Cursor, Codex, Gemini CLI, and OpenClaw.
+        </p>
+      </div>
+      <div class="mb-card">
+        <div class="mb-price-row">
+          <div>
+            <div style="font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:#94A3B8;margin-bottom:4px;">ALL-ACCESS PASS</div>
+            <div class="mb-price">$199 <span>/ month</span></div>
+          </div>
+          <span style="padding:5px 10px;border:1px solid rgba(56,189,248,0.45);color:#7DD3FC;font-size:10.5px;font-weight:700;letter-spacing:0.12em;">49 SKILLS</span>
+        </div>
+        <div style="font-size:13px;color:rgba(243,239,232,0.84);line-height:1.55;">
+          ✓ Instant ZIP + <code>SKILL.md</code> access to all 49 workflows<br/>
+          ✓ Every new AI workflow drop automatically included<br/>
+          ✓ Commercial license · Cancel anytime in 1 click
+        </div>
+        <button type="button" class="valmond-btn solid" id="addMembershipBtn" style="justify-content:center;width:100%;">
+          JOIN ALL-ACCESS — $199/MO →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FULL 49-WORKFLOW EDITORIAL COLLECTION GRID -->
+  <section class="collection-sec" id="collection">
+    <div class="col-top">
+      <div>
+        <div class="col-eyebrow">IMPLEMENTO INFRASTRUCTURE — FULL MARKETPLACE</div>
+        <h2 class="col-heading">Forty-nine workflows.<br/><em>One infrastructure.</em></h2>
+      </div>
+      <p class="col-note">Every workflow ships as a portable <code>SKILL.md</code> + scripts bundle priced $4.99–$999. Click any card for its full 13-section product page, or add straight to your sidebar bag.</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="pill-row" id="catPills"></div>
+      <div class="search-sort">
+        <input type="search" id="wfSearch" class="col-input" placeholder="Search 49 workflows, tools, or tasks..." />
+        <select id="wfSort" class="col-select" aria-label="Sort workflows">
+          <option value="featured">Sort: Featured</option>
+          <option value="price_asc">Price: $4.99 → $999</option>
+          <option value="price_desc">Price: $999 → $4.99</option>
+          <option value="name">Name: A → Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="wf-grid" id="wfGrid"></div>
+  </section>
+
+  <!-- 4. DARK EDITORIAL SCROLLING TICKER -->
+  <div class="editorial-ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- 5. VALMOND-STYLE LUXURY FOOTER -->
+  <footer class="valmond-footer">
+    <div class="vf-top">
+      <div>
+        <div class="vf-list-k">THE PRIVATE DROP LIST</div>
+        <div class="vf-list-title">First access to every<br/>new AI workflow drop.</div>
+        <form class="vf-email-row" id="dropForm">
+          <input type="email" id="dropEmail" required placeholder="Work email address" />
+          <button type="submit" id="dropBtn">JOIN</button>
+        </form>
+      </div>
+      <div class="vf-col">
+        <h4>MARKETPLACE</h4>
+        <ul>
+          <li><a href="#collection">All 49 Workflows</a></li>
+          <li><a href="#membership">All-Access ($199/mo)</a></li>
+          <li><a href="../">3D Cloud Homepage</a></li>
+          <li><a href="../explainers.html">3D Video Explainers</a></li>
+        </ul>
+      </div>
+      <div class="vf-col">
+        <h4>COMPATIBLE WITH</h4>
+        <ul>
+          <li>Claude Code</li>
+          <li>Google Antigravity</li>
+          <li>Cursor &amp; Windsurf</li>
+          <li>Codex &amp; OpenClaw</li>
+        </ul>
+      </div>
+      <div class="vf-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:darien@implemento.ai">darien@implemento.ai</a></li>
+          <li><a href="../funnel/">Custom DFY Services</a></li>
+          <li><a href="https://cal.com/implementoai/freevideocall" target="_blank" rel="noopener">Book Strategy Call ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="max-width:1320px;margin:0 auto 14px;text-align:center;">
+      <img src="../assets/implemento-logo-banner.png" alt="implemento.ai — Build Smarter. Ship Faster. AI Workflow Infrastructure" style="max-width:340px;width:100%;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.14);" />
+    </div>
+    <div class="vf-giant-mark">IMPLEMENTO</div>
+
+    <div class="vf-bottom">
+      <span>© 2026 IMPLEMENTO.AI</span>
+      <span>AI WORKFLOW INFRASTRUCTURE · 49 SKILLS</span>
+      <a href="#runwayHero">BACK TO THE RUNWAY ↑</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { WORKFLOW_CATALOG, WORKFLOW_CATEGORIES, MEMBERSHIP_OFFER } from "../js/workflows-catalog.js";
+    import { getMarketplaceCart } from "../js/marketplace-cart.js";
+    import { BOOKING_CONFIG } from "../js/booking-config.js";
+
+    const cart = getMarketplaceCart({ basePath: ".." });
+
+    document.getElementById("mbCatalogVal").textContent = MEMBERSHIP_OFFER.catalogValueDisplay;
+    document.getElementById("navBagBtn").addEventListener("click", () => cart.open());
+    document.getElementById("addMembershipBtn").addEventListener("click", () => cart.addMembership());
+
+    // Sticky nav color switch on scroll
+    const navEl = document.getElementById("runwayNav");
+    window.addEventListener("scroll", () => {
+      navEl.classList.toggle("scrolled", window.scrollY > window.innerHeight * 0.72);
+    }, { passive: true });
+
+    // 1. Hero Runway Showcase (9 flagship workflows)
+    const RUNWAY = WORKFLOW_CATALOG.filter((w) => w.featuredOnRunway);
+    let rwIdx = 0;
+    let rwPaused = false;
+    let rwTimer = null;
+
+    const rwHero = document.getElementById("runwayHero");
+    const rwWord = document.getElementById("rwWord");
+    const rwFileSpec = document.getElementById("rwFileSpec");
+    const rwPricePill = document.getElementById("rwPricePill");
+    const rwSteps = document.getElementById("rwSteps");
+    const rwPrompt = document.getElementById("rwPrompt");
+    const rwKicker = document.getElementById("rwKicker");
+    const rwTitle = document.getElementById("rwTitle");
+    const rwDesc = document.getElementById("rwDesc");
+    const rwInspectLink = document.getElementById("rwInspectLink");
+    const rwAddBtn = document.getElementById("rwAddBtn");
+    const rwCounter = document.getElementById("rwCounter");
+    const rwBars = document.getElementById("rwBars");
+
+    rwBars.innerHTML = RUNWAY.map((_, i) => `<div class="rr-bar" data-ri="${i}"></div>`).join("");
+    rwBars.querySelectorAll(".rr-bar").forEach((b) => {
+      b.addEventListener("click", () => {
+        rwIdx = Number(b.dataset.ri);
+        renderRunway();
+        resetTimer();
+      });
+    });
+
+    function renderRunway() {
+      const wf = RUNWAY[rwIdx];
+      rwHero.style.background = wf.bgGradient;
+      rwWord.textContent = wf.backdropWord;
+      rwWord.style.color = wf.wordColor;
+      rwFileSpec.textContent = `SKILL.MD · ${wf.fileCount} ${wf.fileCount === 1 ? "FILE" : "FILES"} · ${wf.packageSizeKb} KB`;
+      rwPricePill.textContent = wf.priceDisplay;
+      rwSteps.innerHTML = wf.processSteps.map((st, idx) => `
+        <div class="rc-step">
+          <span class="rc-step-num" style="color:${wf.accent};">0${idx + 1}</span>
+          <span>${st}</span>
+        </div>`).join("");
+      rwPrompt.textContent = `> ${wf.agentPrompt}`;
+      rwKicker.textContent = `${wf.categoryLabel.toUpperCase()} — LOOK ${String(rwIdx + 1).padStart(2, "0")}`;
+      rwTitle.textContent = wf.title;
+      rwDesc.textContent = wf.summary;
+      rwInspectLink.href = `../workflows/${wf.slug}/`;
+      rwAddBtn.textContent = `ADD TO BAG — ${wf.priceDisplay}`;
+      rwAddBtn.onclick = () => cart.addWorkflow(wf.slug);
+      rwCounter.innerHTML = `${String(rwIdx + 1).padStart(2, "0")} <span>/ ${String(RUNWAY.length).padStart(2, "0")}</span>`;
+      rwBars.querySelectorAll(".rr-bar").forEach((b, i) => b.classList.toggle("active", i === rwIdx));
+    }
+
+    function resetTimer() {
+      clearInterval(rwTimer);
+      if (!rwPaused) {
+        rwTimer = setInterval(() => {
+          rwIdx = (rwIdx + 1) % RUNWAY.length;
+          renderRunway();
+        }, 5600);
+      }
+    }
+
+    document.getElementById("rwPrev").addEventListener("click", () => { rwIdx = (rwIdx - 1 + RUNWAY.length) % RUNWAY.length; renderRunway(); resetTimer(); });
+    document.getElementById("rwNext").addEventListener("click", () => { rwIdx = (rwIdx + 1) % RUNWAY.length; renderRunway(); resetTimer(); });
+    document.getElementById("rwPause").addEventListener("click", (e) => {
+      rwPaused = !rwPaused;
+      e.currentTarget.textContent = rwPaused ? "▶" : "❚❚";
+      resetTimer();
+    });
+    renderRunway();
+    resetTimer();
+
+    // 2. Collection Grid + Filter + Search + Sort
+    let activeCat = "all";
+    const pillsWrap = document.getElementById("catPills");
+    const gridEl = document.getElementById("wfGrid");
+    const searchEl = document.getElementById("wfSearch");
+    const sortEl = document.getElementById("wfSort");
+
+    function setCategory(cat) {
+      activeCat = cat;
+      renderPills();
+      renderGrid();
+      document.querySelectorAll("[data-nav-cat]").forEach((b) => b.classList.toggle("active", b.dataset.navCat === cat));
+    }
+
+    document.querySelectorAll("[data-nav-cat]").forEach((b) => {
+      b.addEventListener("click", () => {
+        setCategory(b.dataset.navCat);
+        document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+    document.getElementById("navSearchBtn").addEventListener("click", () => {
+      document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => searchEl.focus(), 400);
+    });
+
+    function renderPills() {
+      pillsWrap.innerHTML = WORKFLOW_CATEGORIES.map((c) => {
+        const cnt = c.id === "all" ? WORKFLOW_CATALOG.length : WORKFLOW_CATALOG.filter((w) => w.category === c.id).length;
+        return `<button type="button" class="cat-pill ${c.id === activeCat ? "active" : ""}" data-cat="${c.id}">${c.label} (${cnt})</button>`;
+      }).join("");
+      pillsWrap.querySelectorAll(".cat-pill").forEach((b) => {
+        b.addEventListener("click", () => setCategory(b.dataset.cat));
+      });
+    }
+
+    function renderGrid() {
+      const q = searchEl.value.trim().toLowerCase();
+      let list = WORKFLOW_CATALOG.filter((w) => {
+        if (activeCat !== "all" && w.category !== activeCat) return false;
+        if (!q) return true;
+        return (
+          w.title.toLowerCase().includes(q) ||
+          w.tagline.toLowerCase().includes(q) ||
+          w.summary.toLowerCase().includes(q) ||
+          w.categoryLabel.toLowerCase().includes(q) ||
+          w.slug.toLowerCase().includes(q)
+        );
+      });
+
+      const sortMode = sortEl.value;
+      if (sortMode === "price_asc") list = [...list].sort((a, b) => a.price - b.price);
+      else if (sortMode === "price_desc") list = [...list].sort((a, b) => b.price - a.price);
+      else if (sortMode === "name") list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+
+      if (!list.length) {
+        gridEl.innerHTML = `<div style="grid-column:1/-1;padding:48px;text-align:center;border:1px solid var(--border);background:var(--paper);color:var(--muted);">No AI workflows matched "${q}".</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = list.map((w) => `
+        <article class="wf-card">
+          <a class="wf-poster" href="../workflows/${w.slug}/" style="background:${w.bgGradient};">
+            <div class="wf-poster-num">
+              <span>${w.num}</span>
+              <span class="wf-poster-price">${w.priceDisplay}</span>
+            </div>
+            <div class="wf-poster-word" style="color:${w.wordColor};">${w.backdropWord}</div>
+            <div class="wf-poster-glass">
+              ${w.processSteps.map((st, idx) => `
+                <div class="wf-pg-step">
+                  <span class="wf-pg-n" style="color:${w.accent};">0${idx + 1}</span>
+                  <span>${st}</span>
+                </div>`).join("")}
+            </div>
+            <div class="wf-poster-foot">
+              <span>SKILL.MD · ${w.fileCount} ${w.fileCount === 1 ? "FILE" : "FILES"}</span>
+              <span>ANY AI AGENT</span>
+            </div>
+          </a>
+          <div class="wf-meta-row">
+            <div>
+              <a class="wf-title" href="../workflows/${w.slug}/">${w.title}</a>
+              <div class="wf-sub">${w.categoryLabel} · ${w.priceDisplay}</div>
+            </div>
+            <div class="wf-actions">
+              <a class="wf-link-sm" href="../workflows/${w.slug}/">VIEW PRODUCT →</a>
+              <button type="button" class="wf-add-btn" data-add-slug="${w.slug}">+ ADD TO BAG</button>
+            </div>
+          </div>
+        </article>`).join("");
+
+      gridEl.querySelectorAll("[data-add-slug]").forEach((btn) => {
+        btn.addEventListener("click", () => cart.addWorkflow(btn.dataset.addSlug));
+      });
+    }
+
+    searchEl.addEventListener("input", renderGrid);
+    sortEl.addEventListener("change", renderGrid);
+    renderPills();
+    renderGrid();
+
+    // 3. Editorial Marquee Ticker
+    const tickerWords = WORKFLOW_CATALOG.slice(0, 14).map((w) => w.title);
+    document.getElementById("tickerTrack").innerHTML = [...tickerWords, ...tickerWords]
+      .map((t) => `<span>${t}</span>`)
+      .join("");
+
+    // 4. Private Drop List Form
+    document.getElementById("dropForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("dropEmail").value.trim();
+      const btn = document.getElementById("dropBtn");
+      if (BOOKING_CONFIG.FORMSUBMIT_ENDPOINT && email) {
+        fetch(BOOKING_CONFIG.FORMSUBMIT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ _subject: `✨ Marketplace Drop List Signup — ${email}`, _captcha: "false", Email: email }),
+        }).catch(() => {});
+      }
+      btn.textContent = "JOINED ✓";
+      document.getElementById("dropEmail").value = "";
+    });
+  </script>
+</body>
+</html>
