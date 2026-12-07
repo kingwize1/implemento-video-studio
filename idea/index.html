@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>I.D.E.A. — Implemento Design Execution Agent | implemento.ai</title>
+  <meta name="description" content="Execute ideas directly inside I.D.E.A. (Implemento Design Execution Agent) with instant access to the implemento.ai 49-workflow marketplace sidebar. Start with 1 free task." />
+  <link rel="icon" type="image/png" href="../assets/implemento-icon.png" />
+  <link rel="canonical" href="https://implemento.ai/idea/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/idea-workspace.css" />
+</head>
+<body>
+  <div class="idea-shell">
+    <!-- Workspace Top Bar -->
+    <header class="idea-topbar">
+      <div class="tb-left">
+        <button type="button" class="tb-btn" id="mobileSidebarBtn" style="display:none;" aria-label="Toggle Sidebar">☰</button>
+        <a href="../" class="tb-brand">
+          <img src="../assets/implemento-icon.png" alt="implemento.ai" />
+          <span>implemento.ai</span>
+        </a>
+        <span class="idea-pill">I.D.E.A.</span>
+        <span class="tb-sub">Implemento Design Execution Agent</span>
+      </div>
+
+      <nav class="tb-nav" aria-label="Platform Navigation">
+        <a href="../marketplace/">Marketplace (49)</a>
+        <a href="../how-it-works/">How It Works</a>
+        <a href="../blog/">Blog</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+
+      <div class="tb-right">
+        <span class="tier-chip" id="tierChip">Guest Preview · 1 Free Task Left</span>
+        <button type="button" class="tb-btn primary" id="accountBtn">Sign In / Register</button>
+      </div>
+    </header>
+
+    <!-- 3-Pane Full-Page Agent Workspace -->
+    <div class="idea-body">
+      <!-- Left Sidebar: Agent Task Bar & 49-Workflow Library -->
+      <aside class="sidebar" id="ideaSidebar" aria-label="I.D.E.A. Agent Task Bar">
+        <div class="sb-top">
+          <button type="button" class="new-task-btn" id="newTaskBtn">+ New Agent Task</button>
+          <div class="sb-tabs">
+            <button type="button" class="sb-tab active" data-tab="workflows">Workflows (49)</button>
+            <button type="button" class="sb-tab" data-tab="tasks">Tasks &amp; Steps</button>
+          </div>
+        </div>
+
+        <div class="sb-scroll" id="tabWorkflows">
+          <div class="sb-section-head">
+            <span>WORKFLOW SIDEBAR</span>
+            <span id="wfCountLabel">0 / 49 UNLOCKED</span>
+          </div>
+          <input type="search" class="wf-search" id="wfSearch" placeholder="Search 49 workflows..." />
+          <div id="wfList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div class="sb-scroll" id="tabTasks" style="display:none;">
+          <div class="sb-section-head"><span>LIVE EXECUTION STEPS</span></div>
+          <div class="step-track" id="stepTrack"></div>
+          <div class="sb-section-head" style="margin-top:10px;"><span>TASK HISTORY</span></div>
+          <div id="taskHistoryList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </aside>
+
+      <!-- Center: I.D.E.A. Execution Console -->
+      <main class="chat-pane">
+        <div class="chat-feed" id="chatFeed">
+          <div class="welcome-box" id="welcomeBox">
+            <img class="welcome-logo" src="../assets/implemento-icon.png" alt="I.D.E.A." />
+            <h1>Meet <em>I.D.E.A.</em> — Implemento Design Execution Agent</h1>
+            <p>
+              Describe what you want to build, launch, analyze, or automate. Attach unlocked Implemento workflows directly from the side task bar — or run your first task completely free right now.
+            </p>
+            <div class="starter-grid">
+              <div class="starter-card" data-prompt="Design a 13-section high-converting product page architecture for my SaaS workflow launch with comparison table and FAQ.">
+                <div class="sc-tag">PRODUCT WEB · CONVERSION</div>
+                <div class="sc-title">Build a 13-Section Product Page</div>
+                <div class="sc-desc">Generate complete above-fold proof, offer stack &amp; objection handling blueprint.</div>
+              </div>
+              <div class="starter-card" data-prompt="Create an SEO, AEO, and GEO content strategy with Quick Answer blocks and competitor gap targets for an AI automation agency.">
+                <div class="sc-tag">GROWTH · SEO + AEO + GEO</div>
+                <div class="sc-title">Architect an AI-Cited Blog Engine</div>
+                <div class="sc-desc">Build structured articles engineered for ChatGPT, Perplexity &amp; Google AI Overviews.</div>
+              </div>
+              <div class="starter-card" data-prompt="Plan a production ClickHouse MergeTree schema and leak-proof MLflow training pipeline for real-time SaaS product telemetry.">
+                <div class="sc-tag">DATA &amp; ML INFRA</div>
+                <div class="sc-title">Design ClickHouse + ML Pipeline</div>
+                <div class="sc-desc">Sub-100ms analytics architecture with automated schema validation gates.</div>
+              </div>
+              <div class="starter-card" data-prompt="Map a 6-scene 1080p 3D product explainer script and automated video production workflow for our flagship software launch.">
+                <div class="sc-tag">VIDEO AI · 3D EXPLAINERS</div>
+                <div class="sc-title">Script a 1080p 3D Product Video</div>
+                <div class="sc-desc">Turn any live URL into a conversion-focused 3D explainer blueprint in minutes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer-inner">
+            <div class="attached-strip" id="attachedStrip"></div>
+            <div class="composer-row">
+              <textarea id="promptInput" class="composer-input" rows="2" placeholder="Ask I.D.E.A. to plan, build, or execute a workflow task..."></textarea>
+              <button type="button" class="send-btn" id="sendBtn">Run Task ↗</button>
+            </div>
+            <div class="composer-foot">
+              <span>Enter to execute · Shift+Enter for new line</span>
+              <span>I.D.E.A. · Implemento Design Execution Agent</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right: Live Artifact Inspector -->
+      <aside class="inspector" aria-label="Artifact Inspector">
+        <div class="insp-head">
+          <span class="insp-title">ARTIFACT INSPECTOR</span>
+          <a href="../marketplace/" style="font-size:11.5px;color:#94A3B8;">Marketplace ↗</a>
+        </div>
+        <div class="insp-body" id="inspBody"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- UNCLOSABLE SMART FUNNEL PAYWALL POPUP -->
+  <div class="paywall-overlay" id="paywallOverlay" role="dialog" aria-modal="true" aria-label="I.D.E.A. Access Funnel">
+    <div class="paywall-box" id="paywallInner"></div>
+  </div>
+
+  <!-- MEMBER SIGN IN / REGISTRATION MODAL -->
+  <div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-label="Sign In or Register">
+    <div class="auth-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="font-family:var(--serif);font-size:32px;font-weight:400;">Member Access</h2>
+        <button type="button" class="pw-login-link" id="authCloseBtn">✕ Close</button>
+      </div>
+      <p style="font-size:13.5px;color:#94A3B8;line-height:1.55;margin-bottom:18px;">
+        Sign in with your Implemento account. Active <strong>$199/mo All-Access Members</strong> receive I.D.E.A. completely FREE with all 49 workflows unlocked and zero paywalls.
+      </p>
+      <form class="pw-form" id="authForm">
+        <input class="pw-input" id="authName" type="text" placeholder="Full Name" required />
+        <input class="pw-input" id="authEmail" type="email" placeholder="Account Email" required />
+        <label style="font-size:12px;color:#94A3B8;margin-top:4px;">Active Subscription Tier</label>
+        <select class="pw-input" id="authTierSelect" style="background:#161C2B;">
+          <option value="all199">$199/mo All-Access Membership (I.D.E.A. FREE + All 49 Workflows)</option>
+          <option value="expert99">$99/mo Expert Tier (I.D.E.A. + 15 Workflows Unlocked)</option>
+          <option value="starter19">$19/mo Starter Tier (I.D.E.A. + 3 Lowest-Priced Workflows)</option>
+          <option value="trial1">$1 7-Day Trial (I.D.E.A. Access · A La Carte Workflows)</option>
+        </select>
+        <button type="submit" class="pw-cta" style="margin-top:6px;">Sign In &amp; Unlock Workspace →</button>
+        <button type="button" class="tc-sub-btn" id="authLogoutBtn">Sign Out (Return to Guest Preview)</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Show mobile sidebar toggle button on small screens
+    if (window.matchMedia("(max-width: 780px)").matches) {
+      document.getElementById("mobileSidebarBtn").style.display = "inline-flex";
+    }
+  </script>
+  <script type="module" src="../js/idea-agent.js"></script>
+</body>
+</html>

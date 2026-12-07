@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>How It Works — implemento.ai | AI Workflow Infrastructure & I.D.E.A.</title>
+  <meta name="description" content="Learn how implemento.ai turns 49 portable AI workflow skills and I.D.E.A. (Implemento Design Execution Agent) into repeatable business outcomes in minutes." />
+  <link rel="icon" type="image/png" href="../assets/implemento-icon.png" />
+  <link rel="canonical" href="https://implemento.ai/how-it-works/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F5F2EB;
+      --paper: #FAF7F1;
+      --ink: #171614;
+      --muted: #666057;
+      --border: #E0D9CD;
+      --navy: #0B1220;
+      --accent: #2563EB;
+      --cyan: #0EA5E9;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--cream); color: var(--ink); font-family: var(--sans); scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { background: var(--cream); overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Shared Editorial Top Header + Dropdown Menu */
+    .site-header {
+      position: sticky; top: 0; z-index: 80;
+      height: 68px; padding: 0 28px;
+      background: rgba(245, 242, 235, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sh-left { display: flex; align-items: center; gap: 26px; }
+    .sh-brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--serif); font-size: 27px; letter-spacing: -0.02em; }
+    .sh-brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
+    .sh-nav { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .sh-nav a:hover, .sh-nav a.active { color: var(--ink); }
+    .sh-right { display: flex; align-items: center; gap: 12px; position: relative; }
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--paper);
+      color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .menu-btn:hover { border-color: var(--ink); }
+    .dropdown-panel {
+      position: absolute; top: 48px; right: 0; width: 256px;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 22px 60px rgba(23, 22, 20, 0.16);
+      padding: 8px; display: none; flex-direction: column; gap: 2px; z-index: 120;
+    }
+    .dropdown-panel.open { display: flex; }
+    .dp-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); padding: 8px 12px 4px; }
+    .dp-link { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+    .dp-link:hover { background: var(--cream); }
+    .dp-divider { height: 1px; background: var(--border); margin: 6px 8px; }
+    .cta-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px; border-radius: 999px;
+      background: var(--ink); color: #FFFFFF;
+      font-size: 13px; font-weight: 600; transition: transform 0.15s ease;
+    }
+    .cta-pill:hover { transform: translateY(-1px); }
+
+    .container { width: min(1140px, 92vw); margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      padding: 86px 0 64px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--paper); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(44px, 6.2vw, 76px);
+      line-height: 0.98; letter-spacing: -0.025em; font-weight: 400;
+      max-width: 900px; margin: 0 auto 20px;
+    }
+    h1 em { font-style: italic; color: #1E40AF; }
+    .hero-sub {
+      font-size: 17.5px; line-height: 1.6; color: var(--muted);
+      max-width: 680px; margin: 0 auto 32px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn-primary {
+      padding: 13px 24px; border-radius: 999px; background: var(--ink); color: #FFFFFF;
+      font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary {
+      padding: 13px 24px; border-radius: 999px; background: var(--paper); color: var(--ink);
+      border: 1px solid var(--border); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-1px); }
+
+    section.band { padding: 76px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { max-width: 720px; margin-bottom: 42px; }
+    .sec-tag { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .sec-title { font-family: var(--serif); font-size: clamp(34px, 4.4vw, 52px); line-height: 1.04; font-weight: 400; margin-bottom: 14px; }
+    .sec-desc { font-size: 16px; line-height: 1.65; color: var(--muted); }
+
+    /* 3 Deep Benefits Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 20px;
+      padding: 30px 26px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .card-num { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; }
+    .card h3 { font-family: var(--serif); font-size: 30px; line-height: 1.1; font-weight: 400; }
+    .card p { font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+    .card-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .card-bullets li { font-size: 13.5px; color: var(--ink); display: flex; gap: 8px; line-height: 1.45; }
+    .card-bullets li::before { content: "✓"; color: #059669; font-weight: 700; }
+
+    /* 3 Core Features Showcase (Dark Architectural Cards) */
+    .feat-stack { display: flex; flex-direction: column; gap: 22px; }
+    .feat-row {
+      background: var(--navy); color: #F8FAFC; border-radius: 24px;
+      padding: 38px 36px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 24px 60px rgba(11, 18, 32, 0.16);
+    }
+    .feat-badge {
+      display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #38BDF8; padding: 5px 11px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); margin-bottom: 14px;
+    }
+    .feat-row h3 { font-family: var(--serif); font-size: 38px; line-height: 1.06; font-weight: 400; margin-bottom: 14px; color: #FFFFFF; }
+    .feat-row p { font-size: 15px; line-height: 1.68; color: #CBD5E1; margin-bottom: 18px; }
+    .feat-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: #7DD3FC; }
+    .feat-link:hover { text-decoration: underline; }
+    .feat-visual {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px; padding: 22px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: #E2E8F0;
+    }
+    .fv-line { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .fv-line:last-child { border-bottom: none; }
+    .fv-ok { color: #34D399; font-weight: 600; }
+
+    /* Step-by-Step Architecture */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step-box {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px; padding: 26px 22px;
+    }
+    .step-circle {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #FFFFFF;
+      display: grid; place-items: center; font-family: var(--mono); font-size: 13px; font-weight: 700; margin-bottom: 16px;
+    }
+    .step-box h4 { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; }
+    .step-box p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+    /* FAQ Accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+    details.faq-item {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px;
+    }
+    details.faq-item[open] { background: #FFFFFF; border-color: #C7BFA9; }
+    details.faq-item summary {
+      font-size: 16.5px; font-weight: 600; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--muted); }
+    details.faq-item[open] summary::after { content: "−"; color: var(--ink); }
+    .faq-body { margin-top: 12px; font-size: 14.5px; line-height: 1.7; color: var(--muted); }
+
+    /* Footer */
+    footer.site-footer {
+      padding: 44px 0 56px; font-size: 13.5px; color: var(--muted);
+    }
+    .ft-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+    .ft-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .ft-links a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 920px) {
+      .sh-nav { display: none; }
+      .site-header { padding: 0 14px; }
+      .sh-brand { font-size: 22px; }
+      .menu-btn, .cta-pill { white-space: nowrap; padding: 7px 12px; font-size: 12px; }
+      .grid-3, .steps-grid, .feat-row { grid-template-columns: 1fr; }
+      .feat-row { padding: 26px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="sh-left">
+      <a href="../" class="sh-brand">
+        <img src="../assets/implemento-icon.png" alt="implemento.ai logo" />
+        <span>implemento.ai.</span>
+      </a>
+      <nav class="sh-nav" aria-label="Primary">
+        <a href="../marketplace/">Marketplace (49)</a>
+        <a href="../idea/">I.D.E.A. Agent</a>
+        <a href="./" class="active">How It Works</a>
+        <a href="../blog/">Blog &amp; 3D Videos</a>
+      </nav>
+    </div>
+    <div class="sh-right">
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false">Menu ▾</button>
+      <div class="dropdown-panel" id="menuPanel" role="menu">
+        <div class="dp-label">Platform</div>
+        <a class="dp-link" href="../">Home <span>↗</span></a>
+        <a class="dp-link" href="../marketplace/">Workflow Marketplace (49) <span>↗</span></a>
+        <a class="dp-link" href="../idea/">I.D.E.A. Execution Agent <span>NEW</span></a>
+        <a class="dp-link" href="./">How It Works <span>·</span></a>
+        <a class="dp-link" href="../blog/">Blog &amp; 3D Videos <span>↗</span></a>
+        <a class="dp-link" href="../explainers.html">3D Product Explainers <span>↗</span></a>
+        <div class="dp-divider"></div>
+        <div class="dp-label">Legal</div>
+        <a class="dp-link" href="../terms/">Terms &amp; Conditions <span>↗</span></a>
+        <a class="dp-link" href="../privacy/">Privacy Policy <span>↗</span></a>
+      </div>
+      <a href="../idea/" class="cta-pill">Launch I.D.E.A. ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="kicker">HOW IMPLEMENTO.AI WORKS</div>
+        <h1>From Raw Idea to <em>Shipped Infrastructure</em> in Minutes.</h1>
+        <p class="hero-sub">
+          implemento.ai pairs a curated library of 49 production-tested AI workflow packages with I.D.E.A. (Implemento Design Execution Agent) so solo founders, agencies, and engineering teams stop rebuilding prompts from scratch and ship repeatable deliverables on demand.
+        </p>
+        <div class="hero-actions">
+          <a href="../idea/" class="btn-primary">Try I.D.E.A. (1 Free Task) ↗</a>
+          <a href="../marketplace/" class="btn-secondary">Explore All 49 Workflows</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 CORE BENEFITS (Deep Expansion of Homepage 3 Outcome Subcategories) -->
+    <section class="band" id="benefits">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">01 · THREE CORE OUTCOME BENEFITS</div>
+          <h2 class="sec-title">Why operators switch from ad-hoc chat prompts to workflow infrastructure</h2>
+          <p class="sec-desc">
+            Every workflow inside implemento.ai is engineered around three measurable outcomes that turn AI from a novelty chat window into reliable production capacity.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-num">BENEFIT 01 · VELOCITY</div>
+            <h3>Ship 10x Faster Without Prompt Chaos</h3>
+            <p>
+              Writing one-off prompts in a blank chat box burns hours on trial-and-error and still yields inconsistent formats. Every Implemento skill ships with deterministic step sequences, edge-case rules, and built-in verification gates so work finishes right on the first run.
+            </p>
+            <ul class="card-bullets">
+              <li>Eliminate 10+ hours of weekly prompt engineering per operator</li>
+              <li>Repeatable outputs across code, 3D video, SEO, scraping &amp; finance</li>
+              <li>Structured QA checklists prevent silent regressions before shipping</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-num">BENEFIT 02 · EXECUTION</div>
+            <h3>Run Directly in I.D.E.A. or Any AI Agent</h3>
+            <p>
+              Never get trapped inside a closed SaaS silo. Every workflow package follows an open, portable format that drops directly into your local coding agent OR executes right inside your browser through I.D.E.A. (Implemento Design Execution Agent) with zero CLI configuration.
+            </p>
+            <ul class="card-bullets">
+              <li>One-click workflow attachment inside the I.D.E.A. side task bar</li>
+              <li>Full local portability for terminal, IDE, and MCP-compatible agents</li>
+              <li>Zero vendor lock-in: keep your scripts, prompts, and generated assets</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-num">BENEFIT 03 · ECONOMICS</div>
+            <h3>Own Your Stack &amp; Replace Bloated SaaS Bills</h3>
+            <p>
+              Companies routinely spend $3,000 to $15,000 a month on fragmented agencies, single-purpose SaaS seats, and brittle glue code. Purchase individual workflows starting at $4.99 once, or unlock the entire 49-skill library plus I.D.E.A. for one flat monthly membership.
+            </p>
+            <ul class="card-bullets">
+              <li>A la carte pricing from $4.99 to $999 for targeted needs</li>
+              <li>$199/mo All-Access unlocks $11,643+ in skills plus I.D.E.A. FREE</li>
+              <li>Instant ROI on the first landing page, audit, model, or 3D video shipped</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 CORE PLATFORM FEATURES -->
+    <section class="band" id="features">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">02 · THREE PLATFORM FEATURES</div>
+          <h2 class="sec-title">Built as one cohesive execution engine</h2>
+          <p class="sec-desc">
+            Whether you want to download modular skills into your own repository or run tasks straight in the browser, three core pillars power the entire platform.
+          </p>
+        </div>
+
+        <div class="feat-stack">
+          <div class="feat-row">
+            <div>
+              <span class="feat-badge">FEATURE 01 · WORKFLOW MARKETPLACE</span>
+              <h3>49 Battle-Tested AI Infrastructure Workflows</h3>
+              <p>
+                Browse six specialized domains: Agents &amp; Orchestration, Video &amp; Creative AI, Data &amp; ML Cloud Infra, Engineering &amp; Product Web, and SEO, Content &amp; Finance. Each workflow includes structured `SKILL.md` playbooks, helper scripts, schema validators, and ready-to-run agent prompts.
+              </p>
+              <a class="feat-link" href="../marketplace/">Explore the 49-Workflow Marketplace ↗</a>
+            </div>
+            <div class="feat-visual">
+              <div class="fv-line"><span>Catalog Depth</span><span class="fv-ok">49 Verified Skills</span></div>
+              <div class="fv-line"><span>Individual Pricing</span><span>$4.99 – $999 one-time</span></div>
+              <div class="fv-line"><span>Total Standalone Value</span><span>$11,643+</span></div>
+              <div class="fv-line"><span>Included Assets</span><span>SKILL.md + Scripts + Refs</span></div>
+              <div class="fv-line"><span>All-Access Pass</span><span class="fv-ok">$199/mo Unlimited</span></div>
+            </div>
+          </div>
+
+          <div class="feat-row">
+            <div>
+              <span class="feat-badge">FEATURE 02 · I.D.E.A. WORKSPACE</span>
+              <h3>I.D.E.A. — Implemento Design Execution Agent</h3>
+              <p>
+                Launch a dedicated full-screen execution agent that already understands the entire implemento.ai catalog. Attach any unlocked workflow straight from your side task bar into the active conversation, watch live step-by-step execution traces, and inspect finished artifacts immediately.
+              </p>
+              <a class="feat-link" href="../idea/">Open I.D.E.A. &amp; Run 1 Free Task ↗</a>
+            </div>
+            <div class="feat-visual">
+              <div class="fv-line"><span>Guest Experience</span><span class="fv-ok">1 Free Task Execution</span></div>
+              <div class="fv-line"><span>7-Day Trial</span><span>$1 (then $19/mo + 3 Skills)</span></div>
+              <div class="fv-line"><span>Expert Tier</span><span>$99/mo + 15 Workflows</span></div>
+              <div class="fv-line"><span>All-Access Members</span><span class="fv-ok">I.D.E.A. FREE + All 49</span></div>
+              <div class="fv-line"><span>Setup Required</span><span class="fv-ok">0 Minutes (Browser-Ready)</span></div>
+            </div>
+          </div>
+
+          <div class="feat-row">
+            <div>
+              <span class="feat-badge">FEATURE 03 · UNIVERSAL PORTABILITY &amp; 3D MEDIA</span>
+              <h3>Drop Into Any Agent + Automated 3D Video Pipelines</h3>
+              <p>
+                Every package you unlock works seamlessly inside I.D.E.A. and exports cleanly for local AI coding agents, automation orchestrators like n8n, and CI pipelines. Plus, our signature 3D Explainer Video workflows convert live product URLs into broadcast 1080p 30fps MP4s in hours instead of agency months.
+              </p>
+              <a class="feat-link" href="../blog/">Watch 3D Briefings &amp; Read Playbooks ↗</a>
+            </div>
+            <div class="feat-visual">
+              <div class="fv-line"><span>Open Package Format</span><span class="fv-ok">Standard Markdown + Code</span></div>
+              <div class="fv-line"><span>3D Video Output</span><span>1080p 30fps · -14 LUFS</span></div>
+              <div class="fv-line"><span>Multi-Agent Parallelism</span><span>Supported Native</span></div>
+              <div class="fv-line"><span>Future Workflow Drops</span><span class="fv-ok">Included in All-Access</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERALL HOW THE PLATFORM WORKS -->
+    <section class="band" id="workflow">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">03 · STEP-BY-STEP FLOW</div>
+          <h2 class="sec-title">How implemento.ai works from first click to production</h2>
+          <p class="sec-desc">
+            Start in under sixty seconds with zero local installation, then scale your workflow library as your projects grow.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-circle">01</div>
+            <h4>Pick a Goal or Open I.D.E.A.</h4>
+            <p>Browse the 49-workflow Marketplace by outcome, or open I.D.E.A. right away and run your first task completely free.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-circle">02</div>
+            <h4>Choose Your Access Tier</h4>
+            <p>Buy individual workflows a la carte ($4.99–$999), start the $1 7-day I.D.E.A. trial ($19/mo after with 3 core skills), upgrade to $99/mo Expert (15 skills), or unlock all 49 + I.D.E.A. free at $199/mo.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-circle">03</div>
+            <h4>Attach Skills &amp; Execute</h4>
+            <p>Click any unlocked workflow in the I.D.E.A. side task bar to inject it into your chat, or drop the downloaded ZIP directly into your preferred AI agent.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-circle">04</div>
+            <h4>Review &amp; Ship Artifacts</h4>
+            <p>Inspect live execution steps, download production-ready code, financial models, SEO articles, landing pages, or 3D videos, and deploy immediately.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band" id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-tag">04 · FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="sec-title">Everything you need to know before starting</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What exactly is an AI workflow skill on implemento.ai?</summary>
+            <div class="faq-body">
+              Each workflow is a complete, structured execution package containing a strict operational specification (`SKILL.md`), step-by-step decision trees, verification checklists, reference templates, and helper scripts. Instead of guessing prompts, your agent follows an engineered pipeline from raw input to finished deliverable.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does I.D.E.A. (Implemento Design Execution Agent) pricing and trial access work?</summary>
+            <div class="faq-body">
+              Every new visitor can run 1 full task inside I.D.E.A. completely free. After your first task, you can activate a 7-day $1 trial for I.D.E.A. (individual workflows remain purchasable a la carte during the trial). Once your $19/month Starter subscription activates—or if you pay $19/mo before the trial ends—3 of our lowest-priced core workflows automatically unlock in your I.D.E.A. sidebar. Upgrading to the $99/month Expert tier unlocks 15 workflows inside I.D.E.A., and our $199/month All-Access Membership includes I.D.E.A. completely FREE with all 49 current workflows and every future workflow unlocked.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I get I.D.E.A. for free if I already have the $199/mo All-Access Membership?</summary>
+            <div class="faq-body">
+              Yes. Registered members on the $199/month All-Access Membership receive full, unrestricted access to I.D.E.A. at zero extra cost for as long as their subscription remains active, with zero paywall popups and all 49 workflows (plus all future drops) ready to inject directly from the side task bar.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I also use the workflows outside of I.D.E.A. in my own AI agent?</summary>
+            <div class="faq-body">
+              Absolutely. Every workflow you purchase individually or unlock via membership is portable and compatible with leading coding and automation agents including Claude Code, Cursor, Codex, Gemini CLI, and MCP-compatible runtimes.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I upgrade, downgrade, or cancel my subscription anytime?</summary>
+            <div class="faq-body">
+              Yes. There are no long-term lock-in contracts on monthly plans. You can upgrade from the $1 trial or $19/mo Starter tier to Expert ($99/mo) or All-Access ($199/mo) immediately, or cancel before your next billing renewal date. See our <a href="../terms/" style="text-decoration:underline;">Terms &amp; Conditions</a> for complete billing details.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do you also offer Done-For-You custom 3D explainer video production?</summary>
+            <div class="faq-body">
+              Yes. Alongside our self-serve workflow marketplace and I.D.E.A., teams can still commission custom Done-For-You 1080p 3D product explainers or book a live strategy call via our <a href="../explainers.html" style="text-decoration:underline;">3D Explainers studio</a> or <a href="../funnel/" style="text-decoration:underline;">custom order intake</a>.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container ft-inner">
+      <div>© 2026 implemento.ai — AI Workflow Infrastructure &amp; I.D.E.A.</div>
+      <div class="ft-links">
+        <a href="../marketplace/">Marketplace</a>
+        <a href="../idea/">I.D.E.A. Agent</a>
+        <a href="./">How It Works</a>
+        <a href="../blog/">Blog</a>
+        <a href="../terms/">Terms &amp; Conditions</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="mailto:darien@implemento.ai">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById("menuToggle");
+    const panel = document.getElementById("menuPanel");
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!panel.contains(e.target) && e.target !== btn) {
+        panel.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
+</body>
+</html>

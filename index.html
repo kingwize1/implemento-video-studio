@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>implemento.ai — AI Workflow Infrastructure Marketplace (49 Skills)</title>
-  <meta name="description" content="Build smarter. Ship faster. AI workflow infrastructure marketplace with 49 ready-to-run skills ($4.99–$999) you can drop into any AI agent — or unlock all 49 for $199/mo." />
-  <meta property="og:title" content="implemento.ai — AI Workflow Infrastructure Marketplace" />
-  <meta property="og:description" content="49 production-ready AI workflows ($4.99–$999) compatible with Claude Code, Antigravity, Cursor, Codex & any MCP agent — or $199/mo All-Access." />
+  <title>implemento.ai — Ship AI Outcomes 10x Faster | 49 Workflows &amp; I.D.E.A.</title>
+  <meta name="description" content="Turn raw ideas into shipped code, 3D video, SEO, and financial models in minutes. 49 ready-to-run AI workflows ($4.99–$999) + I.D.E.A. (Implemento Design Execution Agent)." />
+  <meta property="og:title" content="implemento.ai — AI Workflow Infrastructure &amp; I.D.E.A." />
+  <meta property="og:description" content="Ship 10x faster, execute inside I.D.E.A. or any AI agent, and own your automation stack. 49 production workflows ($4.99–$999) or $199/mo All-Access." />
   <meta property="og:url" content="https://implemento.ai/" />
   <meta property="og:image" content="https://implemento.ai/assets/implemento-logo-banner.png" />
   <link rel="icon" type="image/png" href="./assets/implemento-icon.png" />
@@ -148,6 +148,78 @@
       color: #141312;
       box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     }
+
+    /* Main Dropdown Menu (Preserves Exact Topbar Aesthetic) */
+    .menu-drop-wrap { position: relative; }
+    .menu-drop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(23, 22, 20, 0.22);
+      background: rgba(255, 255, 255, 0.55);
+      color: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .menu-drop-btn:hover { background: rgba(255, 255, 255, 0.85); }
+    .topbar.on-sky .menu-drop-btn, body.night .topbar .menu-drop-btn {
+      background: rgba(15, 23, 42, 0.42);
+      border-color: rgba(255, 255, 255, 0.36);
+      color: #FFFFFF;
+    }
+    .menu-drop-panel {
+      position: absolute;
+      top: 46px;
+      right: 0;
+      width: 268px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(250, 247, 241, 0.98);
+      border: 1px solid rgba(23, 22, 20, 0.14);
+      box-shadow: 0 24px 64px rgba(10, 14, 24, 0.28);
+      backdrop-filter: blur(16px);
+      color: #171614;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 120;
+    }
+    .menu-drop-panel.open { display: flex; }
+    .mdp-section {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #787166;
+      padding: 8px 12px 4px;
+    }
+    .mdp-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #171614;
+      transition: background-color 0.14s ease;
+    }
+    .mdp-item:hover { background: rgba(23, 22, 20, 0.06); }
+    .mdp-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #171614;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+    .mdp-div { height: 1px; background: rgba(23, 22, 20, 0.1); margin: 5px 8px; }
 
     /* Rounded Sky Frame (Expands to Fullscreen on Scroll!) */
     #sky-window {
@@ -749,9 +821,11 @@
         <nav class="nav-links" aria-label="Primary">
           <a href="./marketplace/">Marketplace (49)</a>
           <span class="nav-sep">/</span>
-          <a href="./marketplace/#membership">All-Access $199/mo</a>
+          <a href="./idea/">I.D.E.A. Agent</a>
           <span class="nav-sep">/</span>
-          <a href="./explainers.html">3D Explainers</a>
+          <a href="./how-it-works/">How It Works</a>
+          <span class="nav-sep">/</span>
+          <a href="./blog/">Blog</a>
         </nav>
       </div>
       <div class="nav-right">
@@ -760,7 +834,23 @@
           <span class="nav-sep">/</span>
           <button type="button" id="btnNight">Night</button>
         </div>
-        <a href="./marketplace/" class="sayhi-pill" id="navBookCall">Marketplace ↗</a>
+        <div class="menu-drop-wrap">
+          <button type="button" class="menu-drop-btn" id="homeMenuBtn" aria-expanded="false" aria-haspopup="true">Menu ▾</button>
+          <div class="menu-drop-panel" id="homeMenuPanel" role="menu">
+            <div class="mdp-section">Platform</div>
+            <a class="mdp-item" href="./marketplace/">Workflow Marketplace (49) <span>↗</span></a>
+            <a class="mdp-item" href="./idea/">I.D.E.A. Execution Agent <span class="mdp-badge">1 FREE</span></a>
+            <a class="mdp-item" href="./how-it-works/">How It Works <span>↗</span></a>
+            <a class="mdp-item" href="./blog/">Blog &amp; 3D Briefings <span>↗</span></a>
+            <a class="mdp-item" href="./explainers.html">3D Product Explainers <span>↗</span></a>
+            <a class="mdp-item" href="./marketplace/#membership">All-Access ($199/mo) <span>↗</span></a>
+            <div class="mdp-div"></div>
+            <div class="mdp-section">Legal</div>
+            <a class="mdp-item" href="./terms/">Terms &amp; Conditions <span>↗</span></a>
+            <a class="mdp-item" href="./privacy/">Privacy Policy <span>↗</span></a>
+          </div>
+        </div>
+        <a href="./idea/" class="sayhi-pill" id="navBookCall">Try I.D.E.A. ↗</a>
       </div>
     </header>
 
@@ -792,13 +882,14 @@
 
       <!-- Act 3 Closing Conversion Hero -->
       <div id="act3-hero">
-        <div class="act3-kicker">03 — AI WORKFLOW INFRASTRUCTURE MARKETPLACE · 49 SKILLS</div>
-        <h1 class="act3-title">Build Smarter.<br/><em>Ship Faster.</em></h1>
-        <p class="act3-sub">Drop production-tested AI workflows ($4.99–$999) straight into Claude Code, Antigravity, Cursor, Codex, or any MCP agent — or unlock all 49 workflows for $199/month.</p>
+        <div class="act3-kicker">03 — SHIP 10X FASTER · RUN IN I.D.E.A. OR ANY AGENT · OWN YOUR STACK</div>
+        <h1 class="act3-title">Turn Raw Ideas Into<br/><em>Shipped Production Outcomes.</em></h1>
+        <p class="act3-sub">Eliminate prompt guesswork, execute 49 battle-tested AI workflows directly inside I.D.E.A. or any coding agent, and replace bloated agencies with repeatable infrastructure you own.</p>
         <div class="act3-pills">
-          <a class="pill-white" href="./marketplace/" id="act3BookBtn">Browse All 49 Workflows ↗</a>
-          <a class="pill-glass" href="./marketplace/#membership">All-Access Membership ($199/mo) ↗</a>
-          <a class="pill-glass" href="./explainers.html">3D Video Explainers ↗</a>
+          <a class="pill-white" href="./idea/" id="act3IdeaBtn">Launch I.D.E.A. (1 Free Task) ↗</a>
+          <a class="pill-glass" href="./marketplace/" id="act3BookBtn">Browse 49 Workflows ↗</a>
+          <a class="pill-glass" href="./how-it-works/">How It Works ↗</a>
+          <a class="pill-glass" href="./blog/">Blog &amp; 3D Briefings ↗</a>
         </div>
       </div>
     </section>
@@ -806,20 +897,20 @@
     <!-- Act 1 Bottom Editorial Strip -->
     <footer id="act1-footer">
       <div class="hero-statement">
-        AI workflow infrastructure built to drop into any agent — <a class="u-explainer" href="./marketplace/">49 ready-to-run skills<sup>↗</sup></a> from $4.99, or <a class="u-web" href="./marketplace/#membership">$199/mo All-Access<sup>↗</sup></a>.
+        Turn ideas into shipped code, 3D media &amp; revenue in minutes — <a class="u-explainer" href="./marketplace/">49 AI workflows<sup>↗</sup></a> or run live in <a class="u-web" href="./idea/">I.D.E.A.<sup>↗</sup></a>.
       </div>
-      <div class="stats-strip">
+      <div class="stats-strip" aria-label="Three core platform benefits">
         <div class="stat-col">
-          <div class="stat-k">WORKFLOWS</div>
-          <div class="stat-v">49</div>
+          <div class="stat-k">01 · VELOCITY</div>
+          <div class="stat-v">10x Faster</div>
         </div>
         <div class="stat-col">
-          <div class="stat-k">FROM</div>
-          <div class="stat-v">$4.99</div>
+          <div class="stat-k">02 · EXECUTION</div>
+          <div class="stat-v">Any Agent</div>
         </div>
         <div class="stat-col">
-          <div class="stat-k">ALL-ACCESS</div>
-          <div class="stat-v">$199</div>
+          <div class="stat-k">03 · ECONOMICS</div>
+          <div class="stat-v">Own Stack</div>
         </div>
       </div>
     </footer>
@@ -1409,8 +1500,27 @@
     dirSearch.addEventListener("input", () => renderDir(dirSearch.value));
     document.getElementById("dirClose").addEventListener("click", () => dirModal.classList.remove("open"));
     dirModal.addEventListener("click", (e) => { if (e.target === dirModal) dirModal.classList.remove("open"); });
+    const homeMenuBtn = document.getElementById("homeMenuBtn");
+    const homeMenuPanel = document.getElementById("homeMenuPanel");
+    if (homeMenuBtn && homeMenuPanel) {
+      homeMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = homeMenuPanel.classList.toggle("open");
+        homeMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+      document.addEventListener("click", (e) => {
+        if (!homeMenuPanel.contains(e.target) && e.target !== homeMenuBtn) {
+          homeMenuPanel.classList.remove("open");
+          homeMenuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeVideoModal(); dirModal.classList.remove("open"); }
+      if (e.key === "Escape") {
+        closeVideoModal();
+        dirModal.classList.remove("open");
+        if (homeMenuPanel) homeMenuPanel.classList.remove("open");
+      }
     });
   </script>
 </body>
