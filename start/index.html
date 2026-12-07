@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Start With I.D.E.A. &amp; 49 AI Workflows — implemento.ai/start</title>
+  <meta name="description" content="Start your $1 7-day I.D.E.A. trial, unlock 15 workflows with Expert ($99/mo), or unlock all 49 workflows + I.D.E.A. FREE on All-Access ($199/mo)." />
+  <link rel="icon" type="image/png" href="../assets/implemento-icon.png" />
+  <link rel="canonical" href="https://implemento.ai/start/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060912;
+      --surface: #0D1322;
+      --card: rgba(15, 23, 42, 0.86);
+      --border: rgba(255, 255, 255, 0.11);
+      --emerald: #10B981;
+      --cyan: #38BDF8;
+      --blue: #2563EB;
+      --amber: #F59E0B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --serif: "Instrument Serif", Georgia, serif;
+      --display: "Montserrat", "Inter", sans-serif;
+      --sans: "Inter", -apple-system, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.14), transparent 42%),
+                  radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.14), transparent 44%),
+                  linear-gradient(180deg, #050811 0%, #090F1E 100%);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Strip (hidden cleanly when embedded inside /idea/ iframe via ?embed=1) */
+    .top-strip {
+      position: sticky; top: 0; z-index: 50;
+      height: 60px; padding: 0 26px;
+      background: rgba(6, 9, 18, 0.86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    body.is-embed .top-strip { display: none; }
+    .ts-brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--serif); font-size: 25px; }
+    .ts-brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .ts-links { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--muted); font-weight: 500; }
+    .ts-links a:hover { color: #FFFFFF; }
+
+    /* Progress Bar (LawyerLeadConnect / OpenFunnel signature top bar) */
+    .of-progress-track { height: 4px; width: 100%; background: rgba(255, 255, 255, 0.08); position: sticky; top: 60px; z-index: 45; }
+    body.is-embed .of-progress-track { top: 0; }
+    .of-progress-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--cyan)); width: 16%; transition: width 0.35s ease; }
+
+    /* Main Slide Stage */
+    .stage {
+      min-height: calc(100dvh - 64px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 30px 18px 46px;
+    }
+    body.is-embed .stage { min-height: 100dvh; padding: 20px 16px 30px; }
+    .slide-card {
+      width: min(940px, 100%);
+      background: var(--card);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 26px;
+      padding: 40px 42px;
+      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      animation: fadeUp 0.28s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 13px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #6EE7B7; font-family: var(--mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px;
+    }
+    h1.cover-h1 {
+      font-family: var(--display); font-size: clamp(28px, 4.1vw, 46px);
+      font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 18px;
+    }
+    .hl-underline {
+      color: #34D399;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+      text-decoration-color: rgba(52, 211, 153, 0.6);
+    }
+    .punchline {
+      font-size: 18px; font-weight: 700; color: #E0F2FE; margin-bottom: 12px; line-height: 1.45;
+    }
+    .subtext { font-size: 15px; color: var(--muted); line-height: 1.62; margin-bottom: 26px; max-width: 760px; }
+
+    /* Stats Row (LawyerLeadConnect Slide 2 Proof Pattern) */
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 26px; }
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 14px; text-align: center;
+    }
+    .st-val { font-family: var(--display); font-size: 30px; font-weight: 900; color: #34D399; margin-bottom: 4px; }
+    .st-lbl { font-size: 12px; color: #CBD5E1; line-height: 1.38; }
+
+    /* Choice Options */
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+    .choice-btn {
+      text-align: left; padding: 17px 18px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04); border: 1.5px solid var(--border);
+      color: #FFFFFF; cursor: pointer; display: flex; align-items: flex-start; gap: 13px;
+      transition: all 0.16s ease;
+    }
+    .choice-btn:hover, .choice-btn.selected {
+      border-color: var(--emerald); background: rgba(16, 185, 129, 0.12); transform: translateY(-2px);
+    }
+    .cb-key {
+      width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,0.09);
+      display: grid; place-items: center; font-family: var(--mono); font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+    }
+    .cb-title { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+    .cb-sub { font-size: 12.5px; color: var(--muted); line-height: 1.42; }
+
+    /* Primary & Nav Buttons */
+    .btn-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 8px; }
+    .cta-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 28px; border-radius: 12px; border: none;
+      background: linear-gradient(90deg, #10B981, #059669);
+      color: #FFFFFF; font-size: 15.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 14px 36px rgba(16, 185, 129, 0.34);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .cta-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-back {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-back:hover { color: #FFFFFF; border-color: rgba(255,255,255,0.3); }
+
+    /* Lead Form Inputs */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; color: #CBD5E1; }
+    .inp {
+      padding: 13px 14px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF; font-size: 14.5px; outline: none;
+    }
+    .inp:focus { border-color: var(--cyan); }
+
+    /* Simultaneous 3-Tier Offer + Instant Upsell Stack ($1 Trial + $99 Expert + $199 All-Access) */
+    .offers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .offer-card {
+      background: rgba(255, 255, 255, 0.035); border: 2px solid var(--border);
+      border-radius: 18px; padding: 20px 16px; display: flex; flex-direction: column; gap: 10px;
+      cursor: pointer; transition: all 0.18s ease; position: relative;
+    }
+    .offer-card:hover { border-color: rgba(56, 189, 248, 0.55); }
+    .offer-card.selected {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.1);
+      box-shadow: 0 18px 44px rgba(16, 185, 129, 0.18);
+    }
+    .offer-card.expert-hl { border-color: rgba(56, 189, 248, 0.45); }
+    .offer-card.expert-hl.selected { border-color: var(--cyan); background: rgba(56, 189, 248, 0.12); }
+    .oc-pill {
+      display: inline-block; align-self: flex-start;
+      padding: 3px 9px; border-radius: 999px; font-family: var(--mono); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(255,255,255,0.09); color: #CBD5E1;
+    }
+    .offer-card.expert-hl .oc-pill { background: rgba(56, 189, 248, 0.2); color: #7DD3FC; }
+    .offer-card.all-hl .oc-pill { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; }
+    .oc-title { font-size: 17px; font-weight: 800; }
+    .oc-price { font-family: var(--display); font-size: 32px; font-weight: 900; line-height: 1; }
+    .oc-price span { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--muted); }
+    .oc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #CBD5E1; flex: 1; }
+    .oc-list li::before { content: "✓ "; color: var(--emerald); font-weight: 700; }
+    .oc-radio {
+      padding: 8px 10px; border-radius: 9px; text-align: center; font-size: 12px; font-weight: 700;
+      background: rgba(255,255,255,0.08); color: #FFFFFF;
+    }
+    .offer-card.selected .oc-radio { background: var(--emerald); color: #052E16; }
+
+    /* Checkout Card Box */
+    .checkout-panel {
+      background: rgba(6, 10, 20, 0.85); border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px; padding: 20px 22px;
+    }
+    .cp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .cp-summary { font-size: 14px; font-weight: 700; color: #FFFFFF; }
+    .cp-total { font-family: var(--mono); font-size: 15px; font-weight: 700; color: #34D399; }
+    .card-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+
+    @media (max-width: 780px) {
+      .slide-card { padding: 24px 18px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .choice-grid, .form-grid, .offers-grid, .card-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-strip">
+    <a href="../" class="ts-brand">
+      <img src="../assets/implemento-icon.png" alt="implemento.ai" />
+      <span>implemento.ai.</span>
+    </a>
+    <nav class="ts-links">
+      <a href="../marketplace/">Marketplace (49)</a>
+      <a href="../idea/">I.D.E.A. Agent</a>
+      <a href="../login/">Sign In</a>
+    </nav>
+  </header>
+
+  <div class="of-progress-track">
+    <div class="of-progress-fill" id="progressFill"></div>
+  </div>
+
+  <main class="stage">
+    <section class="slide-card" id="funnelRoot" aria-live="polite"></section>
+  </main>
+
+  <script type="module">
+    import { BOOKING_CONFIG } from "../js/booking-config.js";
+    import { submitStartFunnelCheckout, getCurrentUser } from "../js/platform-api.js";
+
+    const params = new URLSearchParams(location.search);
+    const isEmbed = params.get("embed") === "1";
+    if (isEmbed) document.body.classList.add("is-embed");
+
+    const root = document.getElementById("funnelRoot");
+    const prog = document.getElementById("progressFill");
+
+    const PLANS = {
+      trial1: {
+        id: "trial1",
+        name: "I.D.E.A. 7-Day Trial ($1 → $19/mo)",
+        chargeToday: 1,
+        priceLabel: "$1 today, then $19/mo",
+        badge: "START FOR $1",
+        stripeUrl: BOOKING_CONFIG.IDEA_TRIAL_1_STRIPE_URL,
+      },
+      starter19: {
+        id: "starter19",
+        name: "I.D.E.A. Starter ($19/mo · 3 Workflows)",
+        chargeToday: 19,
+        priceLabel: "$19/month",
+        badge: "INSTANT 3 SKILLS",
+        stripeUrl: BOOKING_CONFIG.IDEA_STARTER_19_STRIPE_URL,
+      },
+      expert99: {
+        id: "expert99",
+        name: "I.D.E.A. Expert Tier ($99/mo · 15 Workflows)",
+        chargeToday: 99,
+        priceLabel: "$99/month",
+        badge: "MOST POPULAR UPSELL",
+        stripeUrl: BOOKING_CONFIG.IDEA_EXPERT_99_STRIPE_URL,
+      },
+      all199: {
+        id: "all199",
+        name: "All-Access Membership ($199/mo · I.D.E.A. FREE + All 49)",
+        chargeToday: 199,
+        priceLabel: "$199/month",
+        badge: "BEST VALUE · ALL 49",
+        stripeUrl: BOOKING_CONFIG.MEMBERSHIP_199_STRIPE_URL,
+      },
+    };
+
+    const existingUser = getCurrentUser();
+    let step = isEmbed ? 2 : 1; // In iframe paywall, skip straight to high-velocity qualification!
+    const answers = {
+      goal: "",
+      hoursLost: "",
+      teamSize: "",
+      name: existingUser?.name || "",
+      email: existingUser?.email || "",
+      company: existingUser?.company || "",
+      password: "",
+      selectedPlan: params.get("plan") && PLANS[params.get("plan")] ? params.get("plan") : "trial1",
+    };
+
+    function setProgress(n) {
+      prog.style.width = Math.min(100, Math.round((n / 6) * 100)) + "%";
+    }
+
+    function render() {
+      setProgress(step);
+
+      if (step === 1) {
+        root.innerHTML = `
+          <div class="eyebrow">FOR FOUNDERS, AGENCIES &amp; AI OPERATORS</div>
+          <h1 class="cover-h1">Turn Raw Ideas Into <span class="hl-underline">Shipped Code, 3D Media &amp; Revenue</span> With I.D.E.A. &amp; 49 AI Workflows...</h1>
+          <p class="punchline">Start Your Full I.D.E.A. Execution Workspace For Just $1 Today — Or Unlock 15 To All 49 Workflows Immediately.</p>
+          <p class="subtext">Run Gemini 4 Neon High and 65+ frontier models from models.dev alongside 49 battle-tested AI workflow packages without agency retainers or CLI setup.</p>
+          <div class="stats-row">
+            <div class="stat-tile"><div class="st-val">49</div><div class="st-lbl">Production AI workflows ($11,643+ value)</div></div>
+            <div class="stat-tile"><div class="st-val">65+</div><div class="st-lbl">Frontier LLMs via Gemini 4 &amp; models.dev</div></div>
+            <div class="stat-tile"><div class="st-val">10x</div><div class="st-lbl">Faster execution than prompt trial-and-error</div></div>
+            <div class="stat-tile"><div class="st-val">$1</div><div class="st-lbl">7-day trial to launch your workspace today</div></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="cta-primary" id="nextBtn">Build My Custom I.D.E.A. Plan →</button>
+            <span style="font-size:12.5px;color:var(--muted);">Takes 30 seconds · Cancel anytime</span>
+          </div>
+        `;
+        document.getElementById("nextBtn").addEventListener("click", () => { step = 2; render(); });
+        return;
+      }
+
+      if (step === 2) {
+        root.innerHTML = `
+          <div class="eyebrow">STEP 1 OF 4 · PRIMARY OUTCOME</div>
+          <h1 class="cover-h1">What do you want <span class="hl-underline">I.D.E.A.</span> to build &amp; ship for you first?</h1>
+          <p class="subtext">We tailor your recommended workflow bundle and sidebar configuration based on your #1 revenue goal.</p>
+          <div class="choice-grid">
+            <button type="button" class="choice-btn" data-val="Software, Websites & AI Apps"><span class="cb-key">1</span><div><div class="cb-title">Software, Product Pages &amp; AI Apps</div><div class="cb-sub">13-section storefronts, TDD engineering, UI standards &amp; launchpads</div></div></button>
+            <button type="button" class="choice-btn" data-val="SEO, Content & 3D Video"><span class="cb-key">2</span><div><div class="cb-title">SEO / GEO Content &amp; 3D Video</div><div class="cb-sub">1080p 3D explainers, AI-cited blogs, competitor &amp; backlink audits</div></div></button>
+            <button type="button" class="choice-btn" data-val="Data, Scraping & Automation"><span class="cb-key">3</span><div><div class="cb-title">Data, Scraping &amp; Multi-Agent Ops</div><div class="cb-sub">Scrapling, ClickHouse, MLflow, n8n MCP &amp; parallel agent swarms</div></div></button>
+            <button type="button" class="choice-btn" data-val="Full Business & Finance Ops"><span class="cb-key">4</span><div><div class="cb-title">Finance, Underwriting &amp; Client Delivery</div><div class="cb-sub">Multifamily models, Excel generators, pitch decks &amp; PDF dashboards</div></div></button>
+          </div>
+          ${!isEmbed ? `<div class="btn-row"><button type="button" class="btn-back" id="backBtn">← Back</button></div>` : ""}
+        `;
+        root.querySelectorAll("[data-val]").forEach((b) => b.addEventListener("click", () => {
+          answers.goal = b.dataset.val; step = 3; render();
+        }));
+        const bb = document.getElementById("backBtn");
+        if (bb) bb.addEventListener("click", () => { step = 1; render(); });
+        return;
+      }
+
+      if (step === 3) {
+        root.innerHTML = `
+          <div class="eyebrow">STEP 2 OF 4 · TIME &amp; COST AUDIT</div>
+          <h1 class="cover-h1">How many hours a week are lost to <span class="hl-underline">manual prompting &amp; fragmented SaaS tools?</span></h1>
+          <p class="subtext">Teams replacing scattered subscriptions and manual prompt writing with Implemento reclaim 15+ hours every single week.</p>
+          <div class="choice-grid">
+            <button type="button" class="choice-btn" data-val="5-10 hours/wk"><span class="cb-key">1</span><div><div class="cb-title">5 – 10 Hours / Week</div><div class="cb-sub">Solo builder ready to move 10x faster</div></div></button>
+            <button type="button" class="choice-btn" data-val="10-25 hours/wk"><span class="cb-key">2</span><div><div class="cb-title">10 – 25 Hours / Week</div><div class="cb-sub">Founder or operator scaling multiple deliverables</div></div></button>
+            <button type="button" class="choice-btn" data-val="25+ hours/wk"><span class="cb-key">3</span><div><div class="cb-title">25+ Hours / Week</div><div class="cb-sub">Agency or high-output team replacing contractor bloat</div></div></button>
+            <button type="button" class="choice-btn" data-val="Building first AI stack"><span class="cb-key">4</span><div><div class="cb-title">Launching Our First AI Stack</div><div class="cb-sub">Want instant browser execution with zero local setup</div></div></button>
+          </div>
+          <div class="btn-row"><button type="button" class="btn-back" id="backBtn">← Back</button></div>
+        `;
+        root.querySelectorAll("[data-val]").forEach((b) => b.addEventListener("click", () => {
+          answers.hoursLost = b.dataset.val; step = 4; render();
+        }));
+        document.getElementById("backBtn").addEventListener("click", () => { step = 2; render(); });
+        return;
+      }
+
+      if (step === 4) {
+        root.innerHTML = `
+          <div class="eyebrow">STEP 3 OF 4 · WORKSPACE PROFILE</div>
+          <h1 class="cover-h1">Create your <span class="hl-underline">implemento.ai</span> account to unlock your plans</h1>
+          <p class="subtext">Your custom workspace for <strong>${answers.goal || "AI Workflow Execution"}</strong> is ready. Enter your details below to choose the $1 Trial, $99 Expert Upsell, or $199 All-Access Membership.</p>
+          <form id="leadForm">
+            <div class="form-grid">
+              <div class="field"><label>Full Name *</label><input class="inp" id="fName" required placeholder="Alex Morgan" value="${answers.name}" /></div>
+              <div class="field"><label>Work Email *</label><input class="inp" id="fEmail" type="email" required placeholder="alex@company.com" value="${answers.email}" /></div>
+              <div class="field"><label>Company / Brand</label><input class="inp" id="fComp" placeholder="Acme AI" value="${answers.company}" /></div>
+              <div class="field"><label>Create Account Password *</label><input class="inp" id="fPass" type="password" minlength="6" required placeholder="Min 6 characters" value="${answers.password}" /></div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-back" id="backBtn">← Back</button>
+              <button type="submit" class="cta-primary">Continue to $1 Trial &amp; Upsell Options →</button>
+            </div>
+          </form>
+        `;
+        document.getElementById("backBtn").addEventListener("click", () => { step = 3; render(); });
+        document.getElementById("leadForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          answers.name = document.getElementById("fName").value.trim();
+          answers.email = document.getElementById("fEmail").value.trim();
+          answers.company = document.getElementById("fComp").value.trim();
+          answers.password = document.getElementById("fPass").value;
+          step = 5;
+          render();
+        });
+        return;
+      }
+
+      if (step === 5) {
+        const sel = PLANS[answers.selectedPlan] || PLANS.trial1;
+        root.innerHTML = `
+          <div class="eyebrow">FINAL STEP · START FOR $1 OR UPGRADE INSTANTLY</div>
+          <h1 class="cover-h1" style="font-size:clamp(24px,3.2vw,36px);margin-bottom:8px;">Start Your <span class="hl-underline">$1 7-Day Trial</span> — Or Unlock 15 to All 49 Workflows Today</h1>
+          <p class="subtext" style="margin-bottom:18px;">Select your plan below. You can start with the $1 trial (workflows a la carte until $19/mo activates 3 starter workflows) or save thousands immediately with Expert ($99/mo) or All-Access ($199/mo).</p>
+
+          <div class="offers-grid">
+            <div class="offer-card ${answers.selectedPlan === "trial1" ? "selected" : ""}" data-plan="trial1">
+              <span class="oc-pill">START FOR $1</span>
+              <div class="oc-title">7-Day I.D.E.A. Trial</div>
+              <div class="oc-price">$1 <span>/ 7 days, then $19/mo</span></div>
+              <ul class="oc-list">
+                <li>Full I.D.E.A. workspace + Gemini 4 &amp; models.dev</li>
+                <li>Buy individual workflows a la carte during trial</li>
+                <li>Pay $19/mo (anytime before trial ends) to unlock <strong>3 core workflows</strong> in sidebar</li>
+              </ul>
+              <div class="oc-radio">${answers.selectedPlan === "trial1" ? "✓ Selected ($1 Today)" : "Select $1 Trial"}</div>
+            </div>
+
+            <div class="offer-card expert-hl ${answers.selectedPlan === "expert99" ? "selected" : ""}" data-plan="expert99">
+              <span class="oc-pill">POPULAR UPSELL · 15 SKILLS</span>
+              <div class="oc-title">Expert Tier</div>
+              <div class="oc-price">$99 <span>/ month</span></div>
+              <ul class="oc-list">
+                <li>Full I.D.E.A. agent execution workspace</li>
+                <li><strong>15 production workflows unlocked</strong> immediately in side task bar</li>
+                <li>Skip trial limits &amp; one-click inject workflows into chat</li>
+              </ul>
+              <div class="oc-radio">${answers.selectedPlan === "expert99" ? "✓ Selected ($99/mo)" : "Upgrade to Expert ($99/mo)"}</div>
+            </div>
+
+            <div class="offer-card all-hl ${answers.selectedPlan === "all199" ? "selected" : ""}" data-plan="all199">
+              <span class="oc-pill">BEST VALUE · I.D.E.A. FREE</span>
+              <div class="oc-title">All-Access Membership</div>
+              <div class="oc-price">$199 <span>/ month</span></div>
+              <ul class="oc-list">
+                <li><strong>I.D.E.A. included FREE</strong> while subscribed</li>
+                <li><strong>All 49 workflows ($11,643+ value) + every future drop</strong> unlocked in sidebar</li>
+                <li>Zero paywalls + full commercial download license</li>
+              </ul>
+              <div class="oc-radio">${answers.selectedPlan === "all199" ? "✓ Selected ($199/mo)" : "Unlock All 49 ($199/mo)"}</div>
+            </div>
+          </div>
+
+          <div class="checkout-panel">
+            <div class="cp-head">
+              <div class="cp-summary">Selected: ${sel.name}</div>
+              <div class="cp-total">Due Today: $${sel.chargeToday}.00 USD</div>
+            </div>
+            <form id="checkoutForm">
+              <div class="card-row">
+                <input class="inp" id="cardNum" placeholder="Card Number (4242 •••• •••• 4242)" required />
+                <input class="inp" id="cardExp" placeholder="MM / YY" required />
+                <input class="inp" id="cardCvc" placeholder="CVC" required />
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn-back" id="backBtn">← Edit Info</button>
+                <button type="submit" class="cta-primary" id="paySubmitBtn" style="flex:1;">Complete Secure Checkout — $${sel.chargeToday}.00 →</button>
+              </div>
+              <div class="trust-strip">
+                <span>🔒 256-Bit Encrypted Checkout</span>
+                <span>⚡ Instant I.D.E.A. Workspace Unlock</span>
+                <span>✓ Cancel Anytime</span>
+                <button type="button" id="pickStarter19" style="background:none;border:none;color:#7DD3FC;text-decoration:underline;cursor:pointer;font-size:11.5px;">Or pay $19/mo now to unlock 3 workflows immediately</button>
+              </div>
+            </form>
+          </div>
+        `;
+
+        root.querySelectorAll("[data-plan]").forEach((card) => {
+          card.addEventListener("click", () => {
+            answers.selectedPlan = card.dataset.plan;
+            render();
+          });
+        });
+        document.getElementById("pickStarter19").addEventListener("click", () => {
+          answers.selectedPlan = "starter19";
+          render();
+        });
+        document.getElementById("backBtn").addEventListener("click", () => { step = 4; render(); });
+        document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("paySubmitBtn");
+          btn.disabled = true;
+          btn.textContent = "Activating Your Workspace...";
+          const plan = PLANS[answers.selectedPlan] || PLANS.trial1;
+          if (plan.stripeUrl) {
+            window.open(plan.stripeUrl, "_blank", "noopener");
+          }
+          const res = await submitStartFunnelCheckout({
+            name: answers.name,
+            email: answers.email,
+            password: answers.password,
+            company: answers.company,
+            goal: answers.goal,
+            weeklyHoursLost: answers.hoursLost,
+            selectedPlan: plan.id,
+            amountUsd: plan.chargeToday,
+            productName: plan.name,
+          });
+          if (isEmbed && window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "IMPLEMENTO_PLAN_ACTIVATED", user: res.user, token: res.token }, "*");
+          }
+          step = 6;
+          render();
+        });
+        return;
+      }
+
+      // Step 6: Instant Activation Confirmation
+      const sel = PLANS[answers.selectedPlan] || PLANS.trial1;
+      root.innerHTML = `
+        <div class="eyebrow">✓ ACTIVATED · WELCOME TO IMPLEMENTO.AI</div>
+        <h1 class="cover-h1">Your <span class="hl-underline">I.D.E.A. Workspace</span> Is Live!</h1>
+        <p class="punchline">Plan Active: ${sel.name}</p>
+        <p class="subtext">Your account (<strong>${answers.email}</strong>) is provisioned in the database and your unlocked workflows are ready to click and attach inside the I.D.E.A. side task bar.</p>
+        <div class="btn-row">
+          <a href="../idea/" target="_top" class="cta-primary">Open I.D.E.A. Workspace Now ↗</a>
+          <a href="../marketplace/" target="_top" class="btn-back">Browse All 49 Workflows</a>
+        </div>
+      `;
+    }
+
+    // Keyboard shortcuts 1-4 on choice steps (just like LawyerLeadConnect / OpenFunnel)
+    document.addEventListener("keydown", (e) => {
+      if (step === 2 || step === 3) {
+        const idx = ["1", "2", "3", "4"].indexOf(e.key);
+        if (idx >= 0) {
+          const btns = root.querySelectorAll(".choice-btn");
+          if (btns[idx]) btns[idx].click();
+        }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Create Account &amp; Choose Plan — implemento.ai</title>
+  <meta name="description" content="Create your implemento.ai account. Start with the $1 7-day I.D.E.A. trial, upgrade to $99/mo Expert (15 workflows), or unlock all 49 workflows + I.D.E.A. FREE at $199/mo." />
+  <link rel="icon" type="image/png" href="../assets/implemento-icon.png" />
+  <link rel="canonical" href="https://implemento.ai/register/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F5F2EB;
+      --paper: #FFFFFF;
+      --ink: #141312;
+      --muted: #666057;
+      --border: #E2DBD0;
+      --cyan: #38BDF8;
+      --emerald: #10B981;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", -apple-system, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; font-family: var(--sans); background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+
+    .reg-split { display: grid; grid-template-columns: 0.96fr 1.15fr; min-height: 100dvh; }
+
+    /* Left Silicon Valley VC Tier Summary Panel */
+    .plan-pane {
+      background: radial-gradient(circle at 18% 15%, rgba(16, 185, 129, 0.18), transparent 44%),
+                  radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.16), transparent 45%),
+                  linear-gradient(155deg, #070B14 0%, #0D1528 100%);
+      color: #F8FAFC; padding: 38px 44px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    }
+    .pp-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 28px; }
+    .pp-brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .pp-head h1 { font-family: var(--serif); font-size: clamp(34px, 3.6vw, 48px); font-weight: 400; line-height: 1.05; margin-bottom: 10px; }
+    .pp-head p { font-size: 14px; color: #94A3B8; line-height: 1.55; margin-bottom: 20px; }
+
+    .tier-list { display: flex; flex-direction: column; gap: 10px; }
+    .tier-opt {
+      padding: 15px 16px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04); border: 1.5px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .tier-opt:hover { border-color: rgba(56, 189, 248, 0.5); }
+    .tier-opt.active { background: rgba(16, 185, 129, 0.14); border-color: var(--emerald); }
+    .to-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .to-name { font-size: 14.5px; font-weight: 700; color: #FFFFFF; }
+    .to-price { font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: #6EE7B7; }
+    .to-desc { font-size: 12px; color: #94A3B8; line-height: 1.45; }
+
+    /* Right Registration + Integrated Checkout Card */
+    .form-pane {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 36px 26px;
+    }
+    .reg-card {
+      width: min(540px, 100%);
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 24px; padding: 34px 34px;
+      box-shadow: 0 24px 64px rgba(20, 19, 18, 0.07);
+    }
+    .rc-k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .reg-card h2 { font-family: var(--serif); font-size: 36px; font-weight: 400; line-height: 1.06; margin-bottom: 8px; }
+    .rc-sub { font-size: 13.8px; color: var(--muted); margin-bottom: 22px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 13px; }
+    .field label { font-size: 12px; font-weight: 600; color: #33302B; }
+    .inp {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: #FAF8F4;
+      font-size: 14px; color: var(--ink); outline: none;
+    }
+    .inp:focus { border-color: var(--ink); background: #FFFFFF; }
+
+    .checkout-box {
+      margin: 12px 0 16px; padding: 16px; border-radius: 14px;
+      background: #F8F5EE; border: 1px solid var(--border);
+    }
+    .cb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
+    .cb-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
+
+    .submit-btn {
+      width: 100%; padding: 14px; border-radius: 12px; border: none;
+      background: var(--ink); color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .submit-btn:hover { opacity: 0.93; }
+    .err-msg { display: none; margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; font-size: 13px; }
+    .err-msg.show { display: block; }
+    .rc-foot { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--muted); }
+    .rc-foot a { color: var(--ink); font-weight: 700; text-decoration: underline; }
+
+    @media (max-width: 920px) {
+      .reg-split { grid-template-columns: 1fr; }
+      .grid-2, .cb-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reg-split">
+    <aside class="plan-pane">
+      <a href="../" class="pp-brand">
+        <img src="../assets/implemento-icon.png" alt="implemento.ai" />
+        <span>implemento.ai.</span>
+      </a>
+
+      <div class="pp-head">
+        <h1>Choose your execution tier.</h1>
+        <p>Select a plan on the left — your checkout summary updates automatically and unlocks your I.D.E.A. sidebar instantly.</p>
+        <div class="tier-list" id="tierList">
+          <div class="tier-opt active" data-tier="trial1">
+            <div class="to-top"><span class="to-name">I.D.E.A. 7-Day Trial → $19/mo</span><span class="to-price">$1 Today</span></div>
+            <div class="to-desc">Full I.D.E.A. workspace for 7 days (a la carte workflows). Renews at $19/mo unlocking 3 core workflows.</div>
+          </div>
+          <div class="tier-opt" data-tier="starter19">
+            <div class="to-top"><span class="to-name">I.D.E.A. Starter (Skip Trial)</span><span class="to-price">$19 / mo</span></div>
+            <div class="to-desc">Immediate I.D.E.A. access + 3 lowest-priced workflows unlocked right away inside your sidebar.</div>
+          </div>
+          <div class="tier-opt" data-tier="expert99">
+            <div class="to-top"><span class="to-name">I.D.E.A. Expert Tier</span><span class="to-price">$99 / mo</span></div>
+            <div class="to-desc">Full I.D.E.A. agent + <strong>15 core workflows unlocked</strong> &amp; clickable in your side task bar.</div>
+          </div>
+          <div class="tier-opt" data-tier="all199">
+            <div class="to-top"><span class="to-name">All-Access Membership (Best Value)</span><span class="to-price">$199 / mo</span></div>
+            <div class="to-desc"><strong>I.D.E.A. FREE</strong> + <strong>all 49 workflows ($11,643+ value)</strong> &amp; every future release unlocked.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:12px;color:#64748B;">
+        🔒 256-bit encrypted checkout · Commercial license included · Cancel anytime
+      </div>
+    </aside>
+
+    <main class="form-pane">
+      <div class="reg-card">
+        <div class="rc-k">CREATE ACCOUNT &amp; CHECKOUT</div>
+        <h2>Launch your workspace</h2>
+        <p class="rc-sub">Instant provisioning into I.D.E.A. powered by Gemini 4 Neon High and models.dev.</p>
+
+        <div class="err-msg" id="errMsg"></div>
+
+        <form id="regForm">
+          <div class="grid-2">
+            <div class="field"><label>Full Name *</label><input class="inp" id="rName" required placeholder="Alex Morgan" /></div>
+            <div class="field"><label>Company / Team</label><input class="inp" id="rComp" placeholder="Acme AI" /></div>
+          </div>
+          <div class="field"><label>Work Email *</label><input class="inp" id="rEmail" type="email" required placeholder="alex@company.com" /></div>
+          <div class="field"><label>Password (6+ chars) *</label><input class="inp" id="rPass" type="password" minlength="6" required placeholder="Create a strong password" /></div>
+
+          <div class="checkout-box">
+            <div class="cb-top">
+              <span id="sumTitle">I.D.E.A. 7-Day Trial ($1 → $19/mo)</span>
+              <span id="sumPrice" style="color:#047857;">$1.00 today</span>
+            </div>
+            <div class="cb-grid">
+              <input class="inp" id="cNum" placeholder="Card Number" required />
+              <input class="inp" id="cExp" placeholder="MM/YY" required />
+              <input class="inp" id="cCvc" placeholder="CVC" required />
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="regBtn">Create Account &amp; Pay $1.00 →</button>
+        </form>
+
+        <div class="rc-foot">
+          Already have an account? <a href="../login/">Sign in</a> · <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { BOOKING_CONFIG } from "../js/booking-config.js";
+    import { registerUser } from "../js/platform-api.js";
+
+    const PLAN_META = {
+      trial1: { title: "I.D.E.A. 7-Day Trial ($1 → $19/mo)", amount: 1, label: "$1.00 today", url: BOOKING_CONFIG.IDEA_TRIAL_1_STRIPE_URL },
+      starter19: { title: "I.D.E.A. Starter ($19/mo · 3 Workflows)", amount: 19, label: "$19.00/mo", url: BOOKING_CONFIG.IDEA_STARTER_19_STRIPE_URL },
+      expert99: { title: "I.D.E.A. Expert Tier ($99/mo · 15 Workflows)", amount: 99, label: "$99.00/mo", url: BOOKING_CONFIG.IDEA_EXPERT_99_STRIPE_URL },
+      all199: { title: "All-Access Membership ($199/mo · All 49 + I.D.E.A. FREE)", amount: 199, label: "$199.00/mo", url: BOOKING_CONFIG.MEMBERSHIP_199_STRIPE_URL },
+    };
+
+    const params = new URLSearchParams(location.search);
+    let selectedTier = params.get("plan") && PLAN_META[params.get("plan")] ? params.get("plan") : "trial1";
+
+    function syncPlanUI() {
+      const m = PLAN_META[selectedTier];
+      document.querySelectorAll(".tier-opt").forEach((el) => el.classList.toggle("active", el.dataset.tier === selectedTier));
+      document.getElementById("sumTitle").textContent = m.title;
+      document.getElementById("sumPrice").textContent = m.label;
+      document.getElementById("regBtn").textContent = `Create Account & Pay $${m.amount}.00 →`;
+    }
+
+    document.querySelectorAll(".tier-opt").forEach((el) => {
+      el.addEventListener("click", () => { selectedTier = el.dataset.tier; syncPlanUI(); });
+    });
+    syncPlanUI();
+
+    const err = document.getElementById("errMsg");
+    document.getElementById("regForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.classList.remove("show");
+      const btn = document.getElementById("regBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating Account...";
+      const m = PLAN_META[selectedTier];
+      if (m.url) window.open(m.url, "_blank", "noopener");
+
+      const res = await registerUser({
+        name: document.getElementById("rName").value,
+        email: document.getElementById("rEmail").value,
+        password: document.getElementById("rPass").value,
+        company: document.getElementById("rComp").value,
+        tier: selectedTier,
+        amountUsd: m.amount,
+        productName: m.title,
+      });
+      if (res.error) {
+        err.textContent = res.error;
+        err.classList.add("show");
+        btn.disabled = false;
+        syncPlanUI();
+        return;
+      }
+      location.href = "../idea/";
+    });
+  </script>
+</body>
+</html>

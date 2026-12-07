@@ -2,6 +2,11 @@
 // Paste your live Stripe Payment Links & webhook URL below — every button across
 // index.html, marketplace/, idea/, how-it-works/, blog/, pitch/, and funnel/ reads from this single config file.
 export const BOOKING_CONFIG = {
+  // Optional Deployed Backend API Base URL (Node.js + SQLite/MySQL + Google MCP Toolbox + Gemini 4 Gateway)
+  // Leave blank to auto-detect same-origin /api (when running `node server/server.js`) or run cleanly on GitHub Pages.
+  // Example once deployed to Render/Railway/VPS: "https://api.implemento.ai"
+  API_BASE_URL: "",
+
   // Live Cal.com booking calendar (embedded inside iframes across all booking areas)
   BOOKING_URL: "https://cal.com/implementoai/freevideocall",
   BOOKING_EMBED_URL: "https://cal.com/implementoai/freevideocall?embed=true&theme=dark&layout=month_view",

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>implemento.ai — Executive Admin Console</title>
+  <link rel="icon" type="image/png" href="../assets/implemento-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin-glass.css" />
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+  <!-- HIDDEN ADMIN AUTHENTICATION GATE -->
+  <main class="admin-login-screen" id="adminLoginScreen">
+    <div class="glass-login-card">
+      <div class="gl-head">
+        <img src="../assets/implemento-icon.png" alt="implemento.ai" />
+        <div>
+          <div class="gl-title">Implemento Admin</div>
+          <div style="font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:0.08em;">RESTRICTED EXECUTIVE ACCESS</div>
+        </div>
+      </div>
+      <p class="gl-sub">Sign in with an authorized administrator account to access platform revenue, user database, funnel analytics, and MCP Toolbox telemetry.</p>
+      <div class="gl-err" id="adminLoginErr"></div>
+      <form id="adminLoginForm">
+        <div class="gl-field">
+          <label for="admEmail">Administrator Email</label>
+          <input class="gl-inp" id="admEmail" type="email" required autocomplete="username" placeholder="admin@implemento.ai" />
+        </div>
+        <div class="gl-field">
+          <label for="admPass">Password</label>
+          <input class="gl-inp" id="admPass" type="password" required autocomplete="current-password" placeholder="••••••••••••" />
+        </div>
+        <button type="submit" class="gl-btn">Authenticate &amp; Open Console →</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- LIQUID GLASS EXECUTIVE ANALYTICS DASHBOARD -->
+  <div class="dash-viewport" id="dashViewport" style="display:none;">
+    <div class="glass-shell">
+      <header class="dash-top">
+        <div class="dt-user">
+          <div class="dt-avatar" id="admAvatar">DA</div>
+          <div>
+            <div class="dt-welcome" id="admWelcome">Welcome back, Darien!</div>
+            <div class="dt-sub">Here's how implemento.ai is performing today.</div>
+          </div>
+        </div>
+
+        <div class="dt-search">
+          <span>🔍</span>
+          <input type="search" id="cmdSearch" placeholder="Search users, orders, workflows..." />
+          <span class="kbd-pill">Ctrl K</span>
+        </div>
+
+        <div class="dt-controls">
+          <div class="glass-pill-ctrl" title="Glass Transparency">
+            <span>💧</span>
+            <input type="range" id="topAlphaSlider" min="15" max="85" value="66" />
+            <span id="topAlphaVal">66%</span>
+          </div>
+          <div class="glass-pill-ctrl" style="padding:3px;">
+            <button type="button" class="seg-btn" id="btnLight">☀ Light</button>
+            <button type="button" class="seg-btn active" id="btnDark">☾ Dark</button>
+          </div>
+          <div class="glass-pill-ctrl">
+            <span>3D</span>
+            <button type="button" class="switch-3d" id="toggle3dBtn" aria-label="Toggle 3D perspective"></button>
+          </div>
+          <button type="button" class="glass-pill-ctrl" id="admLogoutBtn" style="cursor:pointer;color:var(--text);">Sign Out</button>
+        </div>
+      </header>
+
+      <div class="dash-main">
+        <!-- Floating Glass Icon Rail -->
+        <nav class="glass-rail" aria-label="Admin Views">
+          <button type="button" class="rail-btn active" data-view="overview" title="Executive Overview">⌂</button>
+          <button type="button" class="rail-btn" data-view="users" title="User Accounts Database">👥</button>
+          <button type="button" class="rail-btn" data-view="orders" title="Orders & Revenue Ledger">💳</button>
+          <button type="button" class="rail-btn" data-view="leads" title="/start Funnel Leads">🎯</button>
+          <button type="button" class="rail-btn" data-view="models" title="I.D.E.A. LLMs & MCP Toolbox">⚡</button>
+        </nav>
+
+        <!-- Dynamic Business Analytics Canvas -->
+        <section id="adminViewMount" style="min-width:0;"></section>
+      </div>
+    </div>
+
+    <!-- Floating Glass Studio Material Tuner -->
+    <button type="button" class="glass-studio-fab" id="openStudioBtn">✦ Glass Studio</button>
+    <aside class="studio-drawer" id="studioDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:17px;font-weight:800;">Glass Studio</div>
+          <div style="font-size:11.5px;color:#94A3B8;">Tune the material live</div>
+        </div>
+        <button type="button" id="closeStudioBtn" style="background:none;border:none;color:#FFFFFF;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:#94A3B8;margin-bottom:8px;">PRESETS</div>
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" data-preset="crystal">Crystal<div style="font-size:10px;color:#94A3B8;font-weight:400;">Clear, sharp</div></button>
+          <button type="button" class="preset-btn" data-preset="frosted">Frosted<div style="font-size:10px;color:#94A3B8;font-weight:400;">Soft blur</div></button>
+          <button type="button" class="preset-btn" data-preset="liquid">Liquid<div style="font-size:10px;color:#94A3B8;font-weight:400;">Max refraction</div></button>
+          <button type="button" class="preset-btn" data-preset="porcelain">Porcelain<div style="font-size:10px;color:#94A3B8;font-weight:400;">Near opaque</div></button>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <label><span>Frost (blur)</span><span id="sBlurV">18px</span></label>
+        <input type="range" id="sBlur" min="4" max="34" value="18" />
+      </div>
+      <div class="slider-row">
+        <label><span>Edge shine</span><span id="sShineV">42%</span></label>
+        <input type="range" id="sShine" min="15" max="90" value="42" />
+      </div>
+      <div class="slider-row">
+        <label><span>Corner radius</span><span id="sRadV">24px</span></label>
+        <input type="range" id="sRad" min="10" max="36" value="24" />
+      </div>
+
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:#94A3B8;margin-bottom:8px;">ACCENT PALETTE</div>
+        <div class="accent-orbs">
+          <button type="button" class="accent-orb" data-accent="aurora" style="background:linear-gradient(135deg,#7C3AED,#38BDF8,#EC4899);" title="Aurora"></button>
+          <button type="button" class="accent-orb" data-accent="solar" style="background:linear-gradient(135deg,#F97316,#FACC15,#EF4444);" title="Solar"></button>
+          <button type="button" class="accent-orb" data-accent="lagoon" style="background:linear-gradient(135deg,#0EA5E9,#14B8A6,#6366F1);" title="Lagoon"></button>
+          <button type="button" class="accent-orb" data-accent="rose" style="background:linear-gradient(135deg,#EC4899,#F43F5E,#A855F7);" title="Rosé"></button>
+          <button type="button" class="accent-orb" data-accent="emerald" style="background:linear-gradient(135deg,#059669,#10B981,#06B6D4);" title="Emerald"></button>
+          <button type="button" class="accent-orb" data-accent="midnight" style="background:linear-gradient(135deg,#1E3A8A,#3B82F6,#4F46E5);" title="Midnight"></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="../js/admin-dashboard.js"></script>
+</body>
+</html>

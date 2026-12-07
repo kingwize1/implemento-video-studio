@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sign In — implemento.ai | AI Workflow Infrastructure &amp; I.D.E.A.</title>
+  <meta name="description" content="Sign in to your implemento.ai account to access I.D.E.A. (Implemento Design Execution Agent) and your unlocked AI workflow library." />
+  <link rel="icon" type="image/png" href="../assets/implemento-icon.png" />
+  <link rel="canonical" href="https://implemento.ai/login/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F5F2EB;
+      --paper: #FFFFFF;
+      --ink: #141312;
+      --muted: #666057;
+      --border: #E2DBD0;
+      --obsidian: #070B14;
+      --cyan: #38BDF8;
+      --emerald: #10B981;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", -apple-system, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: var(--sans); background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+
+    .auth-split { display: grid; grid-template-columns: 1.08fr 1fr; min-height: 100dvh; }
+
+    /* Left Silicon Valley VC Brand Showcase */
+    .brand-pane {
+      background: radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.2), transparent 44%),
+                  radial-gradient(circle at 80% 82%, rgba(16, 185, 129, 0.16), transparent 48%),
+                  linear-gradient(155deg, #070B14 0%, #0D1426 60%, #060912 100%);
+      color: #F8FAFC;
+      padding: 42px 54px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .bp-brand { display: inline-flex; align-items: center; gap: 11px; font-family: var(--serif); font-size: 30px; letter-spacing: -0.02em; }
+    .bp-brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3); }
+    .bp-center { max-width: 500px; }
+    .bp-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.34);
+      font-family: var(--mono); font-size: 11px; color: #7DD3FC; letter-spacing: 0.08em; margin-bottom: 22px;
+    }
+    .bp-center h1 { font-family: var(--serif); font-size: clamp(40px, 4.4vw, 60px); font-weight: 400; line-height: 1.02; margin-bottom: 18px; }
+    .bp-center h1 em { font-style: italic; color: #7DD3FC; }
+    .bp-center p { font-size: 15.5px; color: #94A3B8; line-height: 1.65; margin-bottom: 30px; }
+
+    .bp-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .bm-card {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px; padding: 16px 14px; backdrop-filter: blur(10px);
+    }
+    .bm-v { font-family: var(--serif); font-size: 30px; color: #FFFFFF; line-height: 1; margin-bottom: 4px; }
+    .bm-k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: #94A3B8; text-transform: uppercase; }
+    .bp-foot { font-size: 12.5px; color: #64748B; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Right Auth Form Pane */
+    .form-pane {
+      background: var(--cream);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 40px 28px;
+    }
+    .form-box {
+      width: min(440px, 100%);
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 24px; padding: 38px 34px;
+      box-shadow: 0 24px 64px rgba(20, 19, 18, 0.07);
+    }
+    .fb-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+    .form-box h2 { font-family: var(--serif); font-size: 38px; font-weight: 400; line-height: 1.06; margin-bottom: 8px; }
+    .fb-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; line-height: 1.55; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 15px; }
+    .field label { font-size: 12.5px; font-weight: 600; color: #33302B; }
+    .inp {
+      width: 100%; padding: 12px 14px; border-radius: 11px;
+      border: 1px solid var(--border); background: #FAF8F4;
+      font-size: 14.5px; color: var(--ink); outline: none; transition: border-color 0.15s;
+    }
+    .inp:focus { border-color: var(--ink); background: #FFFFFF; }
+    .submit-btn {
+      width: 100%; padding: 14px; border-radius: 12px; border: none;
+      background: var(--ink); color: #FFFFFF; font-size: 14.5px; font-weight: 700; cursor: pointer;
+      margin-top: 6px; transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .submit-btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .err-msg {
+      display: none; margin-bottom: 14px; padding: 10px 13px; border-radius: 10px;
+      background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; font-size: 13px; font-weight: 500;
+    }
+    .err-msg.show { display: block; }
+    .fb-footer {
+      margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);
+      text-align: center; font-size: 13.5px; color: var(--muted);
+    }
+    .fb-footer a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .fb-links { display: flex; justify-content: center; gap: 16px; margin-top: 18px; font-size: 12px; color: var(--muted); }
+    .fb-links a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .auth-split { grid-template-columns: 1fr; }
+      .brand-pane { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-split">
+    <aside class="brand-pane">
+      <a href="../" class="bp-brand">
+        <img src="../assets/implemento-icon.png" alt="implemento.ai" />
+        <span>implemento.ai.</span>
+      </a>
+
+      <div class="bp-center">
+        <div class="bp-pill">● I.D.E.A. + 49 WORKFLOWS · LIVE INFRASTRUCTURE</div>
+        <h1>Build Smarter.<br/><em>Ship Faster.</em></h1>
+        <p>
+          Sign in to open your I.D.E.A. execution console powered by Gemini 4 Neon High and 65+ models from models.dev — with every unlocked workflow ready in your side task bar.
+        </p>
+        <div class="bp-metrics">
+          <div class="bm-card"><div class="bm-v">49</div><div class="bm-k">AI Workflows</div></div>
+          <div class="bm-card"><div class="bm-v">65+</div><div class="bm-k">LLM Models</div></div>
+          <div class="bm-card"><div class="bm-v">0ms</div><div class="bm-k">CLI Setup</div></div>
+        </div>
+      </div>
+
+      <div class="bp-foot">
+        <span>© 2026 implemento.ai</span>
+        <span>All-Access Members get I.D.E.A. FREE</span>
+      </div>
+    </aside>
+
+    <main class="form-pane">
+      <div class="form-box">
+        <div class="fb-kicker">WELCOME BACK · MEMBER LOGIN</div>
+        <h2>Sign in to implemento.ai</h2>
+        <p class="fb-sub">Access your I.D.E.A. workspace, unlocked workflow library, and active subscription.</p>
+
+        <div class="err-msg" id="errMsg"></div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="email">Work Email</label>
+            <input class="inp" id="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="inp" id="password" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">Sign In to Workspace →</button>
+        </form>
+
+        <div class="fb-footer">
+          New to implemento.ai? <a href="../register/">Create an account &amp; choose a plan</a>
+        </div>
+      </div>
+
+      <div class="fb-links">
+        <a href="../">Home</a>
+        <a href="../marketplace/">Marketplace</a>
+        <a href="../start/">$1 7-Day Trial</a>
+        <a href="../terms/">Terms</a>
+        <a href="../privacy/">Privacy</a>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { loginUser } from "../js/platform-api.js";
+    const params = new URLSearchParams(location.search);
+    const nextUrl = params.get("next") || "../idea/";
+
+    const form = document.getElementById("loginForm");
+    const err = document.getElementById("errMsg");
+    const btn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.classList.remove("show");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      const res = await loginUser({
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+      });
+      if (res.error) {
+        err.textContent = res.error;
+        err.classList.add("show");
+        btn.disabled = false;
+        btn.textContent = "Sign In to Workspace →";
+        return;
+      }
+      location.href = nextUrl;
+    });
+  </script>
+</body>
+</html>

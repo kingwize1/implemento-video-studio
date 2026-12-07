@@ -1,0 +1,59 @@
+# One-command stack: MySQL 8.4 + Google MCP Toolbox for Databases + Implemento AI Backend API
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-implemento_root_2026}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-implemento_ai}
+      MYSQL_USER: ${MYSQL_USER:-implemento}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-implemento_pass_2026}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ../schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  mcp-toolbox:
+    image: us-central1-docker.pkg.dev/database-toolbox/toolbox/toolbox:latest
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    ports:
+      - "5000:5000"
+    environment:
+      SQLITE_DATABASE: /data/implemento.db
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-implemento_ai}
+      MYSQL_USER: ${MYSQL_USER:-implemento}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-implemento_pass_2026}
+    volumes:
+      - ./tools.yaml:/config/tools.yaml:ro
+      - ../data:/data
+    command: ["--tools-file", "/config/tools.yaml", "--address", "0.0.0.0", "--port", "5000"]
+
+  implemento-api:
+    image: node:22-alpine
+    working_dir: /app
+    restart: unless-stopped
+    depends_on:
+      - mcp-toolbox
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+      MCP_TOOLBOX_URL: http://mcp-toolbox:5000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      JWT_SECRET: ${JWT_SECRET:-implemento_jwt_secret_2026}
+    volumes:
+      - ../..:/app
+    command: ["node", "server/server.js"]
+
+volumes:
+  mysql_data:

@@ -1,0 +1,135 @@
+# Google MCP Toolbox for Databases (https://github.com/googleapis/mcp-toolbox)
+# Control plane for Implemento AI User Database & Executive Business Analytics.
+# Run: toolbox --tools-file server/mcp-toolbox/tools.yaml --port 5000
+
+kind: source
+name: implemento-sqlite
+type: sqlite
+database: ${SQLITE_DATABASE:./server/data/implemento.db}
+---
+kind: source
+name: implemento-mysql
+type: mysql
+host: ${MYSQL_HOST:127.0.0.1}
+port: ${MYSQL_PORT:3306}
+database: ${MYSQL_DATABASE:implemento_ai}
+user: ${MYSQL_USER:implemento}
+password: ${MYSQL_PASSWORD:change_me_in_prod}
+queryTimeout: 30s
+---
+kind: tool
+name: get-user-by-email
+type: sqlite-sql
+source: implemento-sqlite
+description: Look up a registered Implemento AI user account and subscription tier by email.
+parameters:
+  - name: email
+    type: string
+    description: The lowercase email address of the user.
+statement: |
+  SELECT id, name, email, role, tier, company, purchased_slugs, tasks_used, status, created_at, last_active_at
+  FROM users
+  WHERE lower(email) = lower(?)
+  LIMIT 1;
+---
+kind: tool
+name: list-all-users
+type: sqlite-sql
+source: implemento-sqlite
+description: List registered users ordered by most recent signup for the Admin Dashboard.
+parameters:
+  - name: limit_rows
+    type: integer
+    description: Maximum number of users to return.
+statement: |
+  SELECT id, name, email, role, tier, company, purchased_slugs, tasks_used, status, created_at, last_active_at
+  FROM users
+  ORDER BY id DESC
+  LIMIT ?;
+---
+kind: tool
+name: update-user-tier
+type: sqlite-sql
+source: implemento-sqlite
+description: Update a user's active subscription tier inside the Implemento AI database.
+parameters:
+  - name: tier
+    type: string
+    description: Target tier (guest, trial1, starter19, expert99, all199).
+  - name: user_id
+    type: integer
+    description: Target user ID.
+statement: |
+  UPDATE users
+  SET tier = ?, last_active_at = CURRENT_TIMESTAMP
+  WHERE id = ?;
+---
+kind: tool
+name: get-revenue-by-tier
+type: sqlite-sql
+source: implemento-sqlite
+description: Aggregate paid revenue and order counts grouped by product tier.
+statement: |
+  SELECT product_type, COUNT(*) AS order_count, ROUND(SUM(amount_usd), 2) AS total_usd
+  FROM orders
+  WHERE status = 'paid'
+  GROUP BY product_type
+  ORDER BY total_usd DESC;
+---
+kind: tool
+name: get-idea-model-usage
+type: sqlite-sql
+source: implemento-sqlite
+description: Aggregate I.D.E.A. agent task volume and average latency by LLM model.
+statement: |
+  SELECT model_id, provider, COUNT(*) AS run_count, ROUND(AVG(latency_ms), 0) AS avg_latency_ms
+  FROM idea_tasks
+  GROUP BY model_id, provider
+  ORDER BY run_count DESC
+  LIMIT 15;
+---
+kind: tool
+name: list-recent-orders
+type: sqlite-sql
+source: implemento-sqlite
+description: Fetch recent completed orders and subscriptions for revenue tracking.
+parameters:
+  - name: limit_rows
+    type: integer
+    description: Number of recent orders to return.
+statement: |
+  SELECT id, email, customer_name, product_type, product_name, amount_usd, billing_cycle, channel, status, created_at
+  FROM orders
+  ORDER BY id DESC
+  LIMIT ?;
+---
+kind: tool
+name: list-funnel-leads
+type: sqlite-sql
+source: implemento-sqlite
+description: Retrieve leads captured via implemento.ai/start smart funnel and conversion status.
+parameters:
+  - name: limit_rows
+    type: integer
+    description: Maximum number of leads to retrieve.
+statement: |
+  SELECT id, name, email, company, goal, weekly_hours_lost, selected_plan, converted, source, created_at
+  FROM funnel_leads
+  ORDER BY id DESC
+  LIMIT ?;
+---
+kind: toolset
+name: implemento-admin-analytics
+tools:
+  - list-all-users
+  - update-user-tier
+  - get-revenue-by-tier
+  - get-idea-model-usage
+  - list-recent-orders
+  - list-funnel-leads
+---
+kind: toolset
+name: implemento-user-ops
+tools:
+  - get-user-by-email
+  - update-user-tier

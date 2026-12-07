@@ -1,0 +1,13 @@
+{
+  "name": "implemento-ai-platform-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Implemento AI Backend API, User Database (SQLite + MySQL via Google MCP Toolbox), Multi-LLM I.D.E.A. Gateway & Admin Analytics",
+  "scripts": {
+    "start": "node server.js",
+    "toolbox": "toolbox --tools-file mcp-toolbox/tools.yaml --port 5000"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
