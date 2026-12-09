@@ -17,6 +17,8 @@ export const BOOKING_CONFIG = {
   IDEA_EXPERT_99_STRIPE_URL: "", // $99/mo I.D.E.A. Expert Tier (I.D.E.A. + 15 workflows unlocked inside sidebar)
   IDEA_STARTER_19_STRIPE_URL: "", // $19/mo I.D.E.A. Starter Tier (I.D.E.A. + 3 lowest-priced workflows unlocked)
   IDEA_TRIAL_1_STRIPE_URL: "",   // $1 7-Day Trial for I.D.E.A. (auto-renews at $19/mo; workflows a la carte during trial)
+  SELLER_BASIC_9_STRIPE_URL: "", // $9/mo Basic Marketplace Seller (up to 10 workflows + seller dashboard)
+  SELLER_PRO_49_STRIPE_URL: "",  // $49/mo Pro Marketplace Seller (unlimited workflows + 1 homepage carousel slot + AI checkout suggestions)
   MARKETPLACE_CHECKOUT_URL: "",  // Optional Stripe Checkout URL for individual workflow bags
   DIY_STRIPE_URL: "",            // $129/mo Legacy Agent DIY subscription
   DFY_30S_STRIPE_URL: "",       // $1,250 one-time 30-second custom 3D explainer

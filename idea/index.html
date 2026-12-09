@@ -4,20 +4,103 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>I.D.E.A. — Implemento Design Execution Agent | implemento.ai</title>
-  <meta name="description" content="Execute ideas directly inside I.D.E.A. (Implemento Design Execution Agent) powered by Gemini 4 Neon High and 65+ models from models.dev with instant access to all 49 implemento.ai workflows." />
+  <meta name="description" content="Execute ideas directly inside I.D.E.A. (Implemento Design Execution Agent) powered by Gemini 4 Neon High and frontier models from models.dev with file uploads and instant access to implemento.ai workflows." />
   <link rel="icon" type="image/png" href="../assets/implemento-icon.png" />
   <link rel="canonical" href="https://implemento.ai/idea/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/idea-workspace.css" />
+  <!-- IMPLEMENTO-SEO-AEO-GEO-START -->
+  <meta name="author" content="Darien Baker" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://implemento.ai/idea/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="implemento.ai" />
+  <meta property="og:title" content="I.D.E.A. — Multi-LLM AI Execution Agent (3 Free Tasks) | implemento.ai" />
+  <meta property="og:description" content="Run Gemini 4 Neon High or switch across 65+ models.dev LLMs, upload project files in chat, and deploy AI workflows on desktop or mobile." />
+  <meta property="og:url" content="https://implemento.ai/idea/" />
+  <meta property="og:image" content="https://implemento.ai/assets/implemento-logo-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="I.D.E.A. — Implemento Design Execution Agent" />
+  <meta name="twitter:description" content="Execute 3 free AI agent tasks with file uploads, Gemini 4 Neon High, models.dev selector, and Command/Prompt workflow toggles." />
+  <meta name="twitter:image" content="https://implemento.ai/assets/implemento-logo-banner.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "I.D.E.A. — Implemento Design Execution Agent",
+      "url": "https://implemento.ai/idea/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "description": "Mobile-optimized browser AI execution agent powered by Gemini 4 Neon High and live models.dev multi-LLM switching, featuring file uploads, Command/Prompt toggles, and 3 free guest tasks.",
+      "author": {
+        "@type": "Person",
+        "name": "Darien Baker"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Guest Free Preview (3 Tasks)",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "7-Day I.D.E.A. Trial",
+          "price": "1",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Starter Plan",
+          "price": "19",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Expert Plan (15 Workflows)",
+          "price": "99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "All-Access Membership (All Workflows + I.D.E.A. Free)",
+          "price": "199",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://implemento.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "I.D.E.A. Agent",
+          "item": "https://implemento.ai/idea/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- IMPLEMENTO-SEO-AEO-GEO-END -->
 </head>
 <body>
   <div class="idea-shell">
-    <!-- Workspace Top Bar (Clean LLM Interface; hides free-tier banner once user starts chatting) -->
+    <!-- Mobile-Optimized Workspace Top Bar -->
     <header class="idea-topbar">
       <div class="tb-left">
-        <button type="button" class="tb-btn" id="mobileSidebarBtn" style="display:none;" aria-label="Toggle Sidebar">☰</button>
+        <button type="button" class="tb-btn mobile-menu-btn" id="mobileSidebarBtn" aria-label="Toggle Workflows Sidebar">☰ Skills</button>
         <a href="../" class="tb-brand">
           <img src="../assets/implemento-icon.png" alt="implemento.ai" />
           <span>implemento.ai</span>
@@ -27,7 +110,8 @@
       </div>
 
       <nav class="tb-nav" aria-label="Platform Navigation">
-        <a href="../marketplace/">Marketplace (49)</a>
+        <a href="../marketplace/">Marketplace</a>
+        <a href="../sell/">Sell Workflows</a>
         <a href="../how-it-works/">How It Works</a>
         <a href="../blog/">Blog</a>
         <a href="../start/">Pricing &amp; Trial</a>
@@ -41,14 +125,16 @@
       </div>
     </header>
 
+    <div class="mobile-sb-backdrop" id="mobileSbBackdrop"></div>
+
     <!-- 3-Pane Full-Page Agent Workspace -->
     <div class="idea-body">
-      <!-- Left Sidebar: Agent Task Bar & 49-Workflow Library -->
+      <!-- Left Sidebar: Agent Task Bar & Dynamic Workflow Library -->
       <aside class="sidebar" id="ideaSidebar" aria-label="I.D.E.A. Agent Task Bar">
         <div class="sb-top">
           <button type="button" class="new-task-btn" id="newTaskBtn">+ New Agent Task</button>
           <div class="sb-tabs">
-            <button type="button" class="sb-tab active" data-tab="workflows">Workflows (49)</button>
+            <button type="button" class="sb-tab active" data-tab="workflows">Workflows</button>
             <button type="button" class="sb-tab" data-tab="tasks">Tasks &amp; Steps</button>
           </div>
         </div>
@@ -56,9 +142,9 @@
         <div class="sb-scroll" id="tabWorkflows">
           <div class="sb-section-head">
             <span>WORKFLOW SIDEBAR</span>
-            <span id="wfCountLabel">0 / 49 UNLOCKED</span>
+            <span id="wfCountLabel">UNLOCKED</span>
           </div>
-          <input type="search" class="wf-search" id="wfSearch" placeholder="Search 49 workflows..." />
+          <input type="search" class="wf-search" id="wfSearch" placeholder="Search workflows..." />
           <div id="wfList" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
 
@@ -77,7 +163,7 @@
             <img class="welcome-logo" src="../assets/implemento-icon.png" alt="I.D.E.A." />
             <h1>Meet <em>I.D.E.A.</em> — Implemento Design Execution Agent</h1>
             <p>
-              Ask anything, build software, write scripts, design pages, analyze financials, or chain Implemento workflows directly from your sidebar. Powered by Gemini 4 Neon High and models.dev.
+              Upload files, build production code, design apps, analyze data, or run any Implemento workflow directly from your sidebar. Powered by Gemini 4 Neon High and frontier models via models.dev.
             </p>
             <div class="starter-grid">
               <div class="starter-card" data-prompt="Write a complete, production-ready HTML/CSS/JS SaaS pricing section with monthly/annual toggle and Stripe checkout buttons.">
@@ -95,44 +181,50 @@
                 <div class="sc-title">Architect ClickHouse + SQL Schema</div>
                 <div class="sc-desc">Cardinality-sorted keys, LowCardinality codecs &amp; fast rollups.</div>
               </div>
-              <div class="starter-card" data-prompt="Create a 6-scene 60-second 3D product explainer script with hook, pain point, UI proof beats, and closing CTA for a B2B FinTech startup.">
-                <div class="sc-tag">VIDEO AI · 3D EXPLAINERS</div>
-                <div class="sc-title">Script a 60s 3D Product Video</div>
-                <div class="sc-desc">Conversion-engineered scene breakdown &amp; synced voiceover copy.</div>
+              <div class="starter-card" data-prompt="Create a Reddit and X growth strategy plus a 60-second AI avatar talking-head video script to launch our new SaaS workflow tool.">
+                <div class="sc-tag">GROWTH · VIDEO &amp; SOCIAL AI</div>
+                <div class="sc-title">Launch Growth &amp; Avatar Video Plan</div>
+                <div class="sc-desc">Combine Reddit lead tracking, X threads &amp; AI talking-head scripts.</div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="composer-wrap">
-          <div class="composer-inner">
+          <div class="composer-inner" id="composerBox">
             <div class="attached-strip" id="attachedStrip"></div>
             <div class="composer-row">
-              <textarea id="promptInput" class="composer-input" rows="2" placeholder="Message I.D.E.A. — build code, plan systems, analyze data, or run a workflow..."></textarea>
+              <textarea id="promptInput" class="composer-input" rows="2" placeholder="Message I.D.E.A. or drop files here to analyze, build, or execute..."></textarea>
               <button type="button" class="send-btn" id="sendBtn">Run ↗</button>
             </div>
             <div class="composer-foot">
-              <!-- Live Model Selector Dropdown (Gemini 4 Neon High + models.dev) -->
-              <div class="model-picker-wrap">
-                <button type="button" class="model-picker-btn" id="modelPickerBtn" aria-expanded="false">
-                  <span class="mp-dot"></span>
-                  <span id="activeModelLabel">Gemini 4 Neon High</span>
-                  <span class="mp-badge" id="activeModelCtx">1M</span>
-                  <span>▾</span>
-                </button>
-                <div class="model-dropdown" id="modelDropdown" role="listbox">
-                  <div class="md-head">
-                    <input type="search" class="md-search" id="modelSearch" placeholder="Search Gemini 4 & models.dev LLMs..." />
-                    <button type="button" class="md-key-btn" id="openApiKeysBtn">⚙ API Keys</button>
-                  </div>
-                  <div class="md-list" id="modelList"></div>
-                  <div class="md-foot">
-                    <span>Catalog synced with <a href="https://models.dev/" target="_blank" rel="noopener">models.dev ↗</a></span>
-                    <button type="button" id="syncModelsBtn" style="background:none;border:none;color:#7DD3FC;font-size:11px;cursor:pointer;font-weight:600;">↻ Live Sync</button>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <!-- File Upload inside Chat Box -->
+                <input type="file" id="chatFileInput" multiple hidden accept=".md,.txt,.json,.csv,.js,.ts,.jsx,.tsx,.py,.html,.css,.sql,.yaml,.yml,.xml,.pdf,.png,.jpg,.jpeg,.webp" />
+                <button type="button" class="upload-btn" id="uploadFileBtn" title="Upload files for I.D.E.A. to work with">📎 Upload</button>
+
+                <!-- Live Model Selector Dropdown (Gemini 4 Neon High + models.dev) -->
+                <div class="model-picker-wrap">
+                  <button type="button" class="model-picker-btn" id="modelPickerBtn" aria-expanded="false">
+                    <span class="mp-dot"></span>
+                    <span id="activeModelLabel">Gemini 4 Neon High</span>
+                    <span class="mp-badge" id="activeModelCtx">1M</span>
+                    <span>▾</span>
+                  </button>
+                  <div class="model-dropdown" id="modelDropdown" role="listbox">
+                    <div class="md-head">
+                      <input type="search" class="md-search" id="modelSearch" placeholder="Search Gemini 4 & models.dev LLMs..." />
+                      <button type="button" class="md-key-btn" id="openApiKeysBtn">⚙ API Keys</button>
+                    </div>
+                    <div class="md-list" id="modelList"></div>
+                    <div class="md-foot">
+                      <span>Catalog synced with <a href="https://models.dev/" target="_blank" rel="noopener">models.dev ↗</a></span>
+                      <button type="button" id="syncModelsBtn" style="background:none;border:none;color:#7DD3FC;font-size:11px;cursor:pointer;font-weight:600;">↻ Live Sync</button>
+                    </div>
                   </div>
                 </div>
               </div>
-              <span>Enter to send · Shift+Enter for new line</span>
+              <span class="composer-hint-desk">Enter to send · Drop files to attach</span>
             </div>
           </div>
         </div>
@@ -154,7 +246,7 @@
     <div class="paywall-box iframe-mode" id="paywallInner"></div>
   </div>
 
-  <!-- OPTIONAL PROVIDER API KEYS MODAL (BYOK for Live models.dev Calls) -->
+  <!-- OPTIONAL PROVIDER API KEYS MODAL (BYOK for Other models.dev LLMs) -->
   <div class="auth-overlay" id="keysOverlay" role="dialog" aria-modal="true" aria-label="LLM API Key Settings">
     <div class="auth-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -162,12 +254,13 @@
         <button type="button" class="pw-login-link" id="keysCloseBtn">✕ Close</button>
       </div>
       <p style="font-size:13px;color:#94A3B8;line-height:1.55;margin-bottom:14px;">
-        Optional: connect your own API key (stored locally in your browser only) to route live completions directly to Google Gemini 4 or any <a href="https://models.dev/" target="_blank" style="color:#38BDF8;text-decoration:underline;">models.dev</a> provider.
+        I.D.E.A. runs on Gemini 4 by default. Add your own API key (stored locally in your browser only) to unlock direct calls to any external <a href="https://models.dev/" target="_blank" style="color:#38BDF8;text-decoration:underline;">models.dev</a> provider.
       </p>
       <form class="pw-form" id="keysForm">
-        <input class="pw-input" id="keyGoogle" type="password" placeholder="Google Gemini API Key (Gemini 4 Neon High / Carbon / Argon)" />
+        <input class="pw-input" id="keyGoogle" type="password" placeholder="Google Gemini API Key (Optional Override)" />
         <input class="pw-input" id="keyOpenRouter" type="password" placeholder="OpenRouter API Key (All models.dev LLMs in one key)" />
         <input class="pw-input" id="keyOpenAI" type="password" placeholder="OpenAI API Key (Optional)" />
+        <input class="pw-input" id="keyAnthropic" type="password" placeholder="Anthropic API Key (Optional)" />
         <button type="submit" class="pw-cta" style="margin-top:4px;">Save Provider Keys</button>
       </form>
     </div>
@@ -183,16 +276,12 @@
       <div id="accountSummary" style="font-size:13.5px;color:#CBD5E1;line-height:1.6;margin-bottom:18px;"></div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <a href="../start/" class="pw-cta" style="text-align:center;">Upgrade Plan / Unlock More Workflows →</a>
+        <a href="../sell/" class="tc-sub-btn" style="text-align:center;display:block;">Contributor Seller Dashboard →</a>
         <button type="button" class="tc-sub-btn" id="authLogoutBtn">Sign Out</button>
       </div>
     </div>
   </div>
 
-  <script>
-    if (window.matchMedia("(max-width: 780px)").matches) {
-      document.getElementById("mobileSidebarBtn").style.display = "inline-flex";
-    }
-  </script>
   <script type="module" src="../js/idea-agent.js"></script>
 </body>
 </html>

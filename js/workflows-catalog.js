@@ -1,5 +1,5 @@
-// Implemento AI Workflow Infrastructure Marketplace Catalog (49 Workflows)
-// Total individual catalog value: $11,642.93 | All-Access Membership: $199/month
+// Implemento AI Workflow Infrastructure Marketplace Catalog
+// Total standalone catalog value: $13,483+ | All-Access Membership: $199/month
 export const MEMBERSHIP_OFFER = {
   id: 'all-access-membership',
   slug: 'all-access-membership',
@@ -7,9 +7,9 @@ export const MEMBERSHIP_OFFER = {
   price: 199,
   priceDisplay: '$199/mo',
   cadence: 'monthly',
-  workflowCount: 49,
-  catalogValueDisplay: '$11,643+',
-  tagline: 'Unlock all 49 AI infrastructure workflows + every new drop for one flat monthly pass.',
+  workflowCount: 65,
+  catalogValueDisplay: '$13,483+',
+  tagline: 'Unlock the entire AI infrastructure workflow library + I.D.E.A. FREE + every new drop for one flat monthly pass.',
 };
 
 export const WORKFLOW_CATEGORIES = [
@@ -21,7 +21,7 @@ export const WORKFLOW_CATEGORIES = [
   { id: 'growth', label: 'SEO, Content & Finance' },
 ];
 
-export const WORKFLOW_CATALOG = [
+const CORE_WORKFLOWS = [
   {
     "id": 1,
     "num": "01",
@@ -65,7 +65,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill claude-skills-library"
   },
   {
     "id": 2,
@@ -111,7 +112,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill saas-3d-explainer-factory"
   },
   {
     "id": 3,
@@ -158,7 +160,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill longcat-webinar-studio"
   },
   {
     "id": 4,
@@ -203,7 +206,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill ml-pipeline"
   },
   {
     "id": 5,
@@ -250,7 +254,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill hyperframes"
   },
   {
     "id": 6,
@@ -297,7 +302,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill clickhouse-architecture-advisor"
   },
   {
     "id": 7,
@@ -342,7 +348,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill agent-workflows-pro"
   },
   {
     "id": 8,
@@ -386,7 +393,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill multifamily-financial-analysis"
   },
   {
     "id": 9,
@@ -430,7 +438,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill longcat-h200-music-video"
   },
   {
     "id": 10,
@@ -477,7 +486,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill database-lookup"
   },
   {
     "id": 11,
@@ -521,7 +531,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill ecc-engineering-excellence"
   },
   {
     "id": 12,
@@ -568,7 +579,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill clipify"
   },
   {
     "id": 13,
@@ -615,7 +627,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill product-page-builder"
   },
   {
     "id": 14,
@@ -662,7 +675,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill scrapling"
   },
   {
     "id": 15,
@@ -704,7 +718,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill cinematic-identity-action-video"
   },
   {
     "id": 16,
@@ -749,7 +764,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill n8n-mcp-tools-expert"
   },
   {
     "id": 17,
@@ -796,7 +812,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill fastgpu"
   },
   {
     "id": 18,
@@ -837,7 +854,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill business-website-launchpad"
   },
   {
     "id": 19,
@@ -882,7 +900,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill pdf-to-dashboard"
   },
   {
     "id": 20,
@@ -926,7 +945,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill agent-reach"
   },
   {
     "id": 21,
@@ -967,7 +987,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill stock-analysis"
   },
   {
     "id": 22,
@@ -1007,7 +1028,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill workflow"
   },
   {
     "id": 23,
@@ -1050,7 +1072,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill seo-audit"
   },
   {
     "id": 24,
@@ -1095,7 +1118,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill statistical-power"
   },
   {
     "id": 25,
@@ -1139,7 +1163,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill seo-competitor-analysis"
   },
   {
     "id": 26,
@@ -1179,7 +1204,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill chrome-devtools"
   },
   {
     "id": 27,
@@ -1220,7 +1246,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill backlink-analysis"
   },
   {
     "id": 28,
@@ -1260,7 +1287,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill dispatching-parallel-agents"
   },
   {
     "id": 29,
@@ -1302,7 +1330,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill website-traffic-checker"
   },
   {
     "id": 30,
@@ -1349,7 +1378,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill humanizer"
   },
   {
     "id": 31,
@@ -1389,7 +1419,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill source-management"
   },
   {
     "id": 32,
@@ -1431,7 +1462,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill internet-skill-finder"
   },
   {
     "id": 33,
@@ -1472,7 +1504,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill platform-handoff-report"
   },
   {
     "id": 34,
@@ -1512,7 +1545,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill validate-data"
   },
   {
     "id": 35,
@@ -1553,7 +1587,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill superpowers"
   },
   {
     "id": 36,
@@ -1595,7 +1630,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill listicle-blog-writer"
   },
   {
     "id": 37,
@@ -1637,7 +1673,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill alternative-blog-writer"
   },
   {
     "id": 38,
@@ -1677,7 +1714,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill website-ui-standards"
   },
   {
     "id": 39,
@@ -1717,7 +1755,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill search-strategy"
   },
   {
     "id": 40,
@@ -1764,7 +1803,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill financial-analysis"
   },
   {
     "id": 41,
@@ -1806,7 +1846,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill ai-prediction-market"
   },
   {
     "id": 42,
@@ -1850,7 +1891,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill clone-website"
   },
   {
     "id": 43,
@@ -1891,7 +1933,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill marketing-skills"
   },
   {
     "id": 44,
@@ -1938,7 +1981,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill content-gap-analysis"
   },
   {
     "id": 45,
@@ -1978,7 +2022,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill ebook-product-launch"
   },
   {
     "id": 46,
@@ -2019,7 +2064,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill agent-mail"
   },
   {
     "id": 47,
@@ -2063,7 +2109,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill youtube-video-research"
   },
   {
     "id": 48,
@@ -2103,7 +2150,8 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
-    ]
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill excel-generator"
   },
   {
     "id": 49,
@@ -2143,6 +2191,711 @@ export const WORKFLOW_CATALOG = [
       "OpenAI Codex",
       "Gemini CLI",
       "OpenClaw"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill yc-pitch-deck-format"
+  },
+  {
+    "id": 50,
+    "num": "50",
+    "slug": "ai-music",
+    "title": "AI Music & Soundtrack Producer",
+    "backdropWord": "SOUND",
+    "category": "video",
+    "categoryLabel": "Video & Creative AI",
+    "price": 79,
+    "priceDisplay": "$79",
+    "compareAtPrice": 149,
+    "compareAtDisplay": "$149",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Generate vocal songs, instrumentals, ad jingles, game loops & multilingual covers via CLI.",
+    "summary": "Selects the optimal music generation backend based on vocal vs. instrumental intent, mood, tempo, and licensing goals, then ships documented prompting patterns and exact CLI audio render pipelines.",
+    "processSteps": [
+      "Classify vocal, instrumental, jingle, or loop intent and BPM targets",
+      "Select best-fit audio model and apply structured arrangement prompting",
+      "Render mastered WAV/MP3 tracks ready for ads, games, or video scores"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill ai-music",
+    "agentPrompt": "Use ai-music to produce a 45-second upbeat cinematic tech launch soundtrack with clean stems and a 10-second ad jingle cut.",
+    "fileCount": 3,
+    "packageSizeKb": 14.6,
+    "includedFiles": [
+      "SKILL.md",
+      "references/prompt-patterns.md",
+      "scripts/render_track.sh"
+    ],
+    "bgGradient": "linear-gradient(155deg, #3B1D5E 0%, #24113B 55%, #12081F 100%)",
+    "accent": "#C084FC",
+    "wordColor": "rgba(255,255,255,0.20)",
+    "productUrl": "./workflows/ai-music/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 51,
+    "num": "51",
+    "slug": "ai-avatar-video",
+    "title": "AI Avatar & Talking Head Studio",
+    "backdropWord": "AVATAR",
+    "category": "video",
+    "categoryLabel": "Video & Creative AI",
+    "price": 199,
+    "priceDisplay": "$199",
+    "compareAtPrice": 349,
+    "compareAtDisplay": "$349",
+    "featuredOnHome": true,
+    "featuredOnRunway": false,
+    "tagline": "Create lip-synced AI spokesperson avatars, UGC explainers & talking-head product demos.",
+    "summary": "Automates script-to-avatar production from a static portrait or persona brief, handling facial expression cues, neural voice sync, and broadcast 1080p MP4 assembly without studio shoots.",
+    "processSteps": [
+      "Prepare presenter portrait, voice persona, and timed conversion script",
+      "Run lip-sync and facial motion synthesis with studio audio alignment",
+      "Export clean 16:9 or 9:16 talking-head videos with burnt-in captions"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill ai-avatar-video",
+    "agentPrompt": "Use ai-avatar-video to script and generate a 45-second talking-head SaaS onboarding welcome video with synced captions.",
+    "fileCount": 4,
+    "packageSizeKb": 18.2,
+    "includedFiles": [
+      "SKILL.md",
+      "references/avatar-models.md",
+      "references/lip-sync-qa.md",
+      "scripts/avatar_pipeline.py"
+    ],
+    "bgGradient": "linear-gradient(155deg, #1E3A5F 0%, #13253E 55%, #0A1424 100%)",
+    "accent": "#38BDF8",
+    "wordColor": "rgba(255,255,255,0.22)",
+    "productUrl": "./workflows/ai-avatar-video/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 52,
+    "num": "52",
+    "slug": "ai-video-generation",
+    "title": "AI Cinematic Video Generation Engine",
+    "backdropWord": "MOTION",
+    "category": "video",
+    "categoryLabel": "Video & Creative AI",
+    "price": 249,
+    "priceDisplay": "$249",
+    "compareAtPrice": 449,
+    "compareAtDisplay": "$449",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Text-to-video, image-to-video, camera choreography & multi-shot storyboard pipelines.",
+    "summary": "Orchestrates shot-by-shot generative video production with consistent subject framing, camera movement verbs, lighting continuity, and FFmpeg assembly for commercial ads and social reels.",
+    "processSteps": [
+      "Break creative brief into 4-to-6 camera-directed visual shot cards",
+      "Generate consistent motion clips via image-referenced or text-to-video APIs",
+      "Stitch, grade, and master final 1080p MP4 deliverables"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill ai-video-generation",
+    "agentPrompt": "Use ai-video-generation to storyboard and direct a 5-shot cinematic launch teaser with camera movement prompts and FFmpeg assembly.",
+    "fileCount": 4,
+    "packageSizeKb": 21.4,
+    "includedFiles": [
+      "SKILL.md",
+      "references/camera-motion.md",
+      "references/continuity.md",
+      "scripts/stitch_shots.sh"
+    ],
+    "bgGradient": "linear-gradient(155deg, #4A1935 0%, #2C0F20 55%, #160710 100%)",
+    "accent": "#F472B6",
+    "wordColor": "rgba(255,255,255,0.20)",
+    "productUrl": "./workflows/ai-video-generation/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 53,
+    "num": "53",
+    "slug": "ai-image-generation",
+    "title": "AI Studio Image & Brand Visuals",
+    "backdropWord": "VISUAL",
+    "category": "video",
+    "categoryLabel": "Video & Creative AI",
+    "price": 89,
+    "priceDisplay": "$89",
+    "compareAtPrice": 169,
+    "compareAtDisplay": "$169",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Photorealistic product photography, ad creatives, editorial heroes & brand-locked art.",
+    "summary": "Replaces hit-or-miss image prompting with structured art-direction matrices covering lens focal lengths, lighting rigs, brand hex locks, negative constraints, and batch aspect-ratio exports.",
+    "processSteps": [
+      "Lock brand palette, camera lens spec, and lighting direction tokens",
+      "Generate multi-variant product hero and ad creative batches",
+      "Run automated composition QA and export web-optimized PNG/WebP sets"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill ai-image-generation",
+    "agentPrompt": "Use ai-image-generation to produce 4 cohesive studio hero photographs and 3 paid-social ad creatives locked to our brand palette.",
+    "fileCount": 3,
+    "packageSizeKb": 12.8,
+    "includedFiles": [
+      "SKILL.md",
+      "references/lighting-lenses.md",
+      "references/brand-consistency.md"
+    ],
+    "bgGradient": "linear-gradient(155deg, #523318 0%, #331F0E 55%, #190F07 100%)",
+    "accent": "#FBBF24",
+    "wordColor": "rgba(255,255,255,0.20)",
+    "productUrl": "./workflows/ai-image-generation/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 54,
+    "num": "54",
+    "slug": "frontend-design",
+    "title": "Frontend Design System Architect",
+    "backdropWord": "CRAFT",
+    "category": "engineering",
+    "categoryLabel": "Engineering & Product Web",
+    "price": 149,
+    "priceDisplay": "$149",
+    "compareAtPrice": 279,
+    "compareAtDisplay": "$279",
+    "featuredOnHome": true,
+    "featuredOnRunway": false,
+    "tagline": "Eliminate generic AI templates with intentional typography, color tokens & motion craft.",
+    "summary": "Directs AI coding agents to design distinctive, production-grade web interfaces by establishing a clear aesthetic system, typographic scale, spatial rhythm, and purposeful CSS choreography before writing JSX or HTML.",
+    "processSteps": [
+      "Define deliberate visual direction, font pairing, and semantic CSS tokens",
+      "Architect responsive component hierarchy with asymmetric visual tension",
+      "Audit spacing, contrast, micro-interactions, and mobile breakpoints"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill frontend-design",
+    "agentPrompt": "Use frontend-design to redesign this landing page with an editorial Silicon Valley design system, custom typography tokens, and zero generic card clutter.",
+    "fileCount": 3,
+    "packageSizeKb": 16.5,
+    "includedFiles": [
+      "SKILL.md",
+      "references/typography-scale.md",
+      "references/motion-choreography.md"
+    ],
+    "bgGradient": "linear-gradient(155deg, #1B3B36 0%, #102421 55%, #081211 100%)",
+    "accent": "#34D399",
+    "wordColor": "rgba(255,255,255,0.22)",
+    "productUrl": "./workflows/frontend-design/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 55,
+    "num": "55",
+    "slug": "ui-taste",
+    "title": "UI Taste & Visual Polish Auditor",
+    "backdropWord": "TASTE",
+    "category": "engineering",
+    "categoryLabel": "Engineering & Product Web",
+    "price": 59,
+    "priceDisplay": "$59",
+    "compareAtPrice": 119,
+    "compareAtDisplay": "$119",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "High-taste visual critique catching spacing flaws, contrast drift & amateur UI habits.",
+    "summary": "Runs a strict staff-designer critique over screenshots or live DOM trees, flagging cramped padding, muddy hierarchy, orphan lines, weak CTAs, and inconsistent radii with exact CSS fixes.",
+    "processSteps": [
+      "Inspect rendered desktop and 390px mobile views against visual taste rubric",
+      "Rank high-impact spacing, typography, and hierarchy defects",
+      "Apply surgical CSS patches and re-verify rendered polish"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill ui-taste",
+    "agentPrompt": "Use ui-taste to audit our dashboard UI for typography, spacing rhythm, and contrast flaws, then patch the top 8 fixes.",
+    "fileCount": 2,
+    "packageSizeKb": 9.4,
+    "includedFiles": [
+      "SKILL.md",
+      "references/taste-rubric.md"
+    ],
+    "bgGradient": "linear-gradient(155deg, #2D2A32 0%, #1C1A20 55%, #0F0E12 100%)",
+    "accent": "#E879F9",
+    "wordColor": "rgba(255,255,255,0.20)",
+    "productUrl": "./workflows/ui-taste/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 56,
+    "num": "56",
+    "slug": "design-mobile-apps",
+    "title": "Mobile App UI & Prototype Designer",
+    "backdropWord": "MOBILE",
+    "category": "engineering",
+    "categoryLabel": "Engineering & Product Web",
+    "price": 179,
+    "priceDisplay": "$179",
+    "compareAtPrice": 329,
+    "compareAtDisplay": "$329",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Go from plain product brief to polished iOS & Android multi-screen app designs in minutes.",
+    "summary": "Translates mobile product concepts into coherent native-feel screen flows, bottom tab architectures, thumb-zone ergonomics, and React Native / SwiftUI / HTML interactive mockups.",
+    "processSteps": [
+      "Map core user journeys into a complete mobile screen architecture",
+      "Design iOS and Android screens obeying safe-area and thumb-zone rules",
+      "Export interactive clickable prototypes and component handoff tokens"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill design-mobile-apps",
+    "agentPrompt": "Use design-mobile-apps to design a 6-screen mobile onboarding, home feed, and checkout flow with thumb-friendly navigation.",
+    "fileCount": 4,
+    "packageSizeKb": 19.8,
+    "includedFiles": [
+      "SKILL.md",
+      "references/ios-android-ergonomics.md",
+      "references/screen-flows.md",
+      "templates/mobile-shell.html"
+    ],
+    "bgGradient": "linear-gradient(155deg, #1E2942 0%, #121A2C 55%, #090D17 100%)",
+    "accent": "#60A5FA",
+    "wordColor": "rgba(255,255,255,0.22)",
+    "productUrl": "./workflows/design-mobile-apps/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 57,
+    "num": "57",
+    "slug": "prototype",
+    "title": "Rapid Interactive Product Prototyper",
+    "backdropWord": "PROTO",
+    "category": "engineering",
+    "categoryLabel": "Engineering & Product Web",
+    "price": 69,
+    "priceDisplay": "$69",
+    "compareAtPrice": 129,
+    "compareAtDisplay": "$129",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Turn raw feature specs into clickable, stateful browser prototypes ready for user testing.",
+    "summary": "Compresses two weeks of Figma wireframing into a single afternoon by generating realistic interactive prototypes with seeded mock data, live state transitions, and zero backend blockers.",
+    "processSteps": [
+      "Distill product idea into 3 testable core user interactions",
+      "Scaffold a zero-dependency clickable prototype with realistic state",
+      "Package shareable preview link and user-testing script"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill prototype",
+    "agentPrompt": "Use prototype to build a clickable stateful prototype of our customer onboarding wizard ready for 5 user interviews.",
+    "fileCount": 2,
+    "packageSizeKb": 11.2,
+    "includedFiles": [
+      "SKILL.md",
+      "references/prototype-patterns.md"
+    ],
+    "bgGradient": "linear-gradient(155deg, #27374D 0%, #182333 55%, #0D141E 100%)",
+    "accent": "#93C5FD",
+    "wordColor": "rgba(255,255,255,0.20)",
+    "productUrl": "./workflows/prototype/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 58,
+    "num": "58",
+    "slug": "git-guardrails",
+    "title": "Git Guardrails & Safety Hook Suite",
+    "backdropWord": "GUARD",
+    "category": "engineering",
+    "categoryLabel": "Engineering & Product Web",
+    "price": 29,
+    "priceDisplay": "$29",
+    "compareAtPrice": 69,
+    "compareAtDisplay": "$69",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "PreToolUse hooks blocking destructive force-pushes, hard resets & leaked secrets automatically.",
+    "summary": "Installs battle-tested Git safety hooks that intercept dangerous agent commands like git push --force, git reset --hard, git clean -fd, and accidental .env commits before they ever touch your repo.",
+    "processSteps": [
+      "Install PreToolUse command interceptor and protected branch rules",
+      "Configure secret-pattern scanning on staged diffs",
+      "Verify safe rollback paths and automated hook dry-runs"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill git-guardrails",
+    "agentPrompt": "Use git-guardrails to install PreToolUse git protection hooks blocking force pushes, hard resets, and secret leaks on main.",
+    "fileCount": 3,
+    "packageSizeKb": 8.7,
+    "includedFiles": [
+      "SKILL.md",
+      "hooks/pre-tool-git-guard.sh",
+      "references/blocked-patterns.md"
+    ],
+    "bgGradient": "linear-gradient(155deg, #4B1D1D 0%, #2D1111 55%, #170808 100%)",
+    "accent": "#F87171",
+    "wordColor": "rgba(255,255,255,0.20)",
+    "productUrl": "./workflows/git-guardrails/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 59,
+    "num": "59",
+    "slug": "reddit-automation",
+    "title": "Reddit Lead & Community Growth Engine",
+    "backdropWord": "REDDIT",
+    "category": "growth",
+    "categoryLabel": "SEO, Content & Finance",
+    "price": 129,
+    "priceDisplay": "$129",
+    "compareAtPrice": 249,
+    "compareAtDisplay": "$249",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Discover high-intent Reddit buyers, track thread memory & draft authentic helpful replies.",
+    "summary": "Monitors target subreddits for genuine pain-point threads where prospects ask for recommendations, deduplicates read history, and crafts non-spammy value-first responses that drive inbound signups.",
+    "processSteps": [
+      "Monitor target subreddits and intent keywords with thread deduplication",
+      "Score buyer intent and verify subreddit moderation rules",
+      "Draft helpful practitioner replies with natural product mentions"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill reddit-automation",
+    "agentPrompt": "Use reddit-automation to identify the top 15 high-intent SaaS buyer threads this week and draft value-first replies.",
+    "fileCount": 3,
+    "packageSizeKb": 15.1,
+    "includedFiles": [
+      "SKILL.md",
+      "references/subreddit-rules.md",
+      "scripts/thread_tracker.py"
+    ],
+    "bgGradient": "linear-gradient(155deg, #5C2812 0%, #3A180B 55%, #1D0B05 100%)",
+    "accent": "#FB923C",
+    "wordColor": "rgba(255,255,255,0.20)",
+    "productUrl": "./workflows/reddit-automation/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 60,
+    "num": "60",
+    "slug": "twitter-automation",
+    "title": "X / Twitter Growth & Thread Automator",
+    "backdropWord": "VIRAL",
+    "category": "growth",
+    "categoryLabel": "SEO, Content & Finance",
+    "price": 119,
+    "priceDisplay": "$119",
+    "compareAtPrice": 229,
+    "compareAtDisplay": "$229",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "High-retention X threads, reply pipelines, hook testing & founder distribution loops.",
+    "summary": "Turns product launches, customer wins, and technical insights into crisp, non-cringe X threads and daily engagement queues engineered for bookmark velocity and profile click-throughs.",
+    "processSteps": [
+      "Extract contrarian hooks and proof metrics from raw notes or URLs",
+      "Structure punchy thread arcs with visual callouts and soft CTAs",
+      "Build a weekly reply and distribution calendar with analytics tracking"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill twitter-automation",
+    "agentPrompt": "Use twitter-automation to convert our latest blog post into a 7-tweet high-retention launch thread plus 10 daily engagement replies.",
+    "fileCount": 3,
+    "packageSizeKb": 13.4,
+    "includedFiles": [
+      "SKILL.md",
+      "references/hook-library.md",
+      "references/distribution-loop.md"
+    ],
+    "bgGradient": "linear-gradient(155deg, #162336 0%, #0E1624 55%, #070B12 100%)",
+    "accent": "#38BDF8",
+    "wordColor": "rgba(255,255,255,0.20)",
+    "productUrl": "./workflows/twitter-automation/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 61,
+    "num": "61",
+    "slug": "agent-browser",
+    "title": "Agent Browser Full Web Automation",
+    "backdropWord": "BROWSE",
+    "category": "agents",
+    "categoryLabel": "Agents & Orchestration",
+    "price": 149,
+    "priceDisplay": "$149",
+    "compareAtPrice": 279,
+    "compareAtDisplay": "$279",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Full deterministic browser automation: navigate, click, fill forms, extract & screenshot.",
+    "summary": "Equips AI agents with fast, structured browser control for QA testing, form submissions, multi-step portal workflows, DOM extraction, and automated visual regression snapshots.",
+    "processSteps": [
+      "Launch clean isolated browser session with deterministic element refs",
+      "Execute multi-step navigation, form entry, and authenticated assertions",
+      "Capture structured JSON extractions and proof screenshots"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill agent-browser",
+    "agentPrompt": "Use agent-browser to test our signup and checkout flow across desktop and mobile, logging any console errors and capturing screenshots.",
+    "fileCount": 3,
+    "packageSizeKb": 16.0,
+    "includedFiles": [
+      "SKILL.md",
+      "references/browser-actions.md",
+      "scripts/qa_runner.mjs"
+    ],
+    "bgGradient": "linear-gradient(155deg, #18364A 0%, #0F2330 55%, #071219 100%)",
+    "accent": "#22D3EE",
+    "wordColor": "rgba(255,255,255,0.22)",
+    "productUrl": "./workflows/agent-browser/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 62,
+    "num": "62",
+    "slug": "browser-use",
+    "title": "Vision-Driven Browser Use Agent",
+    "backdropWord": "VISION",
+    "category": "agents",
+    "categoryLabel": "Agents & Orchestration",
+    "price": 169,
+    "priceDisplay": "$169",
+    "compareAtPrice": 319,
+    "compareAtDisplay": "$319",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Visual browser automation that interacts with complex web apps based on what it sees.",
+    "summary": "Combines multimodal visual page grounding with resilient DOM actions so agents can navigate canvas apps, nested shadow DOMs, and dynamic third-party SaaS dashboards without brittle selectors.",
+    "processSteps": [
+      "Capture annotated visual bounding boxes across interactive controls",
+      "Plan resilient click, scroll, and typing actions from live screen state",
+      "Verify task completion visually and return structured result payload"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill browser-use",
+    "agentPrompt": "Use browser-use to visually inspect our web app dashboard, complete an interactive report export, and verify the rendered table.",
+    "fileCount": 3,
+    "packageSizeKb": 17.4,
+    "includedFiles": [
+      "SKILL.md",
+      "references/visual-grounding.md",
+      "scripts/vision_agent.py"
+    ],
+    "bgGradient": "linear-gradient(155deg, #272052 0%, #191438 55%, #0D0A1E 100%)",
+    "accent": "#818CF8",
+    "wordColor": "rgba(255,255,255,0.22)",
+    "productUrl": "./workflows/browser-use/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 63,
+    "num": "63",
+    "slug": "skill-creator",
+    "title": "AI Skill Creator, Tester & Publisher",
+    "backdropWord": "BUILD",
+    "category": "agents",
+    "categoryLabel": "Agents & Orchestration",
+    "price": 99,
+    "priceDisplay": "$99",
+    "compareAtPrice": 189,
+    "compareAtDisplay": "$189",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Scaffold, benchmark-test & package custom SKILL.md workflows ready to deploy or sell.",
+    "summary": "Turns any repeatable business process or engineering SOP into a clean, agent-discoverable SKILL.md package complete with YAML frontmatter, eval test cases, and marketplace-ready metadata.",
+    "processSteps": [
+      "Interview domain workflow inputs, guardrails, and failure modes",
+      "Generate structured SKILL.md, scripts, and reference templates",
+      "Run dry-run eval prompts and package for Implemento Marketplace or local use"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill skill-creator",
+    "agentPrompt": "Use skill-creator to convert our client onboarding SOP into a tested SKILL.md workflow package ready to publish on implemento.ai.",
+    "fileCount": 3,
+    "packageSizeKb": 14.2,
+    "includedFiles": [
+      "SKILL.md",
+      "templates/SKILL.template.md",
+      "scripts/eval_skill.py"
+    ],
+    "bgGradient": "linear-gradient(155deg, #1E3A2F 0%, #13251E 55%, #09130F 100%)",
+    "accent": "#4ADE80",
+    "wordColor": "rgba(255,255,255,0.22)",
+    "productUrl": "./workflows/skill-creator/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 64,
+    "num": "64",
+    "slug": "systematic-debugging",
+    "title": "Systematic Root-Cause Debugger",
+    "backdropWord": "DEBUG",
+    "category": "engineering",
+    "categoryLabel": "Engineering & Product Web",
+    "price": 39,
+    "priceDisplay": "$39",
+    "compareAtPrice": 79,
+    "compareAtDisplay": "$79",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Hypothesis-driven debugging loop: observe, hypothesize, isolate, verify & prevent.",
+    "summary": "Stops AI agents from randomly guessing fixes. Enforces a disciplined 4-stage incident debugging protocol with minimal reproduction tests, root-cause isolation, and regression proof.",
+    "processSteps": [
+      "Capture exact stack trace, reproduction input, and failing test assertion",
+      "Rank top 3 root-cause hypotheses and bisect state deterministically",
+      "Apply minimal verified fix and lock in permanent regression test"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill systematic-debugging",
+    "agentPrompt": "Use systematic-debugging to isolate the root cause of this intermittent production API timeout and write a regression test.",
+    "fileCount": 2,
+    "packageSizeKb": 10.1,
+    "includedFiles": [
+      "SKILL.md",
+      "references/root-cause-checklist.md"
+    ],
+    "bgGradient": "linear-gradient(155deg, #3B223A 0%, #241423 55%, #120A12 100%)",
+    "accent": "#F472B6",
+    "wordColor": "rgba(255,255,255,0.20)",
+    "productUrl": "./workflows/systematic-debugging/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
+    ]
+  },
+  {
+    "id": 65,
+    "num": "65",
+    "slug": "triage",
+    "title": "Issue Triage & Priority Router",
+    "backdropWord": "TRIAGE",
+    "category": "agents",
+    "categoryLabel": "Agents & Orchestration",
+    "price": 34.99,
+    "priceDisplay": "$34.99",
+    "compareAtPrice": 69.99,
+    "compareAtDisplay": "$69.99",
+    "featuredOnHome": false,
+    "featuredOnRunway": false,
+    "tagline": "Classify bugs, support tickets & backlog items into impact-ranked execution queues.",
+    "summary": "Eliminates chaotic backlogs by scoring incoming GitHub issues, customer bug reports, and feature requests across severity, revenue impact, and engineering effort into clean sprint lanes.",
+    "processSteps": [
+      "Ingest incoming bug reports, tickets, or GitHub issue backlog",
+      "Classify severity, duplicate clusters, and customer impact score",
+      "Output prioritized execution queue with owner routing recommendations"
+    ],
+    "installCommand": "npx skills add implemento-ai/skills --skill triage",
+    "agentPrompt": "Use triage to classify these 25 customer bug reports by severity and revenue impact into an immediate P0-P2 sprint plan.",
+    "fileCount": 2,
+    "packageSizeKb": 8.9,
+    "includedFiles": [
+      "SKILL.md",
+      "references/severity-matrix.md"
+    ],
+    "bgGradient": "linear-gradient(155deg, #1F3542 0%, #13212A 55%, #091116 100%)",
+    "accent": "#38BDF8",
+    "wordColor": "rgba(255,255,255,0.20)",
+    "productUrl": "./workflows/triage/",
+    "compatibleAgents": [
+      "I.D.E.A. Agent",
+      "Claude Code",
+      "Cursor",
+      "OpenAI Codex",
+      "Gemini CLI",
+      "MCP Agents"
     ]
   }
 ];
+
+// Automatically merges community/contributor uploaded workflows (from /sell/) into the live marketplace & I.D.E.A. catalog!
+function loadContributorWorkflows() {
+  try {
+    if (typeof localStorage === 'undefined') return [];
+    const raw = localStorage.getItem('implemento_contributor_workflows_v1');
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+export const WORKFLOW_CATALOG = [...loadContributorWorkflows(), ...CORE_WORKFLOWS];
+export function getCombinedWorkflowCatalog() {
+  return [...loadContributorWorkflows(), ...CORE_WORKFLOWS];
+}

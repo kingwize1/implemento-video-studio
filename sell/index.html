@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sell Your AI Workflows — implemento.ai Contributor Marketplace</title>
+  <meta name="description" content="Become an implemento.ai Marketplace Contributor. Upload your SKILL.md workflows, set custom pricing, track downloads & payouts, and get featured on the homepage carousel." />
+  <link rel="icon" type="image/png" href="../assets/implemento-icon.png" />
+  <link rel="canonical" href="https://implemento.ai/sell/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F5F2EB;
+      --paper: #FAF7F1;
+      --white: #FFFFFF;
+      --ink: #171614;
+      --muted: #666057;
+      --border: #E0D9CD;
+      --navy: #0B1220;
+      --cyan: #0EA5E9;
+      --emerald: #059669;
+      --accent: #2563EB;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", -apple-system, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--cream); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Shared Top Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 80;
+      height: 68px; padding: 0 28px;
+      background: rgba(245, 242, 235, 0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sh-left { display: flex; align-items: center; gap: 26px; }
+    .sh-brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--serif); font-size: 27px; letter-spacing: -0.02em; }
+    .sh-brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
+    .sh-nav { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .sh-nav a:hover, .sh-nav a.active { color: var(--ink); }
+    .sh-right { display: flex; align-items: center; gap: 12px; position: relative; }
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .dropdown-panel {
+      position: absolute; top: 48px; right: 0; width: 260px; background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 16px; box-shadow: 0 22px 60px rgba(23,22,20,0.16); padding: 8px; display: none; flex-direction: column; gap: 2px; z-index: 120;
+    }
+    .dropdown-panel.open { display: flex; }
+    .dp-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); padding: 8px 12px 4px; }
+    .dp-link { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 500; }
+    .dp-link:hover { background: var(--cream); }
+    .dp-divider { height: 1px; background: var(--border); margin: 6px 8px; }
+    .cta-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px;
+      background: var(--ink); color: #FFFFFF; font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+
+    .container { width: min(1160px, 92vw); margin: 0 auto; }
+
+    /* Hero */
+    .hero { padding: 72px 0 54px; text-align: center; border-bottom: 1px solid var(--border); }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: var(--paper); border: 1px solid var(--border); font-family: var(--mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
+    }
+    h1 { font-family: var(--serif); font-size: clamp(42px, 6vw, 72px); line-height: 0.98; font-weight: 400; max-width: 880px; margin: 0 auto 18px; }
+    h1 em { font-style: italic; color: #1E40AF; }
+    .hero-sub { font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+
+    /* Seller Pricing Grid ($9 Basic vs $49 Pro) */
+    .pricing-sec { padding: 54px 0; border-bottom: 1px solid var(--border); }
+    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 960px; margin: 0 auto; }
+    .plan-card {
+      background: var(--white); border: 1.5px solid var(--border); border-radius: 24px; padding: 34px 30px;
+      display: flex; flex-direction: column; gap: 16px; box-shadow: 0 18px 46px rgba(23,22,20,0.05);
+    }
+    .plan-card.pro {
+      background: var(--navy); color: #F8FAFC; border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 28px 70px rgba(11, 18, 32, 0.24);
+    }
+    .pc-badge {
+      display: inline-block; align-self: flex-start; padding: 5px 11px; border-radius: 999px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      background: #ECE6DA; color: var(--ink);
+    }
+    .plan-card.pro .pc-badge { background: rgba(56, 189, 248, 0.2); color: #7DD3FC; }
+    .pc-name { font-family: var(--serif); font-size: 38px; line-height: 1.04; font-weight: 400; }
+    .pc-price { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .pc-price span { font-size: 15px; font-weight: 500; opacity: 0.7; }
+    .pc-list { list-style: none; display: flex; flex-direction: column; gap: 9px; flex: 1; font-size: 14.5px; line-height: 1.5; }
+    .pc-list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+    .plan-card.pro .pc-list { color: #CBD5E1; }
+    .plan-card.pro .pc-list li::before { color: #34D399; }
+    .pc-btn {
+      width: 100%; padding: 14px 20px; border-radius: 12px; border: none;
+      background: var(--ink); color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .plan-card.pro .pc-btn { background: linear-gradient(90deg, #0EA5E9, #2563EB); }
+    .pc-btn:hover { opacity: 0.93; }
+
+    /* Interactive Contributor Dashboard */
+    .dash-sec { padding: 56px 0 80px; }
+    .dash-shell {
+      background: var(--navy); color: #F8FAFC; border-radius: 26px; padding: 30px;
+      border: 1px solid rgba(56, 189, 248, 0.28); box-shadow: 0 28px 80px rgba(11, 18, 32, 0.2);
+    }
+    .ds-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 22px;
+    }
+    .ds-tier-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6EE7B7; font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+    }
+    .ds-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .ds-tab {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04); color: #94A3B8; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .ds-tab.active { background: #FFFFFF; color: #0F172A; border-color: #FFFFFF; }
+
+    /* Analytics KPIs */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .kpi-box {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 18px;
+    }
+    .kb-lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; color: #94A3B8; text-transform: uppercase; margin-bottom: 6px; }
+    .kb-val { font-size: 30px; font-weight: 800; color: #FFFFFF; line-height: 1.1; }
+    .kb-sub { font-size: 12px; color: #34D399; margin-top: 4px; }
+
+    /* Forms inside Dashboard */
+    .panel-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+    .dark-card {
+      background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 18px; padding: 22px;
+    }
+    .dark-card h3 { font-family: var(--serif); font-size: 28px; font-weight: 400; margin-bottom: 8px; }
+    .dark-card p.hint { font-size: 13px; color: #94A3B8; margin-bottom: 16px; line-height: 1.5; }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .f-grp { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .f-grp label { font-size: 12px; font-weight: 600; color: #CBD5E1; }
+    .d-inp {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: #070B14; border: 1px solid rgba(255,255,255,0.16);
+      color: #FFFFFF; font-size: 13.5px; outline: none;
+    }
+    .d-inp:focus { border-color: #38BDF8; }
+    .drop-zone {
+      border: 1.5px dashed rgba(56, 189, 248, 0.45); border-radius: 12px; padding: 18px;
+      text-align: center; background: rgba(56, 189, 248, 0.06); cursor: pointer; margin-bottom: 12px;
+    }
+    .drop-zone:hover { background: rgba(56, 189, 248, 0.12); }
+    .btn-cyan {
+      padding: 12px 20px; border-radius: 10px; border: none;
+      background: linear-gradient(90deg, #0EA5E9, #2563EB); color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .btn-ghost {
+      padding: 9px 14px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.2);
+      background: transparent; color: #E2E8F0; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Live Marketplace Card Preview */
+    .preview-card {
+      border-radius: 18px; padding: 20px; color: #FFFFFF; min-height: 250px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      border: 1px solid rgba(255,255,255,0.2); position: relative; overflow: hidden;
+    }
+    .pv-word {
+      position: absolute; right: 12px; bottom: 18px; font-family: var(--serif); font-size: 64px;
+      opacity: 0.14; pointer-events: none; line-height: 1;
+    }
+
+    /* Uploaded Workflows Table */
+    .wf-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .wf-table th { text-align: left; padding: 10px; font-family: var(--mono); font-size: 10.5px; color: #94A3B8; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .wf-table td { padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .badge-pro { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(56,189,248,0.18); color: #7DD3FC; font-size: 10.5px; font-weight: 700; }
+
+    /* Checkout Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 200; background: rgba(5, 8, 16, 0.82); backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: min(490px, 96vw); background: #0F172A; border: 1px solid rgba(56,189,248,0.4);
+      border-radius: 22px; padding: 28px; color: #FFFFFF;
+    }
+
+    footer.site-footer { border-top: 1px solid var(--border); padding: 40px 0 54px; font-size: 13.5px; color: var(--muted); }
+    .ft-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .ft-links { display: flex; flex-wrap: wrap; gap: 18px; }
+
+    @media (max-width: 900px) {
+      .sh-nav { display: none; }
+      .site-header { padding: 0 14px; }
+      .sh-brand { font-size: 22px; }
+      .plan-grid, .panel-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid, .f-row { grid-template-columns: 1fr; }
+      .dash-shell { padding: 18px 14px; }
+    }
+  </style>
+  <!-- IMPLEMENTO-SEO-AEO-GEO-START -->
+  <meta name="author" content="Darien Baker" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="implemento.ai" />
+  <meta property="og:title" content="Sell Your AI Workflows — $9 Basic &amp; $49 Pro Seller Plans | implemento.ai" />
+  <meta property="og:description" content="Upload SKILL.md workflows, set custom pricing ($4.99–$999), auto-generate product pages, and unlock Homepage 3D Carousel &amp; AI checkout suggestions." />
+  <meta property="og:url" content="https://implemento.ai/sell/" />
+  <meta property="og:image" content="https://implemento.ai/assets/implemento-logo-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sell Your AI Workflows on implemento.ai" />
+  <meta name="twitter:description" content="Turn your AI agent skills into recurring revenue with automated storefronts, analytics, and checkout discovery." />
+  <meta name="twitter:image" content="https://implemento.ai/assets/implemento-logo-banner.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "implemento.ai Marketplace Contributor & Seller Platform",
+      "url": "https://implemento.ai/sell/",
+      "provider": {
+        "@type": "Organization",
+        "name": "implemento.ai",
+        "url": "https://implemento.ai/"
+      },
+      "description": "Upload SKILL.md AI workflows, set your own pricing ($4.99–$999), auto-convert into Implemento product pages, track downloads & payouts, and unlock homepage carousel placement.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Basic Marketplace Seller (Up to 10 Workflows)",
+          "price": "9",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro Marketplace Seller (Unlimited + Carousel + AI Checkout Suggest)",
+          "price": "49",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://implemento.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sell Your Workflows",
+          "item": "https://implemento.ai/sell/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- IMPLEMENTO-SEO-AEO-GEO-END -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="sh-left">
+      <a href="../" class="sh-brand">
+        <img src="../assets/implemento-icon.png" alt="implemento.ai logo" />
+        <span>implemento.ai.</span>
+      </a>
+      <nav class="sh-nav" aria-label="Primary">
+        <a href="../marketplace/">Marketplace</a>
+        <a href="../idea/">I.D.E.A. Agent</a>
+        <a href="./" class="active">Sell Workflows</a>
+        <a href="../how-it-works/">How It Works</a>
+        <a href="../blog/">Blog</a>
+      </nav>
+    </div>
+    <div class="sh-right">
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false">Menu ▾</button>
+      <div class="dropdown-panel" id="menuPanel" role="menu">
+        <div class="dp-label">Platform</div>
+        <a class="dp-link" href="../">Home <span>↗</span></a>
+        <a class="dp-link" href="../marketplace/">Workflow Marketplace <span>↗</span></a>
+        <a class="dp-link" href="../idea/">I.D.E.A. Execution Agent <span>3 FREE</span></a>
+        <a class="dp-link" href="./">Sell Your Workflows <span>·</span></a>
+        <a class="dp-link" href="../how-it-works/">How It Works <span>↗</span></a>
+        <a class="dp-link" href="../blog/">Blog &amp; 3D Videos <span>↗</span></a>
+        <a class="dp-link" href="../explainers.html">3D Product Explainers <span>↗</span></a>
+        <div class="dp-divider"></div>
+        <div class="dp-label">Legal</div>
+        <a class="dp-link" href="../terms/">Terms &amp; Conditions <span>↗</span></a>
+        <a class="dp-link" href="../privacy/">Privacy Policy <span>↗</span></a>
+      </div>
+      <a href="#sellerDashboard" class="cta-pill">Seller Studio ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="kicker">IMPLEMENTO AI CREATOR MARKETPLACE · CONTRIBUTORS</div>
+        <h1>Publish Your AI Workflows.<br/><em>Earn Recurring Payouts.</em></h1>
+        <p class="hero-sub">
+          Upload your <code>SKILL.md</code> files, set your own price ($4.99–$999), and let implemento.ai automatically format your workflow into a full conversion product page, marketplace listing, and one-click I.D.E.A. sidebar add-on.
+        </p>
+      </div>
+    </section>
+
+    <!-- TWO SELLER PLANS ($9 Basic vs $49 Pro) -->
+    <section class="pricing-sec" id="plans">
+      <div class="container">
+        <div class="plan-grid">
+          <article class="plan-card">
+            <span class="pc-badge">BASIC MARKETPLACE SELLER</span>
+            <h2 class="pc-name">Basic Seller</h2>
+            <div class="pc-price">$9 <span>/ month</span></div>
+            <ul class="pc-list">
+              <li>Sell up to <strong>10 AI workflows</strong> with full custom pricing control ($4.99–$999)</li>
+              <li>Upload <code>.md</code> / <code>SKILL.md</code> files — auto-converted to fit Implemento Marketplace &amp; I.D.E.A.</li>
+              <li>Dedicated <strong>Contributor Dashboard</strong> with live views, conversion &amp; download analytics</li>
+              <li>Add, edit, or delete your Markdown workflow packages anytime</li>
+              <li><strong>AI Workflow Skill Creator</strong>: generate new <code>SKILL.md</code> workflows from plain user input</li>
+              <li>Track payouts, orders, and verified workflow downloads</li>
+            </ul>
+            <button type="button" class="pc-btn" data-select-seller="basic9">Start Basic Seller ($9/mo) →</button>
+          </article>
+
+          <article class="plan-card pro">
+            <span class="pc-badge">PRO MARKETPLACE SELLER · MAXIMUM DISTRIBUTION</span>
+            <h2 class="pc-name">Pro Seller</h2>
+            <div class="pc-price">$49 <span>/ month</span></div>
+            <ul class="pc-list">
+              <li><strong>Everything in Basic Seller</strong>, plus:</li>
+              <li><strong>Sell UNLIMITED AI workflows</strong> across every marketplace category</li>
+              <li><strong>1 Featured Workflow Slot on the Homepage 3D Carousel</strong> for front-page visibility</li>
+              <li><strong>AI Suggested Workflows at Checkout</strong> — automatically adds your uploaded workflows to buyers' suggested recommendations on checkout</li>
+              <li>Priority indexing inside the I.D.E.A. agent sidebar recommendations</li>
+              <li>Full Creator Analytics, AI Skill Builder, &amp; instant payout tracking</li>
+            </ul>
+            <button type="button" class="pc-btn" data-select-seller="pro49">Upgrade to Pro Seller ($49/mo) →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE CONTRIBUTOR SELLER DASHBOARD -->
+    <section class="dash-sec" id="sellerDashboard">
+      <div class="container">
+        <div class="dash-shell">
+          <div class="ds-head">
+            <div>
+              <h2 style="font-family:var(--serif);font-size:38px;font-weight:400;line-height:1.05;">Contributor Seller Dashboard</h2>
+              <p style="font-size:13.5px;color:#94A3B8;margin-top:4px;">Upload <code>SKILL.md</code> files, generate new skills with AI, set pricing, and monitor live downloads &amp; payouts.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="ds-tier-pill" id="sellerPlanPill">PREVIEW MODE · ACTIVATE $9 OR $49 PLAN TO PUBLISH</span>
+              <button type="button" class="btn-ghost" id="switchPlanBtn">Change Seller Plan</button>
+            </div>
+          </div>
+
+          <div class="ds-tabs">
+            <button type="button" class="ds-tab active" data-tab="upload">⬆ Upload &amp; Auto-Convert</button>
+            <button type="button" class="ds-tab" data-tab="builder">✨ AI Skill Builder</button>
+            <button type="button" class="ds-tab" data-tab="manage">📦 My Workflows (<span id="myWfCount">0</span>)</button>
+            <button type="button" class="ds-tab" data-tab="analytics">📊 Analytics &amp; Payouts</button>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="kpi-grid">
+            <div class="kpi-box"><div class="kb-lbl">TOTAL EARNINGS</div><div class="kb-val" id="kEarnings">$0</div><div class="kb-sub">Next payout: 1st of month</div></div>
+            <div class="kpi-box"><div class="kb-lbl">WORKFLOW DOWNLOADS</div><div class="kb-val" id="kDownloads">0</div><div class="kb-sub">Verified buyer deliveries</div></div>
+            <div class="kpi-box"><div class="kb-lbl">PUBLISHED SKILLS</div><div class="kb-val" id="kPublished">0 / 10</div><div class="kb-sub" id="kCapNote">Basic cap (10 max)</div></div>
+            <div class="kpi-box"><div class="kb-lbl">PRO DISTRIBUTION</div><div class="kb-val" id="kProBoost">Off</div><div class="kb-sub" id="kProNote">Upgrade to $49/mo for Carousel + AI Checkout</div></div>
+          </div>
+
+          <!-- TAB 1: UPLOAD & AUTO-CONVERT -->
+          <div class="tab-pane" id="pane_upload">
+            <div class="panel-grid">
+              <form class="dark-card" id="uploadWfForm">
+                <h3>Upload Your Workflow (.md / SKILL.md)</h3>
+                <p class="hint">Drop your Markdown workflow file below. Implemento automatically extracts title, steps, commands, and prompts to match our live Marketplace &amp; I.D.E.A. sidebar design.</p>
+
+                <div class="drop-zone" id="mdDropZone">
+                  <input type="file" id="mdFileInput" accept=".md,.txt,.zip" hidden />
+                  <div style="font-size:14px;font-weight:700;color:#7DD3FC;">📄 Click or drag your <code>SKILL.md</code> file here</div>
+                  <div id="mdFileStatus" style="font-size:12px;color:#94A3B8;margin-top:4px;">Supports .md &amp; .txt workflow specs — auto-populates fields below</div>
+                </div>
+
+                <div class="f-row">
+                  <div class="f-grp"><label>Workflow Title *</label><input class="d-inp" id="wfTitle" required placeholder="e.g. Stripe Churn Recovery Agent" /></div>
+                  <div class="f-grp"><label>Your Price ($4.99 – $999) *</label><input class="d-inp" id="wfPrice" type="number" step="0.01" min="4.99" max="999" required value="49" /></div>
+                </div>
+                <div class="f-row">
+                  <div class="f-grp">
+                    <label>Marketplace Category</label>
+                    <select class="d-inp" id="wfCat">
+                      <option value="agents">Agents &amp; Orchestration</option>
+                      <option value="video">Video &amp; Creative AI</option>
+                      <option value="data">Data, ML &amp; Cloud Infra</option>
+                      <option value="engineering">Engineering &amp; Product Web</option>
+                      <option value="growth">SEO, Content &amp; Finance</option>
+                    </select>
+                  </div>
+                  <div class="f-grp"><label>Backdrop Word (1 Word)</label><input class="d-inp" id="wfWord" maxlength="10" placeholder="GROWTH" value="CUSTOM" /></div>
+                </div>
+                <div class="f-grp"><label>One-Line Outcome Tagline *</label><input class="d-inp" id="wfTagline" required placeholder="Automates failed-payment recovery sequences & dunning analytics." /></div>
+                <div class="f-grp"><label>SKILL.md Content (Editable Markdown) *</label><textarea class="d-inp" id="wfMarkdown" rows="5" required placeholder="# Workflow Name&#10;1. Step one...&#10;2. Step two...&#10;3. Step three..."></textarea></div>
+
+                <div id="proPerksBox" style="display:none;padding:12px;border-radius:10px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.35);margin-bottom:14px;font-size:12.5px;">
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:6px;">
+                    <input type="checkbox" id="wfFeaturedHome" checked />
+                    <span><strong>Pro Perk:</strong> Feature this workflow on the Homepage 3D Carousel (1 slot)</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                    <input type="checkbox" id="wfAiSuggest" checked />
+                    <span><strong>Pro Perk:</strong> Auto-include in AI Suggested Workflows at buyer checkout</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="btn-cyan" style="width:100%;">Auto-Convert &amp; Publish to Marketplace →</button>
+              </form>
+
+              <div class="dark-card">
+                <h3>Live Auto-Converted Preview</h3>
+                <p class="hint">This is exactly how your uploaded workflow renders across the Implemento Marketplace, Product Page, and I.D.E.A. Sidebar.</p>
+                <div class="preview-card" id="livePreviewCard" style="background:linear-gradient(155deg,#1E325C 0%,#142240 55%,#0B1328 100%);">
+                  <div class="pv-word" id="pvWord">CUSTOM</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;">
+                    <span style="font-family:var(--mono);font-size:10.5px;color:#7DD3FC;" id="pvCat">AGENTS &amp; ORCHESTRATION</span>
+                    <span style="padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#0F172A;font-size:12px;font-weight:800;" id="pvPrice">$49</span>
+                  </div>
+                  <div style="position:relative;z-index:2;">
+                    <div style="font-family:var(--serif);font-size:32px;line-height:1.06;margin-bottom:6px;" id="pvTitle">Your AI Workflow Title</div>
+                    <div style="font-size:13px;color:#CBD5E1;line-height:1.45;" id="pvTag">Upload a SKILL.md file or type details on the left to preview live formatting.</div>
+                  </div>
+                  <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#94A3B8;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.2);">
+                    <span>I.D.E.A. + ANY AGENT</span>
+                    <span>AUTO-CONVERTED SKILL.MD</span>
+                  </div>
+                </div>
+                <div id="publishToast" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.45);color:#A7F3D0;font-size:13px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: AI SKILL BUILDER (Generate SKILL.md from User Input) -->
+          <div class="tab-pane" id="pane_builder" style="display:none;">
+            <div class="panel-grid">
+              <form class="dark-card" id="skillBuilderForm">
+                <h3>AI Workflow Skill Generator</h3>
+                <p class="hint">Describe the workflow you want to sell. We automatically compile a clean, marketplace-ready <code>SKILL.md</code> with YAML frontmatter, steps, QA guardrails, and CLI + Prompt instructions.</p>
+                <div class="f-grp"><label>What problem does your workflow solve? *</label><input class="d-inp" id="sbTopic" required placeholder="e.g. Audits Shopify checkout funnels and writes CRO A/B test specs" /></div>
+                <div class="f-grp"><label>Target Buyer / ICP *</label><input class="d-inp" id="sbIcp" required placeholder="e.g. D2C E-Commerce Founders & CRO Agencies" /></div>
+                <div class="f-grp"><label>Key Tools / Outputs Included</label><input class="d-inp" id="sbOutputs" placeholder="e.g. Friction audit report, 3 wireframes, prioritized test backlog" /></div>
+                <button type="submit" class="btn-cyan" style="width:100%;">✨ Generate Structured SKILL.md →</button>
+              </form>
+              <div class="dark-card">
+                <h3>Generated SKILL.md Output</h3>
+                <textarea class="d-inp" id="sbGeneratedMd" rows="12" style="font-family:var(--mono);font-size:12px;" placeholder="Your generated SKILL.md will appear here..."></textarea>
+                <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+                  <button type="button" class="btn-cyan" id="sendToUploadBtn">Send to Upload &amp; Publish →</button>
+                  <button type="button" class="btn-ghost" id="dlGenMdBtn">⬇ Download SKILL.md</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: MANAGE MY UPLOADED WORKFLOWS (Add / Delete / View Live) -->
+          <div class="tab-pane" id="pane_manage" style="display:none;">
+            <div class="dark-card">
+              <h3>Your Published Marketplace Workflows</h3>
+              <p class="hint">Every workflow below is automatically synced into the live Implemento Marketplace, dedicated Product Page, and I.D.E.A. side task bar.</p>
+              <div style="overflow-x:auto;">
+                <table class="wf-table">
+                  <thead><tr><th>Workflow</th><th>Category</th><th>Price</th><th>Downloads</th><th>Distribution</th><th>Actions</th></tr></thead>
+                  <tbody id="myWfTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: ANALYTICS & PAYOUTS -->
+          <div class="tab-pane" id="pane_analytics" style="display:none;">
+            <div class="dark-card">
+              <h3>Seller Payouts &amp; Download Ledger</h3>
+              <p class="hint">Track every verified buyer download, checkout referral (including Pro AI Suggested Checkout conversions), and monthly payout balance.</p>
+              <div style="overflow-x:auto;">
+                <table class="wf-table">
+                  <thead><tr><th>Date</th><th>Workflow</th><th>Source</th><th>Sale Price</th><th>Your Payout (85%)</th></tr></thead>
+                  <tbody id="payoutTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SELLER PLAN CHECKOUT MODAL ($9 Basic / $49 Pro) -->
+  <div class="modal-bg" id="sellerCheckoutModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-family:var(--serif);font-size:32px;font-weight:400;" id="scmTitle">Activate Seller Plan</h3>
+        <button type="button" id="scmClose" style="background:none;border:none;color:#94A3B8;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:13.5px;color:#94A3B8;margin-bottom:16px;" id="scmDesc"></p>
+      <form id="scmForm">
+        <div class="f-grp"><label>Creator / Brand Name *</label><input class="d-inp" id="scmName" required placeholder="Your Name or Studio" /></div>
+        <div class="f-grp"><label>Payout Email *</label><input class="d-inp" id="scmEmail" type="email" required placeholder="creator@domain.com" /></div>
+        <div class="f-row">
+          <div class="f-grp"><label>Card Number *</label><input class="d-inp" id="scmCard" required placeholder="4242 •••• •••• 4242" /></div>
+          <div class="f-grp"><label>MM/YY &amp; CVC *</label><input class="d-inp" id="scmExp" required placeholder="12/29 · 424" /></div>
+        </div>
+        <button type="submit" class="btn-cyan" id="scmSubmitBtn" style="width:100%;margin-top:6px;">Complete Checkout &amp; Unlock Seller Studio →</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container ft-inner">
+      <div>© 2026 implemento.ai · Creator Workflow Marketplace</div>
+      <div class="ft-links">
+        <a href="../marketplace/">Marketplace</a>
+        <a href="../idea/">I.D.E.A. Agent</a>
+        <a href="../how-it-works/">How It Works</a>
+        <a href="../blog/">Blog</a>
+        <a href="../terms/">Terms &amp; Conditions</a>
+        <a href="../privacy/">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { BOOKING_CONFIG } from "../js/booking-config.js";
+
+    const SELLER_STATE_KEY = "implemento_seller_account_v1";
+    const CONTRIB_WF_KEY = "implemento_contributor_workflows_v1";
+
+    const CAT_LABELS = {
+      agents: "Agents & Orchestration",
+      video: "Video & Creative AI",
+      data: "Data, ML & Cloud Infra",
+      engineering: "Engineering & Product Web",
+      growth: "SEO, Content & Finance",
+    };
+
+    const CAT_GRADIENTS = {
+      agents: ["linear-gradient(155deg,#2B2A29 0%,#1B1A19 52%,#111010 100%)", "#E47E60"],
+      video: ["linear-gradient(155deg,#3B1D5E 0%,#24113B 55%,#12081F 100%)", "#C084FC"],
+      data: ["linear-gradient(155deg,#18364A 0%,#0F2330 55%,#071219 100%)", "#22D3EE"],
+      engineering: ["linear-gradient(155deg,#1B3B36 0%,#102421 55%,#081211 100%)", "#34D399"],
+      growth: ["linear-gradient(155deg,#523318 0%,#331F0E 55%,#190F07 100%)", "#FBBF24"],
+    };
+
+    function loadSeller() {
+      try { return JSON.parse(localStorage.getItem(SELLER_STATE_KEY) || "null"); } catch { return null; }
+    }
+    function saveSeller(s) { localStorage.setItem(SELLER_STATE_KEY, JSON.stringify(s)); }
+    function loadWorkflows() {
+      try { return JSON.parse(localStorage.getItem(CONTRIB_WF_KEY) || "[]"); } catch { return []; }
+    }
+    function saveWorkflows(arr) { localStorage.setItem(CONTRIB_WF_KEY, JSON.stringify(arr)); }
+
+    let seller = loadSeller();
+    let pendingPlan = "basic9";
+
+    // Top dropdown menu
+    const mBtn = document.getElementById("menuToggle");
+    const mPanel = document.getElementById("menuPanel");
+    mBtn.addEventListener("click", (e) => { e.stopPropagation(); mPanel.classList.toggle("open"); });
+    document.addEventListener("click", (e) => { if (!mPanel.contains(e.target) && e.target !== mBtn) mPanel.classList.remove("open"); });
+
+    // Dashboard Tabs
+    document.querySelectorAll(".ds-tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".ds-tab").forEach((b) => b.classList.toggle("active", b === t));
+        document.querySelectorAll(".tab-pane").forEach((p) => { p.style.display = p.id === "pane_" + t.dataset.tab ? "block" : "none"; });
+      });
+    });
+
+    // Checkout Modal ($9 Basic / $49 Pro)
+    const modal = document.getElementById("sellerCheckoutModal");
+    function openSellerCheckout(plan) {
+      pendingPlan = plan;
+      const isPro = plan === "pro49";
+      document.getElementById("scmTitle").textContent = isPro ? "Pro Marketplace Seller — $49/mo" : "Basic Marketplace Seller — $9/mo";
+      document.getElementById("scmDesc").textContent = isPro
+        ? "Unlimited workflows, 1 Homepage 3D Carousel featured slot, AI Suggested Workflows at checkout, plus full creator analytics & AI skill builder."
+        : "Sell up to 10 AI workflows with custom pricing, full creator dashboard, MD upload auto-converter, AI skill builder, and payout tracking.";
+      document.getElementById("scmSubmitBtn").textContent = isPro ? "Activate Pro Seller — $49/mo →" : "Activate Basic Seller — $9/mo →";
+      modal.classList.add("open");
+    }
+    document.querySelectorAll("[data-select-seller]").forEach((b) => b.addEventListener("click", () => openSellerCheckout(b.dataset.selectSeller)));
+    document.getElementById("switchPlanBtn").addEventListener("click", () => openSellerCheckout(seller?.plan === "pro49" ? "basic9" : "pro49"));
+    document.getElementById("scmClose").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("scmForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const stripeUrl = pendingPlan === "pro49" ? BOOKING_CONFIG.SELLER_PRO_49_STRIPE_URL : BOOKING_CONFIG.SELLER_BASIC_9_STRIPE_URL;
+      if (stripeUrl) window.open(stripeUrl, "_blank", "noopener");
+      seller = {
+        name: document.getElementById("scmName").value.trim(),
+        email: document.getElementById("scmEmail").value.trim(),
+        plan: pendingPlan,
+        activatedAt: new Date().toISOString(),
+      };
+      saveSeller(seller);
+      try {
+        fetch(BOOKING_CONFIG.FORMSUBMIT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ _subject: `New Marketplace Contributor (${pendingPlan})`, ...seller }),
+        }).catch(() => {});
+      } catch {}
+      modal.classList.remove("open");
+      renderDashboard();
+      document.getElementById("sellerDashboard").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Live Preview Sync
+    function syncPreview() {
+      const cat = document.getElementById("wfCat").value;
+      const [grad] = CAT_GRADIENTS[cat] || CAT_GRADIENTS.agents;
+      const p = Number(document.getElementById("wfPrice").value || 49);
+      document.getElementById("livePreviewCard").style.background = grad;
+      document.getElementById("pvCat").textContent = (CAT_LABELS[cat] || cat).toUpperCase();
+      document.getElementById("pvPrice").textContent = Number.isInteger(p) ? `$${p}` : `$${p.toFixed(2)}`;
+      document.getElementById("pvTitle").textContent = document.getElementById("wfTitle").value.trim() || "Your AI Workflow Title";
+      document.getElementById("pvTag").textContent = document.getElementById("wfTagline").value.trim() || "Upload a SKILL.md file or type details on the left to preview live formatting.";
+      document.getElementById("pvWord").textContent = (document.getElementById("wfWord").value.trim() || "CUSTOM").toUpperCase();
+    }
+    ["wfTitle", "wfPrice", "wfCat", "wfWord", "wfTagline"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", syncPreview);
+      document.getElementById(id).addEventListener("change", syncPreview);
+    });
+
+    // Drag & Drop .md Auto-Parser
+    const dropZone = document.getElementById("mdDropZone");
+    const mdInput = document.getElementById("mdFileInput");
+    dropZone.addEventListener("click", () => mdInput.click());
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.style.borderColor = "#34D399"; });
+    dropZone.addEventListener("dragleave", () => { dropZone.style.borderColor = "rgba(56,189,248,0.45)"; });
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = "rgba(56,189,248,0.45)";
+      if (e.dataTransfer?.files?.[0]) handleMdFile(e.dataTransfer.files[0]);
+    });
+    mdInput.addEventListener("change", () => { if (mdInput.files?.[0]) handleMdFile(mdInput.files[0]); });
+
+    async function handleMdFile(file) {
+      const txt = await file.text();
+      document.getElementById("mdFileStatus").textContent = `✓ Loaded ${file.name} (${(file.size / 1024).toFixed(1)} KB) — auto-formatted!`;
+      document.getElementById("wfMarkdown").value = txt;
+      const h1 = txt.match(/^#\s+(.+)$/m);
+      if (h1 && !document.getElementById("wfTitle").value) {
+        document.getElementById("wfTitle").value = h1[1].trim().slice(0, 60);
+      }
+      const desc = txt.match(/description:\s*(.+)/i);
+      if (desc && !document.getElementById("wfTagline").value) {
+        document.getElementById("wfTagline").value = desc[1].replace(/^['"]|['"]$/g, "").trim().slice(0, 120);
+      }
+      syncPreview();
+    }
+
+    // Publish Uploaded Workflow -> Auto-Converts to Marketplace & I.D.E.A. Format!
+    document.getElementById("uploadWfForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!seller) {
+        openSellerCheckout("basic9");
+        return;
+      }
+      const list = loadWorkflows();
+      if (seller.plan === "basic9" && list.length >= 10) {
+        alert("Basic Seller plan supports up to 10 workflows. Upgrade to Pro Seller ($49/mo) for unlimited workflows!");
+        openSellerCheckout("pro49");
+        return;
+      }
+      const title = document.getElementById("wfTitle").value.trim();
+      const price = Math.max(4.99, Math.min(999, Number(document.getElementById("wfPrice").value || 49)));
+      const cat = document.getElementById("wfCat").value;
+      const word = (document.getElementById("wfWord").value.trim() || "CUSTOM").toUpperCase();
+      const tagline = document.getElementById("wfTagline").value.trim();
+      const md = document.getElementById("wfMarkdown").value.trim();
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + String(Date.now()).slice(-4);
+      const [bgGradient, accent] = CAT_GRADIENTS[cat] || CAT_GRADIENTS.agents;
+
+      // Extract steps from markdown bullets or default 3 steps
+      const stepLines = md.split(/\r?\n/).filter((l) => /^(\d+\.|-|\*)\s+/.test(l.trim())).map((l) => l.trim().replace(/^(\d+\.|-|\*)\s+/, "")).slice(0, 3);
+      const processSteps = stepLines.length >= 2 ? stepLines : [
+        "Load contributor SKILL.md workflow into I.D.E.A. or your coding agent",
+        "Supply your project context, target files, or URL inputs",
+        "Generate verified production deliverables automatically",
+      ];
+
+      const isPro = seller.plan === "pro49";
+      const featuredHome = isPro && document.getElementById("wfFeaturedHome").checked;
+      const aiSuggest = isPro && document.getElementById("wfAiSuggest").checked;
+
+      // Enforce 1 featured homepage slot for Pro sellers
+      if (featuredHome) {
+        list.forEach((x) => { x.featuredOnHome = false; });
+      }
+
+      const priceDisplay = Number.isInteger(price) ? `$${price}` : `$${price.toFixed(2)}`;
+      const cmpPrice = Math.round(price * 1.65);
+
+      const newWf = {
+        id: 100 + list.length + 1,
+        num: "C" + String(list.length + 1).padStart(2, "0"),
+        slug,
+        title,
+        backdropWord: word,
+        category: cat,
+        categoryLabel: CAT_LABELS[cat] || "Agents & Orchestration",
+        price,
+        priceDisplay,
+        compareAtPrice: cmpPrice,
+        compareAtDisplay: `$${cmpPrice}`,
+        featuredOnHome: featuredHome,
+        featuredOnRunway: false,
+        aiSuggestedOnCheckout: aiSuggest,
+        isContributor: true,
+        authorName: seller.name,
+        tagline,
+        summary: tagline + " Published by verified implemento.ai contributor " + seller.name + ".",
+        processSteps,
+        installCommand: `npx skills add implemento-ai/community --skill ${slug}`,
+        agentPrompt: `Use ${slug} (${title}) to execute: ${tagline}`,
+        fileCount: 1,
+        packageSizeKb: Number((new Blob([md]).size / 1024).toFixed(1)) || 2.4,
+        includedFiles: ["SKILL.md"],
+        rawMarkdown: md,
+        bgGradient,
+        accent,
+        wordColor: "rgba(255,255,255,0.22)",
+        productUrl: `./workflows/custom/?slug=${encodeURIComponent(slug)}`,
+        compatibleAgents: ["I.D.E.A. Agent", "Claude Code", "Cursor", "OpenAI Codex", "MCP Agents"],
+        downloads: 1,
+        views: 18,
+        createdAt: new Date().toISOString(),
+      };
+
+      list.unshift(newWf);
+      saveWorkflows(list);
+
+      const toast = document.getElementById("publishToast");
+      toast.style.display = "block";
+      toast.innerHTML = `✓ <strong>${title}</strong> auto-converted &amp; published live! <a href="../workflows/custom/?slug=${encodeURIComponent(slug)}" target="_blank" style="text-decoration:underline;color:#FFFFFF;font-weight:700;">View Product Page ↗</a> · <a href="../marketplace/" style="text-decoration:underline;color:#FFFFFF;">See in Marketplace ↗</a>`;
+
+      document.getElementById("uploadWfForm").reset();
+      document.getElementById("wfPrice").value = "49";
+      syncPreview();
+      renderDashboard();
+    });
+
+    // AI Skill Builder (Generates clean SKILL.md from user input)
+    document.getElementById("skillBuilderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const topic = document.getElementById("sbTopic").value.trim();
+      const icp = document.getElementById("sbIcp").value.trim();
+      const outputs = document.getElementById("sbOutputs").value.trim() || "Structured execution report, ready-to-use templates & QA verification checklist";
+      const slug = topic.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 36).replace(/^-|-$/g, "");
+      const generated = `---\nname: ${slug}\ndescription: ${topic} tailored for ${icp}.\n---\n\n# ${topic}\n\n## Target Audience\nBuilt for **${icp}** who want deterministic, repeatable outcomes without manual prompt trial-and-error.\n\n## Execution Steps\n1. Inspect user inputs, attached files, or target URL to lock scope and constraints.\n2. Execute domain analysis and assemble structured deliverables (${outputs}).\n3. Run automated quality, accuracy, and edge-case verification before final handoff.\n\n## Deliverables\n- ${outputs}\n- Ready-to-run Command and Prompt invocation instructions.\n`;
+      document.getElementById("sbGeneratedMd").value = generated;
+    });
+
+    document.getElementById("sendToUploadBtn").addEventListener("click", () => {
+      const md = document.getElementById("sbGeneratedMd").value.trim();
+      if (!md) return;
+      document.getElementById("wfMarkdown").value = md;
+      document.getElementById("wfTitle").value = document.getElementById("sbTopic").value.trim().slice(0, 60);
+      document.getElementById("wfTagline").value = `Built for ${document.getElementById("sbIcp").value.trim() || "operators"}: ${document.getElementById("sbTopic").value.trim()}`.slice(0, 120);
+      document.querySelector('[data-tab="upload"]').click();
+      syncPreview();
+    });
+
+    document.getElementById("dlGenMdBtn").addEventListener("click", () => {
+      const md = document.getElementById("sbGeneratedMd").value.trim();
+      if (!md) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
+      a.download = "SKILL.md";
+      a.click();
+    });
+
+    function renderDashboard() {
+      const list = loadWorkflows();
+      const isPro = seller?.plan === "pro49";
+      const pill = document.getElementById("sellerPlanPill");
+      if (!seller) {
+        pill.textContent = "PREVIEW MODE · ACTIVATE $9 OR $49 PLAN TO PUBLISH";
+      } else {
+        pill.textContent = isPro
+          ? `PRO SELLER ACTIVE ($49/MO) · ${seller.name.toUpperCase()} · UNLIMITED`
+          : `BASIC SELLER ACTIVE ($9/MO) · ${seller.name.toUpperCase()} · UP TO 10 SKILLS`;
+      }
+      document.getElementById("proPerksBox").style.display = isPro ? "block" : "none";
+      document.getElementById("myWfCount").textContent = list.length;
+
+      const totalDl = list.reduce((s, w) => s + (w.downloads || 0), 0);
+      const totalRev = list.reduce((s, w) => s + (w.downloads || 0) * Number(w.price || 0) * 0.85, 0);
+      document.getElementById("kEarnings").textContent = `$${totalRev.toFixed(2)}`;
+      document.getElementById("kDownloads").textContent = String(totalDl);
+      document.getElementById("kPublished").textContent = isPro ? `${list.length} / ∞` : `${list.length} / 10`;
+      document.getElementById("kCapNote").textContent = isPro ? "Unlimited Pro Seller slots" : "Basic Seller cap (10 max)";
+      document.getElementById("kProBoost").textContent = isPro ? "Active" : "Off";
+      document.getElementById("kProNote").textContent = isPro ? "1 Homepage Carousel + AI Checkout Suggest ON" : "Upgrade to $49/mo for Carousel + AI Checkout";
+
+      const tbody = document.getElementById("myWfTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:#94A3B8;padding:18px;">No uploaded workflows yet. Use "Upload &amp; Auto-Convert" or "AI Skill Builder" to publish your first workflow!</td></tr>`;
+      } else {
+        tbody.innerHTML = list.map((w) => `
+          <tr>
+            <td><strong>${w.title}</strong><div style="font-size:11px;color:#94A3B8;">${w.slug}</div></td>
+            <td>${w.categoryLabel}</td>
+            <td><strong>${w.priceDisplay}</strong></td>
+            <td>${w.downloads || 0}</td>
+            <td>
+              ${w.featuredOnHome ? '<span class="badge-pro">★ Homepage Carousel</span> ' : ""}
+              ${w.aiSuggestedOnCheckout ? '<span class="badge-pro">⚡ AI Checkout Suggest</span>' : (!w.featuredOnHome ? '<span style="color:#94A3B8;font-size:12px;">Marketplace + I.D.E.A.</span>' : "")}
+            </td>
+            <td style="display:flex;gap:8px;align-items:center;">
+              <a href="../workflows/custom/?slug=${encodeURIComponent(w.slug)}" target="_blank" class="btn-ghost" style="padding:5px 9px;font-size:11.5px;">View ↗</a>
+              <button type="button" class="btn-ghost" data-del-wf="${w.slug}" style="padding:5px 9px;font-size:11.5px;border-color:rgba(248,113,113,0.45);color:#FCA5A5;">Delete</button>
+            </td>
+          </tr>`).join("");
+        tbody.querySelectorAll("[data-del-wf]").forEach((b) => {
+          b.addEventListener("click", () => {
+            saveWorkflows(loadWorkflows().filter((x) => x.slug !== b.dataset.delWf));
+            renderDashboard();
+          });
+        });
+      }
+
+      const pbody = document.getElementById("payoutTableBody");
+      if (!list.length) {
+        pbody.innerHTML = `<tr><td colspan="5" style="color:#94A3B8;padding:18px;">Publish a workflow to start tracking live buyer downloads and 85% creator payouts.</td></tr>`;
+      } else {
+        pbody.innerHTML = list.map((w) => `
+          <tr>
+            <td>${String(w.createdAt || "").slice(0, 10)}</td>
+            <td><strong>${w.title}</strong></td>
+            <td>${w.aiSuggestedOnCheckout ? "AI Suggested Checkout" : "Marketplace Direct"}</td>
+            <td>${w.priceDisplay}</td>
+            <td style="color:#34D399;font-weight:700;">$${(Number(w.price) * 0.85).toFixed(2)}</td>
+          </tr>`).join("");
+      }
+    }
+
+    syncPreview();
+    renderDashboard();
+  </script>
+</body>
+</html>

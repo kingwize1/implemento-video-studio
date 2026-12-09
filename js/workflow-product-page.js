@@ -15,7 +15,7 @@
  * 12. RecommendedProducts (5 related workflows from the catalog)
  * 13. StickyCart (Fixed bottom purchase bar wired to shared Valmond Sidebar CartDrawer)
  */
-import { WORKFLOW_CATALOG, MEMBERSHIP_OFFER } from "./workflows-catalog.js";
+import { WORKFLOW_CATALOG, MEMBERSHIP_OFFER, getCombinedWorkflowCatalog } from "./workflows-catalog.js";
 import { getMarketplaceCart } from "./marketplace-cart.js";
 
 function fmtPrice(n) {
@@ -24,8 +24,55 @@ function fmtPrice(n) {
     : `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+function cmdPromptBoxHtml(boxId, cmdText, promptText) {
+  const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return `
+    <div class="cmd-prompt-box" data-cpb="${boxId}" data-cmd="${esc(cmdText)}" data-prompt="${esc(promptText)}" style="margin-top:10px;border-radius:10px;background:#090d16;border:1px solid rgba(255,255,255,0.14);overflow:hidden;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.1);gap:8px;flex-wrap:wrap;">
+        <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;color:#94a3b8;text-transform:uppercase;">INSTALLATION</span>
+        <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.06);padding:3px;border-radius:8px;">
+          <button type="button" class="cpb-tab active" data-mode="cmd" style="padding:4px 10px;border-radius:6px;border:none;font-size:11.5px;font-weight:700;cursor:pointer;background:#1e293b;color:#ffffff;">Command</button>
+          <button type="button" class="cpb-tab" data-mode="prompt" style="padding:4px 10px;border-radius:6px;border:none;font-size:11.5px;font-weight:700;cursor:pointer;background:transparent;color:#94a3b8;">✨ Prompt</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;">
+        <code class="cpb-code" style="font-family:var(--mono);font-size:12.5px;line-height:1.5;color:#e0f2fe;word-break:break-word;">$ ${esc(cmdText)}</code>
+        <button type="button" class="cpb-copy" style="flex-shrink:0;padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.07);color:#ffffff;font-size:11px;font-weight:600;cursor:pointer;">Copy</button>
+      </div>
+    </div>`;
+}
+
+function wireCmdPromptBoxes(container) {
+  container.querySelectorAll(".cmd-prompt-box").forEach((box) => {
+    const codeEl = box.querySelector(".cpb-code");
+    const copyBtn = box.querySelector(".cpb-copy");
+    let mode = "cmd";
+    const sync = () => {
+      const cmd = box.dataset.cmd || "";
+      const prompt = box.dataset.prompt || "";
+      codeEl.textContent = mode === "cmd" ? `$ ${cmd}` : prompt;
+      box.querySelectorAll(".cpb-tab").forEach((t) => {
+        const active = t.dataset.mode === mode;
+        t.style.background = active ? "#1e293b" : "transparent";
+        t.style.color = active ? "#ffffff" : "#94a3b8";
+      });
+    };
+    box.querySelectorAll(".cpb-tab").forEach((t) => {
+      t.addEventListener("click", () => { mode = t.dataset.mode; sync(); });
+    });
+    copyBtn.addEventListener("click", () => {
+      const val = mode === "cmd" ? box.dataset.cmd : box.dataset.prompt;
+      navigator.clipboard?.writeText(val || "");
+      copyBtn.textContent = "✓ Copied";
+      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
+    });
+  });
+}
+
 export function renderWorkflowProductPage(slug) {
-  const wf = WORKFLOW_CATALOG.find((w) => w.slug === slug) || WORKFLOW_CATALOG[0];
+  const catalog = getCombinedWorkflowCatalog();
+  const wf = catalog.find((w) => w.slug === slug) || catalog[0];
+  const installCmd = wf.installCommand || `npx skills add implemento-ai/skills --skill ${wf.slug}`;
   const cart = getMarketplaceCart({ basePath: "../.." });
   const root = document.getElementById("productApp");
   if (!root) return;
@@ -35,27 +82,27 @@ export function renderWorkflowProductPage(slug) {
   let activePrice = wf.price;
   let activeTab = 0;
 
-  const sameCat = WORKFLOW_CATALOG.filter((w) => w.slug !== wf.slug && w.category === wf.category);
-  const otherCat = WORKFLOW_CATALOG.filter((w) => w.slug !== wf.slug && w.category !== wf.category);
+  const sameCat = catalog.filter((w) => w.slug !== wf.slug && w.category === wf.category);
+  const otherCat = catalog.filter((w) => w.slug !== wf.slug && w.category !== wf.category);
   const recommended = [...sameCat, ...otherCat].slice(0, 5);
 
   const marqueeItems = [
     "⚡ DROP INTO ANY AI AGENT",
     `📦 ${wf.fileCount} PRODUCTION ${wf.fileCount === 1 ? "FILE" : "FILES"} INCLUDED`,
-    "🤖 CLAUDE · ANTIGRAVITY · CURSOR · CODEX",
+    "🤖 I.D.E.A. · CLAUDE · CURSOR · CODEX",
     "🔑 INSTANT ZIP + SKILL.MD DOWNLOAD",
-    "💎 OR UNLOCK ALL 49 WORKFLOWS FOR $199/MO",
+    "💎 OR UNLOCK EVERY WORKFLOW FOR $199/MO",
   ];
   const runtimeNames = [
-    "Claude Code", "Google Antigravity", "Cursor IDE", "OpenAI Codex",
-    "Gemini CLI", "Windsurf", "OpenClaw", "MCP Compatible Agents",
+    "I.D.E.A. Agent", "Claude Code", "Cursor IDE", "OpenAI Codex",
+    "Gemini CLI", "Windsurf", "MCP Compatible Agents",
   ];
 
   const stats = [
     { val: 100, suffix: "%", label: "Portable SKILL.md standard — zero vendor lock-in" },
     { val: 95, suffix: "%", label: "Faster than writing & debugging agent SOPs from scratch" },
     { val: 6, suffix: "+", label: "Major AI coding & agent runtimes supported out of the box" },
-    { val: 49, suffix: "", label: "Total workflows unlocked with the $199/mo All-Access Pass" },
+    { val: 100, suffix: "%", label: "Full marketplace library unlocked with the $199/mo All-Access Pass" },
   ];
 
   const galleryViews = [
@@ -71,13 +118,11 @@ export function renderWorkflowProductPage(slug) {
       `,
     },
     {
-      tab: "Agent Prompt",
+      tab: "Command / Prompt",
       render: () => `
-        <div style="font-family:var(--mono);font-size:11px;color:${wf.accent};letter-spacing:0.12em;">COPY-PASTE INTO ANY AI AGENT</div>
-        <div style="padding:14px;border-radius:8px;background:rgba(0,0,0,0.48);border:1px dashed rgba(255,255,255,0.22);font-family:var(--mono);font-size:12.5px;line-height:1.58;color:#e0f2fe;">
-          &gt; ${wf.agentPrompt}
-        </div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.72);">Drop the unzipped folder into your agent's skills directory or paste SKILL.md directly into chat.</div>
+        <div style="font-family:var(--mono);font-size:11px;color:${wf.accent};letter-spacing:0.12em;">SWAP BETWEEN CLI COMMAND OR AGENT PROMPT</div>
+        ${cmdPromptBoxHtml("gallery", installCmd, wf.agentPrompt)}
+        <div style="font-size:12px;color:rgba(255,255,255,0.72);">Toggle Command for terminal install or ✨ Prompt to drop straight into I.D.E.A. or any AI chat.</div>
       `,
     },
     {
@@ -109,8 +154,9 @@ export function renderWorkflowProductPage(slug) {
           <span>implemento.ai</span>
         </a>
         <nav class="pp-nav" aria-label="Marketplace navigation">
-          <a href="../../" class="hide-sm">3D Homepage</a>
-          <a href="../../marketplace/">All 49 Workflows</a>
+          <a href="../../" class="hide-sm">Home</a>
+          <a href="../../marketplace/">Marketplace</a>
+          <a href="../../idea/" class="hide-sm">I.D.E.A. Agent</a>
           <a href="../../marketplace/#membership" class="hide-sm">$199/mo Pass</a>
           <button type="button" class="pp-bag-btn" id="hdrBagBtn">🛍 Bag (<span data-bag-count>0</span>)</button>
         </nav>
@@ -168,7 +214,7 @@ export function renderWorkflowProductPage(slug) {
               <span>${fmtPrice(teamPrice)} one-time</span>
             </button>
             <button type="button" class="pp-ed-btn" data-ed="ALL_ACCESS" data-p="199">
-              <strong>All 49 Workflows</strong>
+              <strong>All-Access Pass</strong>
               <span>$199/mo Pass</span>
             </button>
           </div>
@@ -179,25 +225,24 @@ export function renderWorkflowProductPage(slug) {
 
           <div class="pp-pass-box">
             <div style="font-size:13px;line-height:1.4;">
-              <strong>Want all 49 workflows (${MEMBERSHIP_OFFER.catalogValueDisplay} value)?</strong><br/>
-              <span style="color:#cbd5e1;font-size:12px;">Unlock this workflow + 48 others with All-Access.</span>
+              <strong>Want the entire workflow library (${MEMBERSHIP_OFFER.catalogValueDisplay} value)?</strong><br/>
+              <span style="color:#cbd5e1;font-size:12px;">Unlock this workflow, every marketplace drop &amp; I.D.E.A. FREE.</span>
             </div>
             <button type="button" class="pp-pass-btn" id="heroPassBtn">Get All-Access ($199/mo) →</button>
           </div>
 
           <div class="pp-scarcity">
             <span>●</span>
-            <span>Instant digital delivery · Ready to run inside any AI agent immediately after checkout</span>
+            <span>Instant digital delivery · Ready to run inside I.D.E.A. or any AI agent immediately after checkout</span>
           </div>
 
           <div class="pp-acc">
             <details open>
               <summary>How to use this workflow with any AI agent <span>+</span></summary>
               <div class="pp-acc-body">
-                1. Unzip the downloaded package into your agent's skills folder (e.g. <code>~/.claude/skills/${wf.slug}/</code>, <code>~/.gemini/config/skills/${wf.slug}/</code>, or <code>.cursor/rules/</code>).<br/>
-                2. Or simply upload/paste <code>SKILL.md</code> directly into ChatGPT, Claude, or Cursor chat.<br/>
-                3. Trigger with a single natural-language command:
-                <code class="pp-code">${wf.agentPrompt}</code>
+                1. Install via CLI command or switch to <strong>✨ Prompt</strong> mode to paste directly into I.D.E.A., Claude, Cursor, or Codex.<br/>
+                2. Unzipped packages also drop cleanly into <code>~/.claude/skills/${wf.slug}/</code> or <code>.cursor/rules/</code>.
+                ${cmdPromptBoxHtml("accordion", installCmd, wf.agentPrompt)}
               </div>
             </details>
             <details>
@@ -269,12 +314,9 @@ export function renderWorkflowProductPage(slug) {
           </div>
         </div>
         <div class="pp-diagram-card" style="background:#111827;">
-          <div style="font-family:var(--mono);font-size:11px;color:#38bdf8;letter-spacing:0.14em;">READY-TO-RUN INVOCATION</div>
-          <code class="pp-code" style="margin:0;background:#090d16;border:1px solid rgba(255,255,255,0.12);">$ unzip ${wf.slug}.zip -d ~/.claude/skills/${wf.slug}/
-
-# Inside any AI Agent chat:
-"${wf.agentPrompt}"</code>
-          <div style="font-size:13px;color:#cbd5e1;">No proprietary cloud lock-in. Runs cleanly wherever your agents already work.</div>
+          <div style="font-family:var(--mono);font-size:11px;color:#38bdf8;letter-spacing:0.14em;">READY-TO-RUN INVOCATION (COMMAND / PROMPT)</div>
+          ${cmdPromptBoxHtml("section5", installCmd, wf.agentPrompt)}
+          <div style="font-size:13px;color:#cbd5e1;">No proprietary cloud lock-in. Runs cleanly inside I.D.E.A. or wherever your agents already work.</div>
         </div>
       </div>
     </section>
@@ -372,7 +414,7 @@ export function renderWorkflowProductPage(slug) {
               <tr><td>Works across Claude, Cursor, Antigravity &amp; Codex</td><td class="us">✓</td><td class="them">✗</td></tr>
               <tr><td>Deterministic step-by-step QA gates</td><td class="us">✓</td><td class="them">✗</td></tr>
               <tr><td>Reusable across unlimited projects</td><td class="us">✓</td><td class="them">✗</td></tr>
-              <tr><td>Included in $199/mo All-Access Pass (49 skills)</td><td class="us">✓</td><td class="them">✗</td></tr>
+              <tr><td>Included in $199/mo All-Access Pass (Full Library)</td><td class="us">✓</td><td class="them">✗</td></tr>
             </tbody>
           </table>
         </div>
@@ -386,7 +428,7 @@ export function renderWorkflowProductPage(slug) {
           <div>
             <div style="font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;opacity:0.85;margin-bottom:8px;">IMPLEMENTO INFRASTRUCTURE GUARANTEE</div>
             <h2 class="pp-h2" style="color:#ffffff;">Instant delivery. Portable forever.</h2>
-            <p style="font-size:15px;line-height:1.6;opacity:0.92;">Download your complete ZIP + <code>SKILL.md</code> bundle immediately after checkout, or upgrade to the <strong>$199/month All-Access Pass</strong> to unlock all 49 AI workflows today.</p>
+            <p style="font-size:15px;line-height:1.6;opacity:0.92;">Download your complete ZIP + <code>SKILL.md</code> bundle immediately after checkout, or upgrade to the <strong>$199/month All-Access Pass</strong> to unlock the entire marketplace library + I.D.E.A. FREE today.</p>
             <div class="pp-pay-icons">
               <span class="pp-pay-pill">VISA</span>
               <span class="pp-pay-pill">Mastercard</span>
@@ -397,7 +439,7 @@ export function renderWorkflowProductPage(slug) {
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
             <button type="button" id="guarAtcBtn" style="padding:15px 20px;border-radius:var(--radius);border:none;background:#ffffff;color:var(--brand);font-size:14.5px;font-weight:700;cursor:pointer;">Buy ${wf.title} — ${wf.priceDisplay} →</button>
-            <button type="button" id="guarPassBtn" style="padding:13px 20px;border-radius:var(--radius);border:1.5px solid rgba(255,255,255,0.65);background:transparent;color:#ffffff;font-size:13.5px;font-weight:700;cursor:pointer;">Or Unlock All 49 Workflows — $199/mo →</button>
+            <button type="button" id="guarPassBtn" style="padding:13px 20px;border-radius:var(--radius);border:1.5px solid rgba(255,255,255,0.65);background:transparent;color:#ffffff;font-size:13.5px;font-weight:700;cursor:pointer;">Or Unlock All Workflows — $199/mo →</button>
           </div>
         </div>
       </div>
@@ -411,7 +453,7 @@ export function renderWorkflowProductPage(slug) {
             <div class="pp-cat-badge">PAIR WITH THIS WORKFLOW</div>
             <h2 class="pp-h2" style="margin-bottom:0;">Recommended AI Workflows</h2>
           </div>
-          <a href="../../marketplace/" style="font-size:13.5px;font-weight:700;color:var(--brand);">View all 49 workflows →</a>
+          <a href="../../marketplace/" style="font-size:13.5px;font-weight:700;color:var(--brand);">Browse Marketplace →</a>
         </div>
         <div class="pp-rec-grid">
           ${recommended.map((r) => `
@@ -447,16 +489,18 @@ export function renderWorkflowProductPage(slug) {
     </div>
   `;
 
-  // Wire Gallery Tabs
+  // Wire Gallery Tabs + Command/Prompt toggles
   const stageEl = document.getElementById("ppVisualStage");
   function renderTab() {
     stageEl.innerHTML = galleryViews[activeTab].render();
+    wireCmdPromptBoxes(stageEl);
     document.querySelectorAll("#ppThumbs .pp-thumb").forEach((b, i) => b.classList.toggle("active", i === activeTab));
   }
   document.querySelectorAll("#ppThumbs .pp-thumb").forEach((b) => {
     b.addEventListener("click", () => { activeTab = Number(b.dataset.tab); renderTab(); });
   });
   renderTab();
+  wireCmdPromptBoxes(root);
 
   // Wire License / Membership Selector
   const livePriceEl = document.getElementById("ppLivePrice");
@@ -468,9 +512,9 @@ export function renderWorkflowProductPage(slug) {
     const isAll = activeEdition === "ALL_ACCESS";
     const pStr = isAll ? "$199/mo" : fmtPrice(activePrice);
     livePriceEl.textContent = pStr;
-    heroAtc.textContent = isAll ? "ADD ALL-ACCESS (49 WORKFLOWS) — $199/MO" : `ADD TO CART — ${pStr}`;
+    heroAtc.textContent = isAll ? "ADD ALL-ACCESS MEMBERSHIP — $199/MO" : `ADD TO CART — ${pStr}`;
     stickyAtc.textContent = isAll ? "Add All-Access — $199/mo" : `Add to Cart — ${pStr}`;
-    stickySub.textContent = isAll ? "$199/mo · All 49 Workflows Included" : `${pStr} · ${activeEdition} · Any AI Agent`;
+    stickySub.textContent = isAll ? "$199/mo · Full Library + I.D.E.A. Included" : `${pStr} · ${activeEdition} · Any AI Agent`;
   }
 
   document.querySelectorAll("#ppEditions .pp-ed-btn").forEach((btn) => {

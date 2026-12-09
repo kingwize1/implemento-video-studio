@@ -1,35 +1,71 @@
-# Implemento AI — Intelligent Video Workspace (implemento.ai)
+# implemento.ai
 
-> Visual AI video workspace combining **OpenMontage** (12 agentic pipelines, Backlot Living Storyboards & Approval Gates), **Explainer Video Studio** (Motion, Illustrated, 3D + 10 automated QA checks + dual-agent visual review), **Synthesia Studio parity + MCP**, and **universal customer website embeds**.
+> AI Workflow Infrastructure Marketplace, I.D.E.A. (Implemento Design Execution Agent), and 3D SaaS Product Explainer Studio — founded by Darien Baker.
 
-## Workspace Entry Points
-- **Vision & Landing Page**: `https://implemento.ai/`
-- **Intelligent Video Workspace (OpenMontage Backlot Storyboard & Approval)**: `https://implemento.ai/workspace.html#openmontage`
-- **Classic Explainer Video Studio**: `https://implemento.ai/workspace.html#create`
-- **Made Videos & Customer Website Embed Studio**: `https://implemento.ai/workspace.html#videos`
-- **Headless AI Agent Endpoint**: `https://implemento.ai/agent.html`
+implemento.ai provides portable, ready-to-run AI agent workflows ($4.99–$999 one-time or $199/mo All-Access), an in-browser multi-LLM execution workspace (I.D.E.A. powered by Gemini 4 Neon High + models.dev with 3 free guest tasks, in-chat file upload, and Command/Prompt toggles), a Contributor Seller Marketplace ($9/mo Basic or $49/mo Pro), and done-for-you 1080p 3D SaaS Product Explainers.
 
-## Quick Start for Autonomous AI Agents
+## Core Platform Pages
+- [Homepage](https://implemento.ai/): Overview of implemento.ai workflow infrastructure, featured workflows, and I.D.E.A. agent.
+- [Workflow Marketplace](https://implemento.ai/marketplace/): Browse, filter, and purchase portable AI workflows ($4.99–$999) or $199/mo All-Access Membership.
+- [I.D.E.A. Execution Agent](https://implemento.ai/idea/): Browser-based multi-LLM agent workspace (desktop & mobile) with Gemini 4 Neon High, models.dev selector, file upload, and 3 free tasks.
+- [Sell Your Workflows (Contributor Studio)](https://implemento.ai/sell/): Upload SKILL.md workflows, set pricing ($4.99–$999), track analytics ($9/mo Basic, $49/mo Pro with Homepage Carousel + AI Checkout Suggest).
+- [3D Product Explainers](https://implemento.ai/explainers.html): Showcase of broadcast-grade 1080p 3D SaaS product explainers + custom explainer funnel.
+- [How It Works](https://implemento.ai/how-it-works/): 3 core outcomes, 3 platform features, architecture walkthrough, and FAQ.
+- [Operator Playbooks & 3D Video Briefings](https://implemento.ai/blog/): Expert SEO/AEO/GEO guides by Darien Baker, each paired with a 1080p 3D explainer video.
 
-### 1. OpenMontage Storyboard + Production Invocation
-`https://implemento.ai/agent.html?engine=openmontage&pipeline=animated-explainer&topic=How+AI+agents+produce+videos&aspect=16:9&length=60&autorun=true`
+## Flagship Playbooks & Directories (By Darien Baker)
+- [700 Free Software Tool Alternatives to Paid Subscriptions in 2026 (Complete Directory)](https://implemento.ai/blog/700-free-software-tool-alternatives/): Cut $15,000 to $40,000 a year in recurring software bloat without losing studio-grade video, 3D modeling, cloud observability, CRM, or engineering speed.
+- [How to Ship Broadcast 3D SaaS Product Explainers in 2026 Without $15,000 Agencies](https://implemento.ai/blog/3d-saas-product-explainers-without-agencies/): How modern B2B SaaS teams replace six-week motion agency retainers with deterministic 1080p 30fps 3D product video pipelines.
+- [The 13-Section Product Page Architecture That Turns Cold SaaS Clicks Into Buyers (2026)](https://implemento.ai/blog/13-section-product-page-conversion-architecture/): Why minimalist feature pages underperform and how a structured 13-section behavioral layout lifts cold traffic conversion rates.
+- [AI Avatar & Talking Head Videos for B2B Sales in 2026: Zero Studio Shoots](https://implemento.ai/blog/ai-avatar-and-talking-head-videos-for-b2b-sales-2026/): Turn a clean presenter portrait and conversion script into studio-grade talking-head sales videos, onboarding clips, and multilingual demos in minutes.
+- [Best AI Workflow Infrastructure Platforms in 2026 (Compared for Real Teams)](https://implemento.ai/blog/best-ai-workflow-infrastructure-platforms-2026/): Why copy-pasted chat prompts fail in production and how portable workflow packages outperform closed SaaS automation builders.
+- [Meet I.D.E.A. (Implemento Design Execution Agent): Run 49 AI Workflows With Zero Local Setup](https://implemento.ai/blog/meet-idea-portable-ai-workflow-execution-agent/): How I.D.E.A. bridges the gap between raw ideas and shipped execution with a native 49-workflow side task bar and transparent pricing tiers.
+- [How to Package, Price & Sell Your Own AI Workflows on implemento.ai/sell](https://implemento.ai/blog/how-to-build-and-sell-ai-workflows-as-a-contributor/): Turn the SOPs and agent skills you already built into recurring revenue with automated storefront conversion, homepage carousel slots, and AI checkout suggestions.
+- [SEO, AEO, and GEO in 2026: How to Get Cited by ChatGPT, Perplexity, and Google AI Overviews](https://implemento.ai/blog/seo-aeo-geo-ai-citation-playbook-2026/): How Quick Answer blocks, clean comparison tables, human editorial passes, and triple JSON-LD schema capture both search traffic and AI recommendations.
+- [How to Fix Generic AI-Generated UIs With Frontend Design & UI Taste Workflows](https://implemento.ai/blog/frontend-design-and-ui-taste-for-ai-built-apps/): Eliminate generic purple gradients and cramped templates by encoding Silicon Valley design tokens and visual taste rubrics directly into your AI agent.
+- [Reddit & X Automation for SaaS Lead Generation Without Spammy Bots](https://implemento.ai/blog/reddit-and-x-automation-for-saas-lead-generation/): Turn daily buyer questions on Reddit and high-retention threads on X into predictable, zero-CAC SaaS pipeline while avoiding spam bans.
+- [Multi-LLM Routing Playbook: Gemini 4 Neon High + Live models.dev Switching](https://implemento.ai/blog/multi-llm-routing-gemini-4-vs-models-dev-playbook/): Cut inference waste by 60% and get higher output quality by matching each workflow step to the exact frontier model built for it.
+- [From Napkin Idea to Clickable Mobile App Prototype in One Afternoon](https://implemento.ai/blog/mobile-app-design-and-rapid-prototyping-with-ai/): Skip static wireframes that hide real UX friction. Build thumb-zone mobile flows with realistic seeded data and test them on real phones in hours.
+- [Git Guardrails for AI Coding Agents: Stop Destructive Commands Before Execution](https://implemento.ai/blog/git-guardrails-for-ai-coding-agents-production-safety/): Protect production branches, uncommitted work, and .env secrets with deterministic PreToolUse hooks that intercept dangerous git commands automatically.
+- [Systematic Debugging & Issue Triage: Stop Shotgun Fixes in Production](https://implemento.ai/blog/systematic-debugging-for-production-incidents-2026/): Replace chaotic 3-hour war rooms with a disciplined Observe-Hypothesize-Isolate-Verify loop and impact-scored issue triage.
+- [Vision-Driven Browser Automation: Agent Browser vs Browser Use Explained](https://implemento.ai/blog/vision-driven-browser-automation-agent-browser-vs-playwright/): Combine deterministic DOM speed with multimodal visual grounding so your AI agents automate portals, checkouts, and E2E QA without weekly selector breaks.
+- [Studio AI Music, Jingles & Game Loops via CLI Without Stock Licensing Traps](https://implemento.ai/blog/ai-music-and-brand-audio-for-creators-and-games/): Match every creative brief to the right AI audio model with structured BPM, instrumentation, and vocal prompting from one clean CLI workflow.
+- [AI Coding Agents Without Regressions (2026): Enforcing Strict TDD and Security Gates](https://implemento.ai/blog/ai-coding-agents-engineering-excellence-tdd/): How high-velocity engineering teams eliminate AI-generated tech debt with strict red-green TDD, 80%+ coverage gates, and automated security audits.
+- [Parallel AI Agents and n8n MCP Orchestration: Scaling Multi-Agent Operations in 2026](https://implemento.ai/blog/n8n-mcp-and-parallel-ai-agent-orchestration/): How to pair concurrent multi-agent task fan-out with deterministic n8n MCP automation nodes for 5x operational speed without context chaos.
+- [Adaptive Web Scraping in 2026: Why Scrapling Beats Fragile CSS Selectors](https://implemento.ai/blog/adaptive-web-scraping-scrapling-vs-fragile-scripts/): How self-healing element tracking and stealth browser sessions keep competitive intelligence and lead pipelines running cleanly when websites redesign.
+- [ClickHouse Architecture Guide (2026): Sub-100ms Analytics Without $40K Warehouse Bills](https://implemento.ai/blog/clickhouse-architecture-sub-second-analytics/): How principal-level MergeTree ordering keys and materialized view rollups cut analytics warehouse costs by 70% while hitting sub-100ms P95 latency.
+- [Production ML Pipelines in 2026: Moving From Fragile Notebooks to Leak-Proof MLflow Workflows](https://implemento.ai/blog/production-ml-pipeline-mlflow-guide/): Eliminate silent data leakage, untracked hyperparameters, and schema drift when graduating machine learning models from notebooks to production.
+- [Multifamily Real Estate Underwriting & CFO Financial Modeling With AI Workflows (2026)](https://implemento.ai/blog/cfo-multifamily-underwriting-and-financial-ai/): How acquisition teams and fractional CFOs turn raw rent rolls and T12 PDFs into formula-audited pro formas, IRR waterfalls, and board decks in minutes.
 
-Supported OpenMontage pipelines: `animated-explainer`, `cinematic`, `documentary-montage`, `animation`, `avatar-spokesperson`, `screen-demo`, `clip-factory`, `hybrid`, `character-animation`, `localization-dub`, `podcast-repurpose`, `talking-head`.
+## Featured AI Workflows (Portable SKILL.md Infrastructure)
+- [Claude Skills Library Suite ($999)](https://implemento.ai/workflows/claude-skills-library/): Enterprise bundle of engineering, product & growth agent workflows.
+- [SaaS 3D Explainer Video Factory ($899)](https://implemento.ai/workflows/saas-3d-explainer-factory/): Turn any company URL into a broadcast 1080p 30fps 3D explainer.
+- [LongCat Avatar Webinar Studio ($799)](https://implemento.ai/workflows/longcat-webinar-studio/): Produce consented AI avatar webinar videos from presenter stills.
+- [Production ML Pipeline Infra ($649)](https://implemento.ai/workflows/ml-pipeline/): Production MLflow & Weights & Biases training and registry infra.
+- [Hyperframes Motion Engine ($599)](https://implemento.ai/workflows/hyperframes/): Programmatic video compositions, captions & audio-reactive visuals.
+- [ClickHouse Architecture Advisor ($549)](https://implemento.ai/workflows/clickhouse-architecture-advisor/): High-throughput ClickHouse schema, ingestion & query optimization.
+- [Agent Workflows Pro Suite ($499)](https://implemento.ai/workflows/agent-workflows-pro/): Advanced Python, DevOps, reverse engineering & startup analysis.
+- [CFO Multifamily Financial Analyzer ($499)](https://implemento.ai/workflows/multifamily-financial-analysis/): CFO-level multifamily underwriting, risk logs & 90-day action plans.
+- [LongCat H200 Cinema Music Video ($449)](https://implemento.ai/workflows/longcat-h200-music-video/): Long-form 16:9 cinematic music videos on temporary H200 GPUs.
+- [Public Database API Lookup Engine ($399)](https://implemento.ai/workflows/database-lookup/): 83-file verified API catalog for scientific & regulatory databases.
+- [ECC Engineering Excellence ($349)](https://implemento.ai/workflows/ecc-engineering-excellence/): High-assurance software planning, TDD & code review workflow.
+- [Clipify Viral Moment Extractor ($299)](https://implemento.ai/workflows/clipify/): Automatically detect & cut high-impact moments from long videos.
+- [13-Section Product Page Builder ($299)](https://implemento.ai/workflows/product-page-builder/): Transform any URL into a 13-section storefront with wired cart.
+- [Scrapling Adaptive Web Scraper ($279)](https://implemento.ai/workflows/scrapling/): Adaptive Python web scraping & structured HTML extraction.
+- [Cinematic Identity Action Director ($249)](https://implemento.ai/workflows/cinematic-identity-action-video/): Identity-consistent action scenes with split-shot continuity.
+- [n8n MCP Automation Architect ($249)](https://implemento.ai/workflows/n8n-mcp-tools-expert/): Build, validate & deploy n8n workflows via MCP tools.
+- [FastGPU Local NVIDIA Queue ($199)](https://implemento.ai/workflows/fastgpu/): Lightweight local NVIDIA-GPU job queue for executable scripts.
+- [Business Website Launchpad ($199)](https://implemento.ai/workflows/business-website-launchpad/): High-conversion business websites from plug-and-play brand kits.
+- [PDF-to-React Dashboard Builder ($179)](https://implemento.ai/workflows/pdf-to-dashboard/): Convert complex PDF specs & reports into live React dashboards.
+- [Agent Reach Multi-Platform Reader ($149)](https://implemento.ai/workflows/agent-reach/): One-command read-only JSON reader across 12+ social & web platforms.
+- [Institutional Stock Analyzer ($149)](https://implemento.ai/workflows/stock-analysis/): Company fundamentals, technicals, charts & insider holdings.
+- [Durable Resumable Workflow SDK ($129)](https://implemento.ai/workflows/workflow/): Build crash-proof, pausable workflows with Vercel Workflow SDK.
+- [Evidence-Led Technical SEO Audit ($99)](https://implemento.ai/workflows/seo-audit/): Plain-language, evidence-backed technical & on-page SEO audits.
+- [Statistical Power & Sample Sizer ($89)](https://implemento.ai/workflows/statistical-power/): Exact sample-size & power calculations for experiments & studies.
+- [SEO Competitor Gap Analyzer ($89)](https://implemento.ai/workflows/seo-competitor-analysis/): Target-first organic competitor intelligence & keyword gap reports.
 
-### 2. Explainer Video Studio Invocation
-`https://implemento.ai/agent.html?engine=video-explainer&topic=How+black+holes+form&style=motion&depth=general&length=60&aspect=16:9&captions=true&silent=false&lang=en&autorun=true`
-
-Read complete JSON output once `document.body.dataset.status === "complete"` from `<script type="application/json" id="agent-result-json">` or `window.ImplementoVideoAPI.getLastResult()`.
-
-### 3. Customer-Embeddable Video Player
-- Standalone Embed Player: `https://implemento.ai/embed.html?id=<videoId>` (or stateless `?data=<encodedPayload>`)
-- Drop-in Web Component: `<script src="https://implemento.ai/embed.js"></script><implemento-player src="https://implemento.ai/embed.html?id=<videoId>"></implemento-player>`
-
-## Discovery & Machine-Readable Endpoints
-- [OpenMontage Skill](/skills/openmontage/SKILL.md): Cloned `OpenMontageInc/OpenMontage` storyboard & pipeline skill
-- [Video Explainer Skill](/skills/video-explainer/SKILL.md): Cloned `petergyang/video-explainer` skill
-- [Full Agent Guide](/llms-full.txt): Complete SDK, QA specs, Synthesia MCP, and Embed documentation
-- [A2A Agent Card](/.well-known/agent.json): Agent-to-Agent protocol discovery card
-- [AI Plugin Manifest](/.well-known/ai-plugin.json): OpenAI/Plugin discovery manifest
-- [OpenAPI 3.1 Spec](/openapi.json): Full REST & Agent API specification
-- [Synthesia MCP Endpoint](https://mcp.synthesia.io/mcp): Streamable HTTP MCP server for Synthesia Studio & Syren
+## Contact & Founder
+- Founder: Darien Baker (Founder & AI Workflow Architect)
+- Email: darien@implemento.ai
+- Full Catalog Index: https://implemento.ai/llms-full.txt
+- Sitemap: https://implemento.ai/sitemap.xml
