@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Whop — Product Explainer Video Sample</title>
+  <meta name="description" content="Custom 1080p SaaS product explainer video preview created for Whop (whop.com)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="Whop — Product Explainer Video" />
+  <meta property="og:description" content="Watch or download your custom 1080p product-demo explainer video." />
+  <meta property="og:image" content="https://implemento.ai/samples/whop/poster.jpg" />
+  <meta property="og:type" content="video.other" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; background: #06090B; color: #F8FAF8; overflow: hidden;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .player-stage {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh; background: #06090B;
+      display: flex; align-items: center; justify-content: center; user-select: none;
+    }
+    video { width: 100%; height: 100%; object-fit: contain; display: block; background: #06090B; cursor: pointer; }
+    .top-bar {
+      position: absolute; top: 0; left: 0; right: 0; padding: 20px 26px;
+      display: flex; align-items: center; justify-content: flex-end;
+      background: linear-gradient(rgba(6, 9, 11, 0.72), transparent); z-index: 12; transition: opacity 0.25s ease;
+    }
+    .download-btn {
+      display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px; border-radius: 999px;
+      background: #28A745; color: #0B1218; font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+      text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); backdrop-filter: blur(10px);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .download-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .download-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .center-play {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: radial-gradient(circle, rgba(6, 9, 11, 0.18), rgba(6, 9, 11, 0.56));
+      cursor: pointer; z-index: 10; transition: opacity 0.22s ease;
+    }
+    .center-play.hidden { opacity: 0; pointer-events: none; }
+    .center-play-ring {
+      width: 88px; height: 88px; border-radius: 50%; background: rgba(15, 23, 34, 0.88);
+      border: 2px solid #28A745; display: grid; place-items: center;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.58); backdrop-filter: blur(10px);
+      transition: transform 0.16s ease;
+    }
+    .center-play:hover .center-play-ring { transform: scale(1.08); }
+    .center-play-ring svg { width: 34px; height: 34px; margin-left: 4px; fill: #FFFFFF; }
+    .controls {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 12; padding: 36px 26px 20px;
+      background: linear-gradient(transparent, rgba(6, 9, 11, 0.90));
+      display: flex; flex-direction: column; gap: 12px; transition: opacity 0.25s ease;
+    }
+    .player-stage.idle .top-bar, .player-stage.idle .controls { opacity: 0; pointer-events: none; }
+    .scrub-track {
+      position: relative; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.22);
+      cursor: pointer; transition: height 0.12s ease;
+    }
+    .scrub-track:hover { height: 9px; }
+    .scrub-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 999px; background: #28A745; pointer-events: none; }
+    .ctrl-row { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 12px;
+      border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer; gap: 6px; text-decoration: none;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .icon-btn.dl-inline { border-color: #28A745; color: #FFFFFF; }
+    .timecode { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #DCE5DF; }
+    .spacer { margin-left: auto; }
+  </style>
+</head>
+<body>
+  <main class="player-stage" id="stage">
+    <video id="video" poster="./poster.jpg" playsinline preload="metadata">
+      <source src="https://github.com/kingwize1/implemento-video-studio/releases/download/samples-v2/whop-explainer.mp4" type="video/mp4" />
+    </video>
+
+    <div class="top-bar">
+      <a class="download-btn" href="https://github.com/kingwize1/implemento-video-studio/releases/download/samples-v2/whop-explainer.mp4" download="Whop-Product-Explainer-1080p.mp4">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download Video (MP4)
+      </a>
+    </div>
+
+    <div class="center-play" id="centerPlay" role="button" aria-label="Play video">
+      <div class="center-play-ring">
+        <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <div class="scrub-track" id="scrub"><div class="scrub-fill" id="scrubFill"></div></div>
+      <div class="ctrl-row">
+        <button class="icon-btn" id="playBtn" type="button">▶ Play</button>
+        <button class="icon-btn" id="muteBtn" type="button">🔊</button>
+        <span class="timecode" id="tc">0:00 / 0:55</span>
+        <span class="spacer"></span>
+        <a class="icon-btn dl-inline" href="https://github.com/kingwize1/implemento-video-studio/releases/download/samples-v2/whop-explainer.mp4" download="Whop-Product-Explainer-1080p.mp4">⬇ Download</a>
+        <button class="icon-btn" id="fsBtn" type="button">⛶ Fullscreen</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const video = document.getElementById("video");
+    const centerPlay = document.getElementById("centerPlay");
+    const playBtn = document.getElementById("playBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const fsBtn = document.getElementById("fsBtn");
+    const scrub = document.getElementById("scrub");
+    const scrubFill = document.getElementById("scrubFill");
+    const tc = document.getElementById("tc");
+
+    const fmt = (s) => { const n = Math.max(0, Math.floor(s || 0)); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`; };
+    let idleTimer = null;
+    function wakeUI() {
+      stage.classList.remove("idle"); clearTimeout(idleTimer);
+      if (!video.paused && !video.ended) idleTimer = setTimeout(() => stage.classList.add("idle"), 2600);
+    }
+    function syncPlayState() {
+      const playing = !video.paused && !video.ended;
+      playBtn.textContent = playing ? "❚❚ Pause" : "▶ Play";
+      centerPlay.classList.toggle("hidden", playing);
+      if (playing) wakeUI(); else { clearTimeout(idleTimer); stage.classList.remove("idle"); }
+    }
+    function togglePlay() { if (video.paused || video.ended) video.play(); else video.pause(); }
+    centerPlay.addEventListener("click", togglePlay);
+    video.addEventListener("click", togglePlay);
+    playBtn.addEventListener("click", togglePlay);
+    muteBtn.addEventListener("click", () => { video.muted = !video.muted; muteBtn.textContent = video.muted ? "🔇" : "🔊"; });
+    fsBtn.addEventListener("click", () => { if (!document.fullscreenElement) stage.requestFullscreen?.(); else document.exitFullscreen?.(); });
+    scrub.addEventListener("click", (e) => {
+      const r = scrub.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      if (video.duration) video.currentTime = pct * video.duration;
+    });
+    video.addEventListener("loadedmetadata", () => { tc.textContent = `0:00 / ${fmt(video.duration)}`; });
+    video.addEventListener("timeupdate", () => {
+      const d = video.duration || 55;
+      scrubFill.style.width = `${(video.currentTime / d) * 100}%`;
+      tc.textContent = `${fmt(video.currentTime)} / ${fmt(d)}`;
+    });
+    video.addEventListener("play", syncPlayState);
+    video.addEventListener("pause", syncPlayState);
+    video.addEventListener("ended", syncPlayState);
+    stage.addEventListener("mousemove", wakeUI);
+    stage.addEventListener("touchstart", wakeUI, { passive: true });
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+      else if (e.key === "f" || e.key === "F") fsBtn.click();
+      else if (e.key === "m" || e.key === "M") muteBtn.click();
+    });
+  </script>
+</body>
+</html>
