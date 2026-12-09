@@ -154,7 +154,7 @@ export function renderSuccess(step, ctrl) {
       text: `Our internal production agent has received ${order.company?.name || "your company"}'s brief and website (${order.company?.website || "submitted"}). Your custom 1080p 3D product explainer + standalone download page will be delivered to ${order.customer?.email || "your inbox"} within ${order.turnaround}.`,
     }),
     el("div", { class: "llc-success-cal-row", style: "margin-top:14px;" }, [
-      el("a", { class: "llc-btn-gcal", href: "../explainers.html", text: "Watch All 99 Live Samples ↗" }),
+      el("a", { class: "llc-btn-gcal", href: "../explainers.html", text: "Watch All 200+ Live Samples ↗" }),
       el("a", { class: "llc-btn-ics", href: "mailto:darien@implemento.ai", text: "Email darien@implemento.ai ↗" }),
     ]),
   ]);
