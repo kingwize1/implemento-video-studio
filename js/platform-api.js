@@ -464,18 +464,35 @@ export async function runIdeaLlmTurn({ messages, modelObj, attachedWorkflows = [
           store: false,
           ...(modelObj.thinkingLevel ? { generation_config: { thinking_level: modelObj.thinkingLevel } } : {}),
         };
-        const r = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": gKey },
-          body: JSON.stringify(body),
-        });
-        if (r.ok) {
-          const d = await r.json();
-          const txt = d.output_text || (d.outputs || []).map((o) => o.text || "").join("\n");
-          if (txt) {
-            recordLocalTaskTelemetry(modelObj, messages, Date.now() - t0);
-            return { ok: true, mode: "live", text: txt, providerUsed: "Google Gemini 4 API", modelUsed: modelObj.name, latencyMs: Date.now() - t0 };
+        let txt = "";
+        try {
+          const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": gKey },
+            body: JSON.stringify(body),
+          });
+          if (r.ok) {
+            const d = await r.json();
+            txt = d.output_text || (d.outputs || []).filter((o) => o && (o.type === "text" || typeof o.text === "string")).map((o) => o.text).filter(Boolean).join("\n");
           }
+        } catch {}
+        if (!txt) {
+          const r2 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": gKey },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: sysPrompt }] },
+              contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: String(m.content || "") }] })),
+            }),
+          });
+          if (r2.ok) {
+            const d2 = await r2.json();
+            txt = (d2?.candidates?.[0]?.content?.parts || []).map((p) => p?.text || "").filter(Boolean).join("\n");
+          }
+        }
+        if (txt) {
+          recordLocalTaskTelemetry(modelObj, messages, Date.now() - t0);
+          return { ok: true, mode: "live", text: txt, providerUsed: "Google Gemini 4 API", modelUsed: modelObj.name, latencyMs: Date.now() - t0 };
         }
       } else {
         const epMap = {
@@ -513,6 +530,44 @@ export async function runIdeaLlmTurn({ messages, modelObj, attachedWorkflows = [
 
   recordLocalTaskTelemetry(modelObj, messages, Date.now() - t0);
   return { ok: true, mode: "local_engine", text: null, providerUsed: modelObj.providerName, modelUsed: modelObj.name, latencyMs: Date.now() - t0 };
+}
+
+export async function transcribeVoiceAudio(audioBase64, mimeType = "audio/webm") {
+  const keys = getSavedProviderKeys();
+  const gKey = keys.google || keys.implemento || "";
+
+  const remote = await apiFetch("/api/idea/transcribe", {
+    method: "POST",
+    timeout: 30000,
+    headers: gKey ? { "X-User-Api-Key": gKey } : {},
+    body: JSON.stringify({ audioBase64, mimeType }),
+  });
+  if (remote && remote.ok && remote.data?.transcript) {
+    return remote.data.transcript;
+  }
+
+  if (gKey) {
+    try {
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": gKey },
+        body: JSON.stringify({
+          contents: [{
+            role: "user",
+            parts: [
+              { text: "Transcribe the spoken audio cleanly into plain text only." },
+              { inline_data: { mime_type: mimeType, data: audioBase64 } },
+            ],
+          }],
+        }),
+      });
+      if (r.ok) {
+        const d = await r.json();
+        return (d?.candidates?.[0]?.content?.parts || []).map((p) => p?.text || "").filter(Boolean).join(" ").trim();
+      }
+    } catch {}
+  }
+  return "";
 }
 
 function recordLocalTaskTelemetry(modelObj, messages, latencyMs) {

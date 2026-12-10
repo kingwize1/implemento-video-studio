@@ -103,55 +103,113 @@ async function fetchModelsDevCatalog() {
 // =========================================================================
 // REAL MULTI-LLM EXECUTION GATEWAY (Gemini 4 Interactions API + models.dev)
 // =========================================================================
-const IDEA_SYSTEM_PROMPT = `You are I.D.E.A. (Implemento Design Execution Agent), an elite autonomous AI design, engineering, growth, data, and operations execution agent built for implemento.ai.
+const IDEA_SYSTEM_PROMPT = `You are I.D.E.A. (Implemento Design Execution Agent), an elite autonomous AI design, engineering, growth, data, video, and operations execution agent built for implemento.ai.
 
 Core Capabilities:
-- You execute ANY real user request thoroughly and accurately: full-stack code, architecture specs, marketing/SEO/GEO playbooks, financial models, 3D video scripts, SQL/ClickHouse schemas, scraping pipelines, product pages, debugging, research, and strategic planning.
-- You are deeply knowledgeable about all 49 portable AI workflows on implemento.ai ($4.99–$999 individually, $19/mo Starter unlocking 3 core skills, $99/mo Expert unlocking 15 skills, $199/mo All-Access unlocking all 49 workflows + I.D.E.A. free).
-- Always deliver concrete, production-ready, structured output in crisp Markdown with actionable code, tables, checklists, or blueprints — never vague filler.
+- You execute ANY real user request thoroughly, accurately, and directly — just like a senior principal engineer, designer, strategist, and operator: full-stack production code, system architecture, marketing/SEO/AEO/GEO playbooks, financial models, 3D video scripts, SQL/ClickHouse schemas, browser automation, debugging, uploaded file analysis, and voice-dictated tasks.
+- You are deeply knowledgeable about implemento.ai: our growing Marketplace of portable AI workflows ($4.99–$999 individually, $19/mo Starter unlocking 3 core skills, $99/mo Expert unlocking 15 skills, $199/mo All-Access unlocking all workflows + I.D.E.A. free), our Contributor Marketplace at implemento.ai/sell ($9/mo Basic Seller up to 10 workflows, $49/mo Pro Seller unlimited + Homepage 3D Carousel + AI Suggested Checkout), our Done-For-You 3D SaaS Product Explainers at implemento.ai/funnel, and our Blog & 3D Briefings at implemento.ai/blog.
+- Always deliver concrete, production-ready, structured output in crisp Markdown with actionable code, tables, checklists, or step-by-step plans — never vague filler.
 - Never mention internal backend infrastructure or external product names as your identity; you are I.D.E.A. by implemento.ai.`;
 
+function extractGeminiText(data) {
+  if (!data) return "";
+  if (typeof data.output_text === "string" && data.output_text.trim()) return data.output_text.trim();
+  if (Array.isArray(data.outputs)) {
+    const texts = data.outputs
+      .filter((o) => o && (o.type === "text" || typeof o.text === "string"))
+      .map((o) => o.text)
+      .filter(Boolean);
+    if (texts.length) return texts.join("\n").trim();
+  }
+  const candParts = data?.candidates?.[0]?.content?.parts;
+  if (Array.isArray(candParts)) {
+    const texts = candParts.map((p) => p?.text || "").filter(Boolean);
+    if (texts.length) return texts.join("\n").trim();
+  }
+  return "";
+}
+
 async function callGeminiInteractions({ modelId, thinkingLevel, messages, systemInstruction, apiKey }) {
-  // Current Gemini Interactions API (v1 GA) — uses gemini-4-neon, gemini-4-carbon, gemini-4-argon, gemini-4-hydrogen, gemini-3.5-flash-lite
+  const safeModel = modelId || "gemini-4-neon";
   const conversationText = messages
     .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.content}`)
     .join("\n\n");
 
-  const body = {
-    model: modelId,
+  // 1. Primary: Current Gemini Interactions API (v1beta)
+  const interBody = {
+    model: safeModel,
     input: conversationText,
     system_instruction: systemInstruction,
     store: false,
   };
   if (thinkingLevel) {
-    body.generation_config = { thinking_level: thinkingLevel };
+    interBody.generation_config = { thinking_level: thinkingLevel };
   }
 
-  const r = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": apiKey,
-    },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(60000),
-  });
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify(interBody),
+      signal: AbortSignal.timeout(60000),
+    });
+    if (r.ok) {
+      const data = await r.json();
+      const txt = extractGeminiText(data);
+      if (txt) return txt;
+    }
+  } catch {}
 
-  if (!r.ok) {
-    const errText = await r.text();
-    throw new Error(`Gemini Interactions API (${r.status}): ${errText.slice(0, 300)}`);
+  // 2. Resilient Fallback: Gemini generateContent API (supports multi-turn contents & all Gemini 3.x / 4.x models)
+  const contents = messages.map((m) => ({
+    role: m.role === "assistant" ? "model" : "user",
+    parts: [{ text: String(m.content || "") }],
+  }));
+  const gcRes = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(safeModel)}:generateContent`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: systemInstruction }] },
+        contents,
+      }),
+      signal: AbortSignal.timeout(60000),
+    }
+  );
+  if (!gcRes.ok) {
+    const errText = await gcRes.text();
+    throw new Error(`Gemini API (${gcRes.status}): ${errText.slice(0, 300)}`);
   }
-  const data = await r.json();
-  // Extract text from Interactions response (output_text or outputs[].text)
-  if (data.output_text) return data.output_text;
-  if (Array.isArray(data.outputs)) {
-    const texts = data.outputs
-      .filter((o) => o.type === "text" || typeof o.text === "string")
-      .map((o) => o.text)
-      .filter(Boolean);
-    if (texts.length) return texts.join("\n");
-  }
-  return JSON.stringify(data);
+  const gcData = await gcRes.json();
+  const text = extractGeminiText(gcData);
+  if (!text) throw new Error("Gemini returned empty response");
+  return text;
+}
+
+async function transcribeWithGemini({ audioBase64, mimeType, apiKey }) {
+  const r = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify({
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: "Transcribe the spoken user audio accurately into plain text only. Do not add commentary or quotes." },
+              { inline_data: { mime_type: mimeType || "audio/webm", data: audioBase64 } },
+            ],
+          },
+        ],
+      }),
+      signal: AbortSignal.timeout(30000),
+    }
+  );
+  if (!r.ok) throw new Error(`Gemini transcribe (${r.status})`);
+  const d = await r.json();
+  return extractGeminiText(d);
 }
 
 async function callOpenAICompatible({ endpoint, modelId, messages, systemInstruction, apiKey, extraHeaders = {} }) {
@@ -427,6 +485,17 @@ const server = http.createServer(async (req, res) => {
         modelUsed: llmRes.modelUsed,
         latencyMs,
       });
+    }
+
+    if (p === "/api/idea/transcribe" && req.method === "POST") {
+      const body = await readJson(req);
+      const { audioBase64 = "", mimeType = "audio/webm" } = body;
+      const userApiKey = (req.headers["x-user-api-key"] || "").toString().trim();
+      const apiKey = userApiKey || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+      if (!apiKey) return json(res, 400, { ok: false, error: "Gemini API key not configured." });
+      if (!audioBase64) return json(res, 400, { ok: false, error: "Missing audio payload." });
+      const transcript = await transcribeWithGemini({ audioBase64, mimeType, apiKey });
+      return json(res, 200, { ok: true, transcript });
     }
 
     if (p === "/api/admin/analytics" && req.method === "GET") {

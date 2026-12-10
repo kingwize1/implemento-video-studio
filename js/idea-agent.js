@@ -14,6 +14,7 @@ import {
   getSavedProviderKeys,
   saveProviderKey,
   runIdeaLlmTurn,
+  transcribeVoiceAudio,
 } from "./platform-api.js";
 
 const STORAGE_KEY = "implemento_idea_workspace_v3";
@@ -942,6 +943,136 @@ promptInput.addEventListener("keydown", (e) => {
 document.querySelectorAll(".starter-card").forEach((card) => {
   card.addEventListener("click", () => executePrompt(card.dataset.prompt));
 });
+
+// =========================================================================
+// Voice Microphone Input (Bottom-Right Corner of Chat Box)
+// Dual Engine: Real-Time Web Speech Dictation + Gemini Audio Fallback
+// =========================================================================
+const micBtn = document.getElementById("micBtn");
+const voiceStatusEl = document.getElementById("voiceStatus");
+
+(function initVoiceMic() {
+  if (!micBtn) return;
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let isRecording = false;
+  let basePromptBeforeMic = "";
+
+  function setVoiceUi(active, label = "") {
+    isRecording = active;
+    micBtn.classList.toggle("recording", active);
+    micBtn.setAttribute("aria-pressed", String(active));
+    if (voiceStatusEl) {
+      voiceStatusEl.textContent = label;
+      voiceStatusEl.classList.toggle("active", Boolean(label));
+    }
+  }
+
+  function stopVoice() {
+    if (recognition) {
+      try { recognition.stop(); } catch {}
+      recognition = null;
+    }
+    if (mediaRecorder && mediaRecorder.state !== "inactive") {
+      try { mediaRecorder.stop(); } catch {}
+    } else {
+      setVoiceUi(false, "");
+    }
+  }
+
+  async function startFallbackRecorder() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setVoiceUi(false, "Mic unsupported");
+      setTimeout(() => setVoiceUi(false, ""), 2600);
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "audio/mp4";
+      audioChunks = [];
+      mediaRecorder = new MediaRecorder(stream, { mimeType });
+      mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+      mediaRecorder.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        setVoiceUi(false, "Transcribing...");
+        try {
+          const blob = new Blob(audioChunks, { type: mimeType });
+          const b64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(String(reader.result || "").split(",")[1] || "");
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+          const transcript = await transcribeVoiceAudio(b64, mimeType);
+          if (transcript) {
+            promptInput.value = (promptInput.value.trim() ? promptInput.value.trim() + " " : "") + transcript;
+            promptInput.focus();
+          }
+          setVoiceUi(false, "");
+        } catch {
+          setVoiceUi(false, "Mic error");
+          setTimeout(() => setVoiceUi(false, ""), 2200);
+        }
+      };
+      mediaRecorder.start();
+      setVoiceUi(true, "● Recording...");
+    } catch {
+      setVoiceUi(false, "Mic blocked");
+      setTimeout(() => setVoiceUi(false, ""), 2400);
+    }
+  }
+
+  micBtn.addEventListener("click", () => {
+    if (isRecording) {
+      stopVoice();
+      return;
+    }
+    if (SpeechRec) {
+      try {
+        recognition = new SpeechRec();
+        recognition.lang = navigator.language || "en-US";
+        recognition.interimResults = true;
+        recognition.continuous = true;
+        basePromptBeforeMic = promptInput.value.trim();
+
+        recognition.onstart = () => setVoiceUi(true, "● Listening...");
+        recognition.onresult = (event) => {
+          let finalPart = "";
+          let interimPart = "";
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) finalPart += res[0].transcript + " ";
+            else interimPart += res[0].transcript;
+          }
+          const combined = [basePromptBeforeMic, (finalPart + interimPart).trim()].filter(Boolean).join(" ");
+          promptInput.value = combined;
+          promptInput.scrollTop = promptInput.scrollHeight;
+        };
+        recognition.onerror = (ev) => {
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            setVoiceUi(false, "Allow mic");
+            setTimeout(() => setVoiceUi(false, ""), 2600);
+          } else {
+            recognition = null;
+            startFallbackRecorder();
+          }
+        };
+        recognition.onend = () => {
+          recognition = null;
+          setVoiceUi(false, "");
+          promptInput.focus();
+        };
+        recognition.start();
+      } catch {
+        startFallbackRecorder();
+      }
+    } else {
+      startFallbackRecorder();
+    }
+  });
+})();
 
 // Boot
 renderTopStatus();
