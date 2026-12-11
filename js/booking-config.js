@@ -7,6 +7,10 @@ export const BOOKING_CONFIG = {
   // Example once deployed to Render/Railway/VPS: "https://api.implemento.ai"
   API_BASE_URL: "",
 
+  // Dedicated Cloudflare Workers Edge Proxy for live I.D.E.A. Gemini 4 Neon High + Voice Transcription
+  // (Keeps GEMINI_API_KEY encrypted inside Cloudflare Secrets, never exposed in public GitHub)
+  IDEA_EDGE_URL: "https://implemento-idea-edge.implemento-ai.workers.dev",
+
   // Live Cal.com booking calendar (embedded inside iframes across all booking areas)
   BOOKING_URL: "https://cal.com/implementoai/freevideocall",
   BOOKING_EMBED_URL: "https://cal.com/implementoai/freevideocall?embed=true&theme=dark&layout=month_view",

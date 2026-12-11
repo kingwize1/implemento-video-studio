@@ -34,6 +34,29 @@ function getApiBase() {
   return "";
 }
 
+function getIdeaEdgeBase() {
+  if (BOOKING_CONFIG.IDEA_EDGE_URL) return BOOKING_CONFIG.IDEA_EDGE_URL.replace(/\/$/, "");
+  return "";
+}
+
+async function edgeFetch(path, opts = {}) {
+  const base = getIdeaEdgeBase();
+  if (!base) return null;
+  try {
+    const r = await fetch(`${base}${path}`, {
+      ...opts,
+      headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+      signal: opts.signal || AbortSignal.timeout(opts.timeout || 65000),
+    });
+    const ct = r.headers.get("content-type") || "";
+    if (!ct.includes("application/json")) return null;
+    const data = await r.json();
+    return { status: r.status, ok: r.ok, data };
+  } catch {
+    return null;
+  }
+}
+
 async function apiFetch(path, opts = {}) {
   const base = getApiBase();
   if (!base) return null;
@@ -424,8 +447,8 @@ export async function runIdeaLlmTurn({ messages, modelObj, attachedWorkflows = [
   const keys = getSavedProviderKeys();
   const providerKey = keys[modelObj.provider] || (modelObj.provider === "implemento" ? keys.google : "") || keys.openrouter || "";
 
-  // 1. Try live Node.js Backend Gateway first
-  const remote = await apiFetch("/api/idea/chat", {
+  // 1. Try live Node.js Backend Gateway or Cloudflare Workers Gemini 4 Edge Proxy first
+  const chatOpts = {
     method: "POST",
     timeout: 65000,
     headers: {
@@ -439,8 +462,10 @@ export async function runIdeaLlmTurn({ messages, modelObj, attachedWorkflows = [
       thinkingLevel: modelObj.thinkingLevel || undefined,
       attachedWorkflows,
     }),
-  });
+  };
+  const remote = (await apiFetch("/api/idea/chat", chatOpts)) || (await edgeFetch("/api/idea/chat", chatOpts));
   if (remote && remote.ok && remote.data?.text) {
+    recordLocalTaskTelemetry(modelObj, messages, remote.data.latencyMs || (Date.now() - t0));
     return remote.data;
   }
 
@@ -536,12 +561,13 @@ export async function transcribeVoiceAudio(audioBase64, mimeType = "audio/webm")
   const keys = getSavedProviderKeys();
   const gKey = keys.google || keys.implemento || "";
 
-  const remote = await apiFetch("/api/idea/transcribe", {
+  const txOpts = {
     method: "POST",
     timeout: 30000,
     headers: gKey ? { "X-User-Api-Key": gKey } : {},
     body: JSON.stringify({ audioBase64, mimeType }),
-  });
+  };
+  const remote = (await apiFetch("/api/idea/transcribe", txOpts)) || (await edgeFetch("/api/idea/transcribe", txOpts));
   if (remote && remote.ok && remote.data?.transcript) {
     return remote.data.transcript;
   }
